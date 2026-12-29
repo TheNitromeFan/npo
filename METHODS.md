@@ -1,6 +1,6 @@
 # How the threshold proofs fit together
 
-Let $\nu(G)=n_-(G)+n_0(G)$ and $g_k=\operatorname{NPO}(k)$. In each case we need a graph on $g_k-1$ vertices with $\nu\le k-1$ and an exclusion at order $g_k$. Cauchy interlacing then covers every larger graph.
+Let $\nu(G)=n_-(G)+n_0(G)$ and $g_k=\mathop{\mathrm{NPO}}(k)$. In each case we need a graph on $g_k-1$ vertices with $\nu\le k-1$ and an exclusion at order $g_k$. Cauchy interlacing then covers every larger graph.
 
 ## The lower bounds
 
@@ -20,7 +20,7 @@ The second matrix is positive definite. This gives nonsingular witnesses of orde
 
 **An intermediate bound.** The last observation gives maximum degree at most 15 in the complement. Partition that complement into eight parts minimizing the number of internal edges. A vertex with at least two neighbors in its own part would have at most one neighbor in some other part, contradicting minimality after moving it. Thus each part induces a matching and isolates. In the original graph each part is complete multipartite and has at most one positive eigenvalue, so has at most six vertices. This gives the preliminary estimate $f(5)\le48$, suggested by GPT-6.3 Astra during a review of the locally PSD manuscript. The [order-22 note](npo-6/proof.pdf) improves it to 31 by counting symmetric differences of neighborhoods, and the [quartic estimates](notes/nonpositive-thresholds.pdf) give $g_6\le25$ without enumeration.
 
-**Pairs and signs.** Append an all-positive row and column to $J-2A_G$. The resulting sign matrix $T$ is congruent to $[1]\oplus(-2A_G)$. Switching corresponding rows and columns by signs lets any index serve as the all-positive row. This makes the neighbor and nonneighbor bounds available simultaneously at many choices of apex. For the [proof of $g_5=16$](npo-5/README.md), a bound on the entries of $T^2-T$ gives $\operatorname{tr}((T^2-T)^2)\le8704$ at the putative order 16. A spectral quartic gives a strict lower bound of 8785. No list of graphs is required.
+**Pairs and signs.** Append an all-positive row and column to $J-2A_G$. The resulting sign matrix $T$ is congruent to $[1]\oplus(-2A_G)$. Switching corresponding rows and columns by signs lets any index serve as the all-positive row. This makes the neighbor and nonneighbor bounds available simultaneously at many choices of apex. For the [proof of $g_5=16$](npo-5/README.md), a bound on the entries of $T^2-T$ gives $\mathop{\mathrm{tr}}((T^2-T)^2)\le8704$ at the putative order 16. A spectral quartic gives a strict lower bound of 8785. No list of graphs is required.
 
 ## Order 22
 

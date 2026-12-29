@@ -18,7 +18,7 @@ python npo-5/verify.py
 
 ## Why order 16 is impossible with four nonpositive eigenvalues
 
-Write $g_k=\operatorname{NPO}(k)$ and let $\nu(G)$ count negative and zero adjacency eigenvalues. The base cases are $g_1=1$ by zero trace and $g_2=3$ because every three-vertex graph contains an independent pair or is a triangle. Interlacing lets us pass from a threshold to every larger order.
+Write $g_k=\mathop{\mathrm{NPO}}(k)$ and let $\nu(G)$ count negative and zero adjacency eigenvalues. The base cases are $g_1=1$ by zero trace and $g_2=3$ because every three-vertex graph contains an independent pair or is a triangle. Interlacing lets us pass from a threshold to every larger order.
 
 ### A bound for each pair of rows
 
@@ -45,7 +45,7 @@ $$
 Since $T_{ij}(T^2)_{ij}=N-2d_{ij}$, every off-diagonal entry of $T^2-T$ has magnitude at most $2b+1-N$. The diagonal entries equal $N-1$. Summing squares gives
 
 $$
-Q_1=\operatorname{tr}((T^2-T)^2)
+Q_1=\mathop{\mathrm{tr}}((T^2-T)^2)
 \le N(N-1)\left(N-1+(2b+1-N)^2\right).
 $$
 
@@ -67,7 +67,7 @@ F_4(x)&=-2541+22(x-7)+(x-7)^2(x^2+12x+55)>-2544.
 \end{aligned}
 $$
 
-Summing over the spectrum uses $\operatorname{tr}T=N$, $\operatorname{tr}T^2=N^2$ and at most $k$ positive eigenvalues. The resulting lower bounds are $21N^2+24N-300k$ for $r=2$ and $65N^2+160N-2544k$ for $r=4$. Each row of the table excludes a counterexample at the given graph order, supplying the next value of $b$ once sharpness is checked.
+Summing over the spectrum uses $\mathop{\mathrm{tr}}T=N$, $\mathop{\mathrm{tr}}T^2=N^2$ and at most $k$ positive eigenvalues. The resulting lower bounds are $21N^2+24N-300k$ for $r=2$ and $65N^2+160N-2544k$ for $r=4$. Each row of the table excludes a counterexample at the given graph order, supplying the next value of $b$ once sharpness is checked.
 
 | $k$ | Graph order $N-1$ | $b$ | $r$ | Lower bound on $Q_1$ | Upper bound on $Q_1$ |
 |---:|---:|---:|---:|---:|---:|

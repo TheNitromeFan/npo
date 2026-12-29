@@ -9,12 +9,21 @@ from fractions import Fraction as F
 from math import comb
 from pathlib import Path
 import re
+from npo import baseline, lower_bound, upper_bound
 
 if not __debug__:
     raise RuntimeError('Please run without -O so that every check is active.')
 
 here = Path(__file__).resolve().parent
 paper = (here / 'finite-bounds.tex').read_text(encoding='utf-8')
+
+# The order-37 witness has a direct proof. Only the improved upper bound
+# uses the order-29 exclusion. Check the CLI functions in both modes.
+assert [baseline(k) for k in range(1, 13)] == [1,3,6,10,16,22,29,38,47,57,69,81]
+assert lower_bound(8)[0] == 38
+assert upper_bound(8, False)[0] == 63 and upper_bound(8, True)[0] == 46
+assert lower_bound(2138)[0] >= 2287501
+print("Marked triples, product and eighth-threshold calculator checks passed.")
 
 
 def capacity(m, r):

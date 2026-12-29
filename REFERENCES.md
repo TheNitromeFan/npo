@@ -39,3 +39,9 @@ Ireland's [§1.3](https://hexagonmath.org/pdf/2612.07599v1#page=3) also points t
 ## Related problems
 
 The bibliography also records structural work by [Ma, Yang, Meng and Li](https://combinatorialpress.com/ars-articles/volume-133-ars-articles/the-characterization-of-graphs-by-positive-inertia-index/) and [Ma, Xie and Li](https://sxzz.whu.edu.cn/html/2019/3/20190306.htm), and related work by [Basso](https://doi.org/10.1016/j.laa.2021.02.004) and [Mohammadian](https://doi.org/10.1016/j.laa.2022.01.011). [Charles, Farber, Johnson and Kennedy-Shaffer](https://doi.org/10.1137/130904624) and [Farber and Johnson](https://doi.org/10.1080/03081087.2013.872242) study hollow nonnegative symmetric matrices. These references give context for other extrema and matrix classes. The threshold proofs here concern adjacency matrices of simple graphs.
+
+## Earlier conjecture and subsequent results
+
+Our [original structural note, revision 41755a2](https://github.com/TheNitromeFan/npo/blob/41755a27dd3f1eab4d19bfe4088f1a0afcb2c3ac/notes/nonpositive-thresholds.pdf) proposed the eighth threshold 37. The [counterexample and general construction](npo-8/proof.pdf) disprove that prediction. The earlier sharp result assuming an induced $KG(8,2)$ is unaffected. See [the updated structural note](notes/nonpositive-thresholds.pdf) for this result and the fourth-moment recurrence.
+
+The [bounds guide](bounds/README.md) separates our product and spherical cap estimates from the lower bound obtained using Eriksson’s construction and the subexponential upper bound reported by Ireland. The optimized limiting constant for our symmetric product appears in [§3.1 of the finite bounds paper](bounds/finite-bounds.pdf#page=4).

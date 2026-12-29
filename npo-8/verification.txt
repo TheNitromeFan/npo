@@ -1,0 +1,19 @@
+611 297 edges, 10 distinct representatives
+521 293 edges, 18 distinct representatives
+431 291 edges, 19 distinct representatives
+422 290 edges, 16 distinct representatives
+332 289 edges, 16 distinct representatives
+79 pairwise nonisomorphic graphs of order 37, inertia (30,7,0), determinant -4.
+Checked k=5, r=0, order=15.
+Checked k=6, r=0, order=21.
+Checked k=7, r=0, order=28.
+Checked k=8, r=0, order=36.
+Checked k=9, r=1, order=46.
+Checked k=10, r=1, order=56.
+Checked k=11, r=2, order=68.
+Checked k=12, r=2, order=80.
+(6, 1, 1) inertia (30,7,0), determinant -4, 38 zeros, no negative values
+(5, 2, 1) inertia (30,7,0), determinant -4, 38 zeros, no negative values
+(4, 3, 1) inertia (30,7,0), determinant -4, 38 zeros, no negative values
+(4, 2, 2) inertia (30,7,0), determinant -4, 38 zeros, no negative values
+(3, 3, 2) inertia (30,7,0), determinant -4, 38 zeros, no negative values

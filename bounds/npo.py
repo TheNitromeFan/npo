@@ -40,7 +40,8 @@ def size_and_cost(m, a, n, ap, b, c):
 def baseline(k):
     if k <= 4:
         return (0,1,3,6,10)[k]
-    return comb(k+1,2)+1
+    # The marked-triple construction of npo-8/proof.tex, Theorem 1.
+    return comb(k+1,2)+1+(k-5)//3
 
 
 @lru_cache(maxsize=1)
@@ -55,7 +56,8 @@ def certificate():
 def lower_bound(k):
     if k <= 4:
         return baseline(k), 'small value'
-    best = max((baseline(k),'triangular construction'),
+    construction = 'triangular construction' if k < 8 else 'marked triples'
+    best = max((baseline(k),construction),
                (icbrt((8*k**7)//53**3)+2,'power bound'))
     def update(par):
         nonlocal best
@@ -72,6 +74,12 @@ def lower_bound(k):
         for m,a,n,ap,b,c,first,last in certificate():
             if first <= k <= last:
                 update((m,a,n,ap,b,c))
+    # The symmetric choice in Section 3 attains the asymptotic constant.
+    m = icbrt(4*k//7)
+    if m >= 8:
+        z = isqrt(k - m**3 + 4*m*m - 2*m) - m + 2
+        if z >= m:
+            update((m,0,m,0,z,z))
     # For large k, use a small number of deterministic candidates per core.
     center = icbrt(125*k//216)
     def stars(m):

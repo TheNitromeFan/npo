@@ -12,6 +12,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /npo-6/verify
+/npo-8/kneser/check38
 /npo-6/extremal/*.g6
 /verify-6
 /census21/

@@ -1,0 +1,435 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.96in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{19,45,65}
+\definecolor{ocean}{RGB}{14,91,100}
+\usepackage[colorlinks,linkcolor=ocean,citecolor=ocean,urlcolor=ocean]{hyperref}
+\hypersetup{pdftitle={A counterexample at the eighth nonpositive inertia threshold},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\npo}{\mathop{\mathrm{NPO}}}
+\newcommand{\KG}{\mathop{\mathrm{KG}}}
+\newcommand{\In}{\mathop{\mathrm{In}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\head}[1]{\par\medskip\noindent{\color{ocean}\bfseries #1.}\enspace}
+\newcommand{\sect}[1]{\par\noindent{\Large\color{ink}\bfseries #1\par}\medskip}
+\newcommand{\repo}{https://github.com/TheNitromeFan/npo/blob/41755a27dd3f1eab4d19bfe4088f1a0afcb2c3ac}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\color{ink}\textsc{A counterexample at the eighth nonpositive inertia threshold}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ocean}\textsf{\textbf{SPECTRAL GRAPH THEORY}\quad / \quad RESEARCH NOTE}}\par
+\medskip
+{\color{ink}\hrule height 1.2pt}
+\vspace{1em}
+\noindent{\LARGE\bfseries\color{ink} A counterexample at the eighth\\[3pt] nonpositive inertia threshold\par}
+\vspace{0.85em}
+\noindent\textbf{Abstract.}
+We construct a simple graph on 37 vertices with 30 positive and seven negative
+adjacency eigenvalues. This disproves the conjecture $\npo(8)=37$ in~\cite{note}.
+The same construction improves the triangular lower bound of Charles, Farber,
+Johnson and Kennedy-Shaffer for every $k\ge8$. We also give a computer-assisted
+proof of a sharp upper bound within a class defined by an induced subgraph.
+
+\head{The threshold}
+For a finite simple graph $G$, write $\In(A_G)=(n_+,n_-,n_0)$ and
+$\nu(G)=n_-+n_0$, counting eigenvalues with multiplicity. The least order at
+which every graph satisfies $\nu(G)\ge k$ is $\npo(k)$. Interlacing makes
+this property persistent at larger orders. Write $T_k=\binom{k+1}{2}$.
+Charles, Farber, Johnson and Kennedy-Shaffer~\cite{cfjk} constructed $W(k)$
+of order $T_k$ with $\nu=k-1$ for $k\ge5$.
+
+\begin{theorem}\label{thm:main}
+For integers $r\ge0$ and $k\ge3r+5$, there is a graph of order $T_k+r$
+with inertia $\bigl(\binom{k}{2}+r+1,k-1,0\bigr)$. In particular,
+\[
+ \boxed{\displaystyle \npo(k)\ \ge\ \binom{k+1}{2}+1+
+ \left\lfloor\frac{k-5}{3}\right\rfloor\qquad(k\ge5).}
+\]
+\end{theorem}
+
+\noindent
+At $k=8$ this gives $\npo(8)\ge38$. For the rank function of Akbari, Cameron
+and Khosrovshahi~\cite{ack}, it gives $f(7)\ge37$ directly. The full identity
+$f(t)=\npo(t+1)-1$ is proved by Acevedo, Blekherman, Debus, Lee and
+Riener~\cite{abdlr}. The exact eighth threshold remains undetermined here.
+
+Elphick, Kumar, Pragada and Jung Spier~\cite{ekps} obtained graphs of
+order $\Omega(t^{7/3})$ with $t$ nonpositive eigenvalues along an unbounded
+sequence. The point of Theorem~\ref{thm:main} is the range of indices.
+The improvement over $T_k+1$ starts already at eight and holds at every
+subsequent integer.
+
+\head{A graph on 37 vertices}
+Take the eight points $0,\ldots,7$, their 28 unordered pairs, and one extra
+vertex $z$. Mark the set $R=\{0,1,2\}$. Use the following edges.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item The points induce three disjoint cliques on $\{0,3,4,5\}$, $\{1,6\}$ and $\{2,7\}$.
+\item Join every pair to both of its points. Join disjoint pairs to each other.
+\item Make the three pairs contained in $R$ into a clique.
+\item Join $z$ precisely to the points of $R$ and the pairs disjoint from $R$.
+\end{enumerate}
+There are $8+56+210+3+3+10=290$ edges. Omitting step 3 would leave
+an induced $\KG(8,2)$ on the pairs, forcing at least eight nonpositive
+eigenvalues by~\cite[\S4]{note}. Adding the three edges turns three
+squares in the quadratic form into the square of a sum. Splitting the
+points into three cliques supplies the two missing coordinates.
+
+\newpage
+\sect{1\quad The construction and its quadratic form}
+\noindent
+Let $X=\{0,\ldots,k-1\}$, $m=\binom{k}{2}$, and $g=2r+1$.
+Mark $0,\ldots,2r$ and partition $X$ into $g$ groups, each containing
+one marked point. For $1\le i\le r$, put
+\[
+ R_i=\{0,2i-1,2i\},\qquad E_i=\tbinom{R_i}{2}.
+\]
+The sets $E_i$ are pairwise disjoint. Call a pair \emph{ordinary} if it
+belongs to none of them. Use the points, all $m$ pairs, and $r$ new
+vertices $z_i$. The point groups induce disjoint cliques, point--pair
+adjacency is incidence, and two distinct pairs are adjacent if they are
+disjoint or belong to a common $E_i$. Each $z_i$ is adjacent precisely to
+the points of $R_i$ and the pairs disjoint from $R_i$. Thus the $z_i$ are
+independent. For $r=0$ this is $W(k)$.
+
+\head{Proof of Theorem~\ref{thm:main}}
+Write $A$ for the adjacency matrix. Use real variables $x,y,z$ on the
+points, pairs and extra vertices, respectively. Let $U$ and $R$ be the
+unsigned incidence matrices of points versus pairs and points versus
+triples. Define
+\[
+\begin{aligned}
+ p_j&=\sum_{a\text{ in group }j}x_a, &
+ t_i&=\sum_{e\in E_i} y_e, &
+ w&=x-Uy-Rz,\\
+ u&=\big((y_e)_{e\text{ ordinary}},(t_i+z_i)_{i=1}^r\big),&
+ b&=\one^\top u, &
+ d&=\dim u=m-2r.
+\end{aligned}
+\]
+Here and below $\one$ has the dimension required by its argument. The
+quadratic form of $A$ is
+\begin{equation}\label{eq:q}
+ Q=\|u\|^2+b^2+\|p\|^2+\|z\|^2-\|w\|^2 .
+\end{equation}
+Indeed the point terms give $\|p\|^2-\|x\|^2$ and the cross terms in
+$x$ give incidence. On pairs the Kneser matrix is $I+J-U^\top U$, with
+$J=\one\one^\top$. Replacing $\sum_{e\in E_i}y_e^2$ by $t_i^2$ adds the
+edges on $E_i$. Since $b=\one^\top y+\one^\top z$, the coefficient of
+$2y_ez_i$ is
+\[
+ 1+\mathbf{1}_{e\subset R_i}-|e\cap R_i|
+ =\mathbf{1}_{e\cap R_i=\varnothing}.
+\]
+Finally the $z_i^2$ terms cancel since $|R_i|=3$, and the mixed
+$z_i z_j$ terms cancel since $|R_i\cap R_j|=1$ for $i\ne j$.
+
+\head{Independent coordinates}
+The list $(u,p,z,(w_a)_{a\ne0})$ has $m+k+r$ entries and is an
+integral change of variables with integral inverse. First recover $w_0$ from
+\begin{equation}\label{eq:s}
+ s=\one^\top w=\one^\top p-2b-\one^\top z .
+\end{equation}
+At unmarked points all incident pairs are ordinary, so $x_a$ is known
+from $w_a$. Subtraction from each group sum gives the marked $x_a$.
+In $R_i=\{0,a,c\}$, subtract the ordinary contributions from
+$(Uy)_a,(Uy)_c$, known from $Uy=x-w-Rz$. The results are
+$L_a=y_{0a}+y_{ac}$ and $L_c=y_{0c}+y_{ac}$. Since $t_i$ is known,
+\[
+ y_{0a}=t_i-L_c,\qquad y_{0c}=t_i-L_a,\qquad y_{ac}=L_a+L_c-t_i .
+\]
+
+\newpage
+\sect{2\quad Inertia, determinant and further examples}
+\noindent
+We finish the proof using the independent coordinates above. Put
+$v_a=w_a-s/k$ for $a\ne0$. This shear has determinant one and gives
+$\|w\|^2=v^\top(I_{k-1}+J_{k-1})v+s^2/k$.
+By \eqref{eq:q}--\eqref{eq:s} the two diagonal blocks of the resulting form are
+\[
+ -(I_{k-1}+J_{k-1})\quad\text{and}\quad D-\ell\ell^\top/k,
+ \qquad
+ D=\mathop{\mathrm{diag}}(I_d+J_d,I_g,I_r),\quad
+ \ell=\begin{pmatrix}-2\one_d\\\one_g\\-\one_r\end{pmatrix}.
+\]
+The first block is negative definite, and the second is positive definite since
+\[
+ \ell^\top D^{-1}\ell
+ =\frac{4d}{d+1}+g+r=3r+5-\frac{4}{d+1}< k .
+\]
+Indeed, apply Cauchy--Schwarz to $D^{-1/2}\ell$ and $D^{1/2}a$ for any
+nonzero vector $a$. This gives the claimed inertia since $d+g+r=m+r+1$.
+The matrix determinant lemma and the unit absolute determinant of the
+coordinate changes give
+\begin{equation}\label{eq:det}
+ \det A=(-1)^{k-1}\big[(d+1)(k-3r-5)+4\big].
+\end{equation}
+Taking $r=\lfloor(k-5)/3\rfloor$ proves the threshold bound.
+\hfill$\square$
+
+\head{Limit of this construction}
+The coordinate calculation works whenever $k\ge5$ and $2r+1\le k$.
+Then $d\ge6$, so $4/(d+1)<1$. If $k<3r+5$, the rank-one subtraction
+produces exactly one additional negative eigenvalue, by congruence with
+$I-(D^{-1/2}\ell)(D^{-1/2}\ell)^\top/k$. In particular, adding a second
+triple at $k=8$ gives order 38 with inertia $(30,8,0)$.
+
+\head{Five choices at the eighth threshold}
+Here $r=1$, $d=26$ and $\ell^\top D^{-1}\ell=8-4/27$.
+All five partitions of eight into three positive parts give inertia
+$(30,7,0)$ and determinant $-4$. Permutations of the three marks
+are allowed, so the group sizes determine the graph up to isomorphism.
+The edge counts distinguish the five graphs.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Group sizes & $(6,1,1)$ & $(5,2,1)$ & $(4,3,1)$ & $(4,2,2)$ & $(3,3,2)$\\
+\midrule
+Edges &297&293&291&290&289\\
+Distinct invariants after switching &10&18&19&16&16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Changing the distinguished vertex}
+As in~\cite[\S2]{note}, form the signed matrix
+\[
+ L=\begin{pmatrix}1&\one^\top\\\one&J-2A\end{pmatrix}
+ \ \sim_{\rm congruence}\ [1]\oplus(-2A).
+\]
+Choose any index $i$ and multiply row and column $j$ by $L_{ij}$ for every
+$j$. Moving $i$ to the first position now gives the same display for an
+adjacency matrix $A'$ with entries $(1-L_{ij}L_{jt}L_{ti})/2$ on $j,t\ne i$.
+Thus $A'$ has the same inertia and determinant as $A$.
+
+The checker \texttt{verify.py} sorts the pairs
+$(\deg v,\sum_{w\sim v}\deg w)$ over the vertices of each output. These
+multisets are isomorphism invariants. Among the $5\cdot38$ outputs we
+obtain 79 distinct multisets, as tabulated above, and hence \emph{at least}
+79 nonisomorphic examples. We make no classification claim.
+
+\newpage
+\sect{3\quad What remains at order 38}
+\noindent
+The lower bound in Theorem~\ref{thm:main} is unconditional. The upper
+bound $\npo(8)\le46$ in~\cite[\S5]{note} uses the computer-assisted
+order-29 exclusion in~\cite{order}. The same section gives $\npo(8)\le63$
+without that input. A proof of $\npo(8)=38$ would require excluding
+\emph{every} graph of order 38 with $\nu\le7$.
+
+\begin{proposition}[Computer-assisted]\label{prop:core}
+Let $G$ have $\nu(G)\le7$. If $G$ contains an induced subgraph isomorphic
+to any 24-vertex induced subgraph of $\KG(8,2)$, then $|V(G)|\le37$.
+This bound is sharp.
+\end{proposition}
+
+\begin{proof}
+The examples on page 1 and in Section 2 contain 25 ordinary pairs
+inducing a subgraph of $\KG(8,2)$, so they attain the bound. For the
+upper bound we may restrict to order 38 by interlacing. Write $C$ for
+the adjacency matrix of $\KG(8,2)$ with $j$ vertices deleted, $0\le j\le4$.
+The deletion sets have $1,1,2,5,11$ orbits, respectively, under the
+permutations of the eight points. The verifier checks that each $C$ is
+nonsingular with seven negative eigenvalues. Thus a completion with
+external columns $X$ and external adjacency matrix $F$ requires
+\[
+                  F-X^\top C^{-1}X\succ0 .
+\]
+Enumerate the binary columns $x$ with $x^\top C^{-1}x<0$. A column cannot
+repeat, since the difference of two corresponding unit vectors would give
+a nonpositive value in the displayed form. A column restoring a deleted
+vertex reduces to the already excluded case $j-1$.
+
+For each remaining pair of columns try both possible edge bits, retaining
+only entries with positive $2\times2$ principal determinant. Branch on a
+column and the incident bits, take its Schur complement, and repeat. A
+completion requires a clique of compatible choices, so any proper coloring
+using too few colors rules it out. The exhaustive calculation in
+\texttt{kneser/check38.cpp} finds no completion for any of the 20 cases.
+The accompanying \texttt{README.md} details the symmetry reductions, the
+integer arithmetic and the coverage argument.
+\end{proof}
+
+None of the 79 examples extends to order 38 with $\nu\le7$. Indeed,
+changing the distinguished vertex back in the signed matrix of an
+extension would exhibit an extension of an original example. The
+switching formula commutes with restriction to indices containing both
+distinguished vertices. The appendix proves a stronger statement by hand.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt}
+\bibitem{note} \href{\repo/notes/nonpositive-thresholds.pdf}{\emph{A fourth-moment proof of the first five nonpositive inertia thresholds}},
+research note, \texttt{TheNitromeFan/npo}, revision \texttt{41755a2}, \S\S1--5.
+\bibitem{cfjk} Z. B. Charles, M. Farber, C. R. Johnson and L. Kennedy-Shaffer,
+\href{https://arxiv.org/pdf/1108.4810v3}{Nonpositive eigenvalues of the adjacency matrix and lower bounds for Laplacian eigenvalues},
+\emph{Discrete Math.} \textbf{313} (2013), 1441--1451. Preprint v3, Theorems 5.1--5.2.
+\bibitem{ack} S. Akbari, P. J. Cameron and G. B. Khosrovshahi,
+\href{https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/library/preprints/ranks.pdf}{\emph{Ranks and signatures of adjacency matrices}} (2004), Remark 2 after Theorem 12.
+\bibitem{abdlr} J. Acevedo, G. Blekherman, S. Debus, S. Lee and C. Riener,
+\href{https://arxiv.org/pdf/2612.26932v1}{\emph{Eigenvalues of locally positive semidefinite matrices: Frames, Grassmannians, Graphs, and the GTZ Conjecture}}, arXiv:2612.26932v1, Proposition 5.3.
+\bibitem{ekps} C. Elphick, H. Kumar, S. Pragada and T. Jung Spier,
+\href{https://arxiv.org/abs/2609.06319v1}{\emph{Resolution of a problem of Mohar on non-positive inertia}}, arXiv:2609.06319v1, Theorem 1.5.
+\bibitem{order} \href{\repo/npo-7/verification/adjacency-rank.pdf}{\emph{Maximum adjacency rank with five or six negative eigenvalues}},
+research manuscript, \texttt{TheNitromeFan/npo}, revision \texttt{41755a2}.
+\end{thebibliography}
+\endgroup
+
+\newpage
+\sect{Appendix\quad Rigidity of the five original graphs}
+\begin{proposition}\label{prop:rigid}
+Suppose a graph with at most seven negative adjacency eigenvalues contains
+one of the five original graphs as an induced subgraph. It is obtained by
+replacing vertices by nonempty independent sets with the same open
+neighborhood outside each set, and possibly adding isolated vertices.
+\end{proposition}
+
+\noindent
+The conclusion also holds for all 79 examples. Change the distinguished
+vertex back in the signed matrix of any extension. This preserves the
+negative index of the graph. Under the conclusion of the proposition,
+every added row duplicates an original row of the signed matrix, including
+the all-positive row for an isolate. Equal rows receive equal switching
+signs and stay equal when we switch back, proving the same conclusion.
+
+\medskip\noindent
+Write $A$ for one of the five adjacency matrices. We prove that
+$a^\top A^{-1}a\ge0$ for all binary $a$, with equality exactly at $0$
+and the columns of $A$. This suffices. Indeed, if the larger matrix is
+$\left(\begin{smallmatrix}A&H\\H^\top&T\end{smallmatrix}\right)$, then
+$T-H^\top A^{-1}H$ is positive semidefinite, since $A$ already has seven
+negative eigenvalues. Its diagonal is nonpositive, so it vanishes.
+The possible columns of $H$ and $T=H^\top A^{-1}H$ now give the assertion.
+
+\head{The inverse form}
+Use the notation of Section 1 for $k=8,r=1$. Write $S$ for the $5\times3$
+matrix assigning each unmarked point to its group, with groups indexed
+by their marks. Order the three special pairs by their omitted mark. Set
+\[
+ h=(1,1,1,-1)^\top,\qquad
+ \xi=(p,z),\qquad \eta=\xi+bh/2,\qquad w'=w-s\one/8 .
+\]
+Here tuples of vectors are viewed as columns. By \eqref{eq:q}--\eqref{eq:s},
+\[
+ Q=-\|w'\|^2+\|u\|^2+\eta^\top(I-hh^\top/8)\eta,
+ \qquad s=h^\top\eta-4b.
+\]
+These coordinates are independent with $w'\in\one^\perp$.
+
+Write $a=(m,y,c,e,v)$ on marks, unmarked points, special pairs, the
+extra vertex and ordinary pairs, in that order. Here $m,y$ are local
+to the appendix and $e$ is a bit. Define
+\[
+\begin{gathered}
+ d=y-S(m-c),\quad q=(c,d),\quad l=(m-c,e),\quad
+ M=\one^\top m,\quad P=\one^\top c,\quad D=\one^\top d,\\
+ \rho=P-M+e,\qquad \lambda=(M+D-e)/2,\qquad
+ Z_{ij}=\lambda-q_i-q_j\quad(ij\text{ ordinary}).
+\end{gathered}
+\]
+Let $Y$ denote the original pair variables, and let $u_*$ be the last
+entry of $u$. The linear functional with coefficients $a$ becomes
+\[
+ q^\top w+l^\top\xi+P u_*+
+       \sum_{ij\text{ ordinary}}(v_{ij}+q_i+q_j)Y_{ij}.
+\]
+To see this, the special pair omitting mark $i$ has variable equal to
+$t_1$ minus the sum of the two special pair variables incident with $i$.
+Use $UY=x-w-Rz$ and $x_{\rm marks}=p-S^\top x_{\rm unmarked}$.
+Substituting $w=w'+s\one/8$ and $\xi=\eta-bh/2$ gives coefficients
+$q$ on $w'$, $l+(\one^\top q)h/8$ on $\eta$, $P-\lambda$ on $u_*$ and
+$v_{ij}-Z_{ij}$ on ordinary pairs. The inverse block on $\eta$ is
+$I+hh^\top/4$. Projecting $q$ onto $\one^\perp$ therefore gives
+\begin{equation}\label{eq:inverse}
+ a^\top A^{-1}a=(\lambda-P)^2+\lambda^2+M-2m^\top c+e-\|d\|^2
+                  +\sum_{ij}(v_{ij}-Z_{ij})^2 .
+\end{equation}
+Indeed the $w'$ and $\eta$ blocks contribute
+$-\|q\|^2+\|l\|^2+(\one^\top q+h^\top l)^2/4$.
+
+\newpage
+\sect{Appendix\quad Bounding the binary inverse form}
+\noindent
+Put $B=a^\top A^{-1}a$ and $f(t)=\min(t^2,(t-1)^2)$.
+In \eqref{eq:inverse} we can bound the last sum below by $\sum f(Z_{ij})$
+and use $M-2m^\top c+e\ge|\rho|-P$ by counting unequal bits.
+As $D=2\lambda-P+\rho$, summation over the 25 ordinary pairs gives
+\[
+ U=\sum Z_{ij}(Z_{ij}-1)
+ =25\lambda(\lambda-1)-(2\lambda-1)(7D+5P)
+ +6\|d\|^2+D^2+5P+2PD.
+\]
+\textbf{Half-integers.}
+If $\lambda\notin\mathbb Z$, all $Z_{ij}\in\mathbb Z+\frac12$.
+For such $t$ one has $f(t)\ge t(t-1)/6+1/8$, since the difference is
+$(5w-1)(w-1)/6$ for $w=|t-1/2|\in\mathbb Z$. Using $U/6+25/8$ and
+completing the square in $\lambda$ gives
+\[
+ 156 B\ge98P^2-(80\rho+166)P-24\rho^2+72\rho+156|\rho|+427.
+\]
+This is concave on each side of zero in $P-3\le\rho\le P+1$. Its
+minimum over $P-3,0,P+1$ is respectively $427,359,475,379$ for
+$P=0,1,2,3$. Thus $B>0$.
+
+\head{Integers}
+For integral $\lambda$ use $f(t)\ge t(t-1)/2$ on integers and
+$\|d\|^2\ge\phi(D)=\max(|D|,3|D|-10)$, since $j^2\ge|j|$ and
+$j^2\ge3|j|-2$ for every integer $j$. Substitution yields
+\[
+ 2B\ge F(\lambda)=P(P+1)+4\phi(2\lambda-P+\rho)
+         +5\lambda^2-(10\rho+11)\lambda+\rho^2+7\rho+2|\rho|.
+\]
+The left table gives $(\min F,\lambda_{\min})$ over the integers. Each
+entry follows by checking the indicated integer and its two neighbors,
+since $F$ is strictly convex. The minimizing integer is unique in every
+zero cell. The right table bounds the number of zeros.
+\begin{center}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{crrrr}
+\toprule
+$\rho\backslash P$ &0&1&2&3\\
+\midrule
+$-3$&$(0,-1)$&--&--&--\\
+$-2$&$(2,0)$&$(8,0)$&--&--\\
+$-1$&$(0,0)$&$(2,1)$&$(10,1)$&--\\
+$0$&$(0,0)$&$(0,1)$&$(0,1)$&$(10,1)$\\
+$1$&$(6,1)$&$(4,1)$&$(4,1)$&$(6,1)$\\
+$2$&--&$(2,2)$&$(2,2)$&$(4,2)$\\
+$3$&--&--&$(0,2)$&$(2,2)$\\
+$4$&--&--&--&$(0,3)$\\
+\bottomrule
+\end{tabular}
+\quad
+\begin{tabular}{cccr}
+\toprule
+$(P,\rho,\lambda)$ & $m$ & $d$ & Count\\
+\midrule
+$(0,-3,-1)$&$\one$&$-\one$&1\\
+$(0,-1,0)$&$S^\top e_j$&$-e_j$&5\\
+$(0,0,0)$&$0$&$0$&1\\
+$(1,0,1)$&$c$&$e_j$&15\\
+$(2,0,1)$&$c$&$0$&3\\
+$(2,3,2)$&$0$&$\one$&3\\
+$(3,4,3)$&$0$&$\one+e_i+e_j$&10\\
+\midrule
+\multicolumn{3}{r}{Total}&38\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+For equality, $v$ is unique because the $Z_{ij}$ are integers. Equality in
+the bit bound forces $e=0$ for $\rho\le0$ and $m=c$ if $\rho=0$.
+At $\rho=P+1$ we have $m=0,e=1$. Equality in the bound for $\|d\|^2$
+forces its entries to differ by at most one. Thus $D$ determines them up
+to permutation. The vector $y=d+S(m-c)$ is forced, and in the second row
+$y\ge0$ forces $m=S^\top e_j$. Here $e_j$ is a unit vector and $i<j$
+in the last row. This proves the counts in the right table. Since $0$ and
+the 37 columns of $A$ are distinct binary zeros, these exhaust all cases
+and prove Proposition~\ref{prop:rigid}.\hfill$\square$
+\end{document}

@@ -44,6 +44,22 @@ The [combined manuscript](npo-7/verification/adjacency-rank.pdf) uses the order-
 
 The [order-29 guide](npo-7/README.md) connects these arguments to individual programs. The [stage guide](npo-7/verification/README.md) describes how to regenerate the graph lists. A hash check detects changed inputs. A replay additionally tests whether the generation and extension programs reproduce the claimed exclusions. Both rely on the correctness of the reductions.
 
-## Beyond the first seven thresholds
+## Order 37 and the restricted order-38 problem
 
-The [bounds note](bounds/README.md) describes a different use of inertia. Products of augmented Kneser graphs give large explicit examples. Switching and bounds for spherical caps give upper estimates at finite indices. At $k=8$, the [structural note](notes/nonpositive-thresholds.pdf) classifies the extremal graphs under an induced Kneser graph hypothesis. The general value at eight remains a conjecture here.
+The [eighth-threshold paper](npo-8/proof.pdf) modifies $W(k)$ by marking $r$ triples that share one point and have disjoint remaining points. Each triple receives a new vertex. Making the three pairs within each triple a clique replaces three squares in the adjacency form by one squared sum. Splitting the point clique into $2r+1$ cliques recovers the missing coordinates through their group sums.
+
+In independent coordinates the form has a negative definite block of size $k-1$ and a positive diagonal-block matrix $D$ with a rank-one subtraction. Writing $d=\binom{k}{2}-2r$, the last block is positive definite when
+
+$$
+\ell^\top D^{-1}\ell=3r+5-\frac{4}{d+1}<k.
+$$
+
+At $k=8$ and $r=1$ this gives inertia $(30,7,0)$ and determinant $-4$. Changing the distinguished vertex preserves inertia. The [79 graphs](npo-8/graphs/witnesses.g6) have distinct multisets of degree and sum of neighbor degrees.
+
+**Extensions of the five original graphs.** Write $A$ for an example. A binary neighborhood $a$ could preserve the nonpositive index on adding one vertex only if $a^\top A^{-1}a<0$. The [appendix](npo-8/proof.pdf#page=5) proves nonnegativity and describes the zeros. The [independent check](npo-8/check_extensions.py) selects a 12-vertex principal block whose Schur complement is $I_{25}$. Thus the other 25 bits can be minimized separately for each of $2^{12}$ assignments. The only zeros are the zero vector and the 37 columns of $A$.
+
+**Extensions of Kneser subgraphs.** The [restricted search](npo-8/kneser/README.md) starts with $KG(8,2)$ and deletes up to four vertices. The 20 deletion orbits all retain seven negative eigenvalues. A completion to order 38 must have a positive definite Schur complement. The search tries admissible binary columns and incident edges, pruning by two-by-two minors and graph coloring. A hypothetical unrestricted example would have to avoid every such induced subgraph under every choice of distinguished vertex.
+
+## Growth of the thresholds
+
+The [bounds guide](bounds/README.md) derives the lower estimate $\Omega(k^{7/3})$ from a product of augmented Kneser graphs. For upper bounds, the fourth-moment argument uses the entries of the squared signed matrix. The [spherical cap arguments](bounds/finite-bounds.pdf) instead bound the projections of its rows, then exploit agreement on a homogeneous subset. These give $O((4/3)^k)$ with explicit constants. The guide also distinguishes these arguments from the stronger asymptotic rates obtained from the work of Eriksson and Ireland.

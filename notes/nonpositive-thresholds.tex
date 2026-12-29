@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[letterpaper,margin=0.96in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
 \definecolor{ink}{RGB}{19,45,65}
 \definecolor{ocean}{RGB}{14,91,100}
@@ -33,8 +33,8 @@
 A signed matrix associated with a graph lets us apply the same
 inertia bound to both signs of a triple. A quartic inequality then
 gives a proof of $\npo(5)=16$ requiring no graph enumeration.
-It also proves the two preceding thresholds. For the next open case
-we conjecture $\npo(8)=37$. We prove the sharp order bound 36 in the
+It also proves the two preceding thresholds. A companion construction
+gives $\npo(8)\ge38$. We prove the sharp order bound 36 in the
 presence of an induced $\KG(8,2)$ and classify the 15 equality
 cases in that class. The Kneser bound holds in every dimension
 $n\ge5$. We also derive a general recurrence and, conditional on
@@ -70,12 +70,14 @@ give an elementary replacement for that enumeration.
 Section~\ref{sec:kneser} explains the role of the Kneser graph in
 the lower-bound construction. The computer-assisted conclusions
 $g_6=22,\ g_7=29$ of the companion manuscript~\cite{companion}
-motivate the following prediction.
-\begin{conjecture}\label{conj:eight}
+motivated the following prediction in the original version of this note.
+\begin{conjecture}[Disproved in~\cite{eight}]\label{conj:eight}
 Every graph of order 37 has at least eight nonpositive adjacency
 eigenvalues. Equivalently, $g_8=37$ and $f(7)=36$.
 \end{conjecture}
-The equivalence uses the example on 36 vertices given below. Only
+The equivalence uses the example on 36 vertices given below.
+The 37-vertex example of~\cite{eight} has inertia $(30,7,0)$, so the
+revised conjecture is $g_8=38$, equivalently $f(7)=37$. Only
 one upper bound in Section~\ref{sec:log} assumes a result of the
 companion manuscript. In particular none of the structural proofs
 depends on those computations.
@@ -482,15 +484,16 @@ since the operation preserves both order and inertia.
 \begin{proposition}\label{prop:upper}
 Without graph enumeration one has
 \[
- g_6\le25,\qquad g_7\le40,\qquad 37\le g_8\le63.
+ g_6\le25,\qquad g_7\le40,\qquad 38\le g_8\le63.
 \]
 Assuming $g_7\le29$ from the companion manuscript,
 \[
-                         37\le g_8\le46 .
+                         38\le g_8\le46 .
 \]
 \end{proposition}
 
 \begin{proof}
+The lower bound is Theorem 1 of~\cite{eight}.
 We give the constants explicitly to separate the dependence on
 $g_7\le29$ from the rest of the argument. In each application assume
 a graph on $N-1$ vertices with $\nu\le k-1$ and $g_{k-1}\le b$.
@@ -596,7 +599,8 @@ Elphick, Kumar, Pragada and Jung Spier~\cite[Theorem 1.5]{ekps}
 construct nonsingular graphs with negative index $t$ and order
 $\Omega(t^{7/3})$ along an unbounded sequence. Taking $k=t+1$
 therefore beats the triangular order by an unbounded factor.
-The eighth-threshold conjecture concerns the initial values.
+The marked triples of~\cite{eight} give a different improvement,
+$g_k\ge\binom{k+1}{2}+1+\lfloor(k-5)/3\rfloor$ for every $k\ge5$.
 
 The same fourth-moment method gives a general upper bound.
 \begin{theorem}
@@ -655,7 +659,9 @@ Summing proves the claim.
 The bound is still exponential. In particular it leaves open the
 polynomial upper-bound question posed in \cite[Problem 4.1]{ekps}.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
 \bibitem{cfjk}
 Z. B. Charles, M. Farber, C. R. Johnson and L. Kennedy-Shaffer,
 \href{https://doi.org/10.1016/j.disc.2013.03.010}{Nonpositive
@@ -680,5 +686,9 @@ arXiv:2609.06319 (2026).
 companion research manuscript with computational supplement (2026).
 The order-29 exclusion used in Proposition~\ref{prop:upper} is
 computer-assisted and subject to independent verification.
+\bibitem{eight}
+\href{https://github.com/TheNitromeFan/npo/blob/main/npo-8/proof.pdf}
+{\emph{A counterexample at the eighth nonpositive inertia threshold}},
+companion research note, Theorem 1.
 \end{thebibliography}
 \end{document}

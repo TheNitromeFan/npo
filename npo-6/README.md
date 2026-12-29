@@ -4,7 +4,7 @@ Every simple graph on 22 vertices has at least six nonpositive adjacency eigenva
 
 Zachary B. Charles, Miriam Farber, Charles R. Johnson and Lee Kennedy-Shaffer constructed $W(6)$ and suggested this exact threshold in [*Nonpositive eigenvalues of the adjacency matrix and lower bounds for Laplacian eigenvalues*](https://doi.org/10.1016/j.disc.2013.03.010) (2013). See [Theorems 5.1–5.2 and Section 5.1 of the preprint](https://arxiv.org/pdf/1108.4810v3#page=17). The calculation here supplies the upper bound.
 
-Read the [standalone proof](proof.pdf) or its [LaTeX source](proof.tex) for the reductions and elimination formulas. The final paragraph also gives a short proof of $f(5)\le31$ using only $\operatorname{NPO}(5)=16$. Appendix A of the [combined paper](../npo-7/verification/adjacency-rank.pdf) ([source](../npo-7/verification/adjacency-rank.tex)) includes the same order-22 calculation.
+Read the [standalone proof](proof.pdf) or its [LaTeX source](proof.tex) for the reductions and elimination formulas. The final paragraph also gives a short proof of $f(5)\le31$ using only $\mathop{\mathrm{NPO}}(5)=16$. Appendix A of the [combined paper](../npo-7/verification/adjacency-rank.pdf) ([source](../npo-7/verification/adjacency-rank.tex)) includes the same order-22 calculation.
 
 [Dylan Ireland](https://hexagonmath.org/2612.07599v1) also obtained the threshold and classified the 28 extremal graphs of order 21. See the [comparison of the two methods](../README.md#comparison-with-dylan-irelands-work) and the [separate check of all 28 graphs](extremal/README.md).
 

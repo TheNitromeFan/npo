@@ -23,7 +23,7 @@ The following steps give the contradiction. Section numbers refer to the combine
 | Sections | Mathematical reduction | Verification stages |
 | --- | --- | --- |
 | 2–4 | Restrict both signs of every pair count. In the surviving case $10\le t_{ij}\le18$. | `high`, `inner19`, `inner18`, `generate`, `odd`, `links` |
-| 5 | Use a lower bound on $\operatorname{tr}((T^2+T)^2)$ to force a balanced triple with counts $(18,18,18)$ or $(18,18,16)$. | [Rational inequalities](verification/qminus1.py) |
+| 5 | Use a lower bound on $\mathop{\mathrm{tr}}((T^2+T)^2)$ to force a balanced triple with counts $(18,18,18)$ or $(18,18,16)$. | [Rational inequalities](verification/qminus1.py) |
 | 6 | Test individual links of order 18 with large absolute determinant for an extension by ten neighbors. | [Six batches](verification/large/) and `large` |
 | 7–8 | Apply restrictions on even integral forms and compare the two links through the same triple. The remaining small determinants force a common core of absolute determinant four. | Mathematical argument in the [manuscript](verification/adjacency-rank.pdf) |
 | 9 | Generate the permissible common cores and try to extend both links at once. Neither triple type survives. | [Core generation](verification/finalinner/prep.py), [first case](verification/finalinner/arms5.cpp), [second case](verification/finalinner/full6.cpp) |

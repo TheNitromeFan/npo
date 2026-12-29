@@ -5,7 +5,7 @@ The [two-page note](inertia-identities.pdf) ([source](inertia-identities.tex), [
 Write $p,q,z$ for positive, negative and zero adjacency eigenvalue counts. Let $t\ge1$. The identity is
 
 $$
-A_t=n^+(t)=P(t)=f(t)-t=M(t)-t=\operatorname{NPO}(t+1)-t-1.
+A_t=n^+(t)=P(t)=f(t)-t=M(t)-t=\mathop{\mathrm{NPO}}(t+1)-t-1.
 $$
 
 | Symbol | Extremum in the cited source | Source |
@@ -15,11 +15,11 @@ $$
 | $P(t)$ | Maximum $p$ with $q\le t$ | [Elphick, Kumar, Pragada and Jung Spier, §2](https://arxiv.org/pdf/2609.06319v1#page=4) |
 | $f(t)$ | Maximum adjacency rank with $q=t$ | [Akbari, Cameron and Khosrovshahi, Remark 2 after Theorem 12](https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/library/preprints/ranks.pdf#page=15) |
 | $M(t)$ | Maximum order with $q+z\le t$ | [Elphick, Kumar, Pragada and Jung Spier, §2](https://arxiv.org/pdf/2609.06319v1#page=4) |
-| $\operatorname{NPO}(k)$ | Least order forcing $q+z\ge k$ in every graph | [Charles, Farber, Johnson and Kennedy-Shaffer, §3 and Corollary 4.2](https://arxiv.org/pdf/1108.4810v3#page=4) |
+| $\mathop{\mathrm{NPO}}(k)$ | Least order forcing $q+z\ge k$ in every graph | [Charles, Farber, Johnson and Kennedy-Shaffer, §3 and Corollary 4.2](https://arxiv.org/pdf/1108.4810v3#page=4) |
 
 ## Which equalities are explicit?
 
-[Elphick, Kumar, Pragada and Jung Spier, Lemma 2.3](https://arxiv.org/pdf/2609.06319v1#page=3) yields a nonsingular induced subgraph preserving both nonzero indices. Their unnumbered argument just before §3 proves $M(t)=P(t)+t$. [Acevedo, Blekherman, Debus, Lee and Riener, Proposition 5.3](https://arxiv.org/pdf/2612.26932v1#page=36) explicitly proves $f(t)=\operatorname{NPO}(t+1)-1$. The threshold definition and interlacing give $M(t)=\operatorname{NPO}(t+1)-1$.
+[Elphick, Kumar, Pragada and Jung Spier, Lemma 2.3](https://arxiv.org/pdf/2609.06319v1#page=3) yields a nonsingular induced subgraph preserving both nonzero indices. Their unnumbered argument just before §3 proves $M(t)=P(t)+t$. [Acevedo, Blekherman, Debus, Lee and Riener, Proposition 5.3](https://arxiv.org/pdf/2612.26932v1#page=36) explicitly proves $f(t)=\mathop{\mathrm{NPO}}(t+1)-1$. The threshold definition and interlacing give $M(t)=\mathop{\mathrm{NPO}}(t+1)-1$.
 
 The remaining identifications use the following reductions.
 
@@ -31,4 +31,4 @@ In particular $n^+(5)=16$ and $n^+(6)=22$ follow from the two computer-assisted 
 
 ## Locally positive semidefinite matrices
 
-[Theorem 5.8 of Acevedo, Blekherman, Debus, Lee and Riener](https://arxiv.org/pdf/2612.26932v1#page=37) together with their Proposition 5.3 gives one further interpretation. The maximum rank of a locally singular, 2-locally positive semidefinite matrix of arbitrary order with at most $t+1$ positive eigenvalues is $\operatorname{NPO}(t+1)$.
+[Theorem 5.8 of Acevedo, Blekherman, Debus, Lee and Riener](https://arxiv.org/pdf/2612.26932v1#page=37) together with their Proposition 5.3 gives one further interpretation. The maximum rank of a locally singular, 2-locally positive semidefinite matrix of arbitrary order with at most $t+1$ positive eigenvalues is $\mathop{\mathrm{NPO}}(t+1)$.

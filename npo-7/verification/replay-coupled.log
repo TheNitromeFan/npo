@@ -1,0 +1,231 @@
+Graphs, q <= 4
+n 1, classes 1, alpha <= 3: 1
+n 2, classes 2, alpha <= 3: 2
+n 3, classes 4, alpha <= 3: 4
+n 4, classes 11, alpha <= 3: 10
+n 5, classes 33, alpha <= 3: 29
+n 6, classes 132, alpha <= 3: 109
+n 7, classes 659, alpha <= 3: 477
+n 8, classes 3845, alpha <= 3: 2001
+n 9, classes 10429, alpha <= 3: 2908
+n 10, classes 14429, alpha <= 3: 1113
+n 11, classes 10810, alpha <= 3: 51
+n 12, classes 4473, alpha <= 3: 0
+n 13, classes 993, alpha <= 3: 0
+n 14, classes 110, alpha <= 3: 0
+n 15, classes 2, alpha <= 3: 0
+n 16, classes 0, alpha <= 3: 0
+Cones, q <= 5 (n excludes the cone vertex)
+n 1, classes 1
+n 2, classes 2
+n 3, classes 4
+n 4, classes 11
+n 5, classes 34
+n 6, classes 145
+n 7, classes 801
+n 8, classes 5855
+n 9, classes 39693
+n 10, classes 82148
+n 11, classes 71328
+   degree 11, eligible cones 18059, survivors 0
+n 12, classes 32195
+   degree 12, eligible cones 10739, survivors 0
+n 13, classes 8703
+   degree 13, eligible cones 694, survivors 0
+n 14, classes 1424
+   degree 14, eligible cones 189, survivors 0
+n 15, classes 114
+   degree 15, eligible cones 2, survivors 0
+n 16, classes 2
+   degree 16, eligible cones 0, survivors 0
+n 17, classes 0
+Verified: no order-22 graph with q <= 5 and minimum degree >= 11.
+5 Counter({3: 955, 4: 247, 2: 200, 5: 1})
+6 Counter({3: 3949, 2: 2068, 4: 562, 1: 176, 5: 11})
+b=5 n=1 time=0.076 leaves=74 roots=74 valid=0 here=0 pairs=0 cores=0 deg5=0
+b=5 n=2 time=0.165 leaves=296 roots=296 valid=0 here=0 pairs=0 cores=0 deg5=0
+b=5 n=3 time=0.229 leaves=688 roots=688 valid=0 here=0 pairs=0 cores=0 deg5=0
+b=5 n=4 time=0.298 leaves=763 roots=763 valid=18 here=18 pairs=171 cores=1 deg5=0
+b=5 n=5 time=0.334 leaves=805 roots=805 valid=18 here=0 pairs=171 cores=1 deg5=0
+b=5 n=6 time=0.422 leaves=933 roots=933 valid=18 here=0 pairs=171 cores=1 deg5=0
+b=5 n=7 time=0.502 leaves=1060 roots=1060 valid=18 here=0 pairs=171 cores=1 deg5=0
+b=5 n=8 time=0.55 leaves=1210 roots=1210 valid=18 here=0 pairs=171 cores=1 deg5=0
+b=5 n=9 time=0.586 leaves=1292 roots=1292 valid=32 here=14 pairs=216 cores=2 deg5=8
+b=5 n=10 time=0.626 leaves=1630 roots=1630 valid=32 here=0 pairs=216 cores=2 deg5=8
+counts 2762350 5805 6381 6499 6484 57426 30626 292 0 0
+b=5 n=100 time=6.825 leaves=52274 roots=52068 valid=9898 here=15 pairs=2762350 cores=62 deg5=333
+counts 9382738 28355 29522 30076 29883 334178 133585 2077 0 0
+b=5 n=200 time=14.813 leaves=90238 roots=90032 valid=19554 here=34 pairs=9382738 cores=150 deg5=737
+counts 10816721 35864 37955 38626 38412 410286 171085 2567 0 0
+b=5 n=300 time=23.814 leaves=165634 roots=165162 valid=29683 here=1 pairs=10816721 cores=231 deg5=1425
+counts 11241046 46568 50203 51214 50850 559034 231911 3639 0 0
+b=5 n=400 time=31.906 leaves=189556 roots=189084 valid=34646 here=21 pairs=11241046 cores=288 deg5=1785
+counts 12309836 72646 78846 80441 79771 879943 361140 6896 0 0
+b=5 n=500 time=40.104 leaves=228992 roots=228520 valid=44304 here=72 pairs=12309836 cores=373 deg5=2446
+counts 12410133 75813 82553 84180 83495 910411 373482 7109 0 0
+b=5 n=600 time=47.899 leaves=238271 roots=237799 valid=46576 here=0 pairs=12410133 cores=441 deg5=2647
+counts 12455200 76360 83472 85114 84428 911525 374114 7171 0 0
+b=5 n=700 time=52.591 leaves=242168 roots=241696 valid=47791 here=121 pairs=12455200 cores=494 deg5=2688
+counts 12951103 89253 97552 99612 98701 1066700 447127 14098 0 0
+b=5 n=800 time=60.598 leaves=277795 roots=277323 valid=54606 here=40 pairs=12951103 cores=562 deg5=3108
+counts 13185746 93368 102135 104288 103340 1097538 466492 15861 0 0
+b=5 n=900 time=68.323 leaves=299355 roots=298883 valid=57805 here=0 pairs=13185746 cores=612 deg5=3319
+counts 13456577 94169 103223 105382 104432 1098928 467409 15961 0 0
+b=5 n=1000 time=74.79 leaves=311711 roots=311239 valid=60859 here=95 pairs=13456577 cores=664 deg5=3433
+counts 13911888 113286 123966 127071 125615 1377452 553209 35134 0 0
+b=5 n=1100 time=81.347 leaves=328620 roots=328148 valid=65338 here=365 pairs=13911888 cores=738 deg5=3790
+counts 14113715 133104 145758 149488 147841 1658771 662907 46793 0 0
+b=5 n=1200 time=87.126 leaves=343535 roots=343063 valid=69210 here=13 pairs=14113715 cores=823 deg5=4069
+counts 14137061 136552 150023 153685 151985 1682835 677991 46962 0 0
+b=5 n=1300 time=90.47 leaves=347278 roots=346806 valid=70180 here=2 pairs=14137061 cores=902 deg5=4098
+counts 14194849 154919 170818 175290 172785 1946984 767473 64698 0 0
+b=5 n=1400 time=96.207 leaves=359339 roots=358742 valid=72526 here=68 pairs=14194849 cores=991 deg5=4278
+counts 14250667 169853 186803 191898 189069 2280737 885748 78730 0 0
+b=6 n=1 time=0.032 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=2 time=0.053 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=3 time=0.059 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=4 time=0.065 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=5 time=0.069 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=6 time=0.069 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=7 time=0.085 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=8 time=0.09 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=9 time=0.092 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+b=6 n=10 time=0.116 leaves=0 roots=0 valid=0 here=0 pairs=0 cores=0 deg6=0
+counts 2034 2015 0 0 0 0 0 0 0 0 0 0
+b=6 n=100 time=1.28 leaves=193 roots=193 valid=193 here=0 pairs=2034 cores=25 deg6=911
+counts 3635665 3572664 0 0 0 0 0 0 0 0 0 0
+b=6 n=200 time=5.023 leaves=5669 roots=5668 valid=5668 here=0 pairs=3635665 cores=58 deg6=21153
+counts 3724429 3660429 0 0 0 0 0 0 0 0 0 0
+b=6 n=300 time=6.407 leaves=6662 roots=6661 valid=6661 here=0 pairs=3724429 cores=99 deg6=24907
+counts 3770520 3704933 1 1 0 0 0 0 0 0 0 0
+b=6 n=400 time=7.721 leaves=7320 roots=7319 valid=7319 here=0 pairs=3770520 cores=139 deg6=27644
+counts 4927511 4814403 1 1 0 0 0 0 0 0 0 0
+b=6 n=500 time=9.874 leaves=9674 roots=9673 valid=9673 here=0 pairs=4927511 cores=171 deg6=37349
+counts 5039435 4924097 1 1 0 0 0 0 0 0 0 0
+b=6 n=600 time=11.018 leaves=10705 roots=10698 valid=10698 here=0 pairs=5039435 cores=196 deg6=41225
+counts 5039641 4924285 1 1 0 0 0 0 0 0 0 0
+b=6 n=700 time=11.607 leaves=10749 roots=10742 valid=10742 here=0 pairs=5039641 cores=205 deg6=41444
+counts 5062778 4946181 5 5 0 1 1 1 0 0 0 0
+b=6 n=800 time=12.562 leaves=11279 roots=11272 valid=11272 here=0 pairs=5062778 cores=230 deg6=43455
+counts 5723232 5554446 39 34 0 15 9 9 0 0 0 0
+b=6 n=900 time=13.786 leaves=13458 roots=13451 valid=13451 here=0 pairs=5723232 cores=268 deg6=50719
+counts 21779400 21292486 41 36 0 16 9 9 0 0 0 0
+b=6 n=1000 time=20.613 leaves=20521 roots=20514 valid=20514 here=1 pairs=21779400 cores=313 deg6=72882
+counts 22844410 22287610 44 39 0 17 10 10 0 0 0 0
+b=6 n=1100 time=22.953 leaves=23963 roots=23956 valid=23956 here=1 pairs=22844410 cores=349 deg6=85328
+counts 23054717 22481750 44 39 0 17 10 10 0 0 0 0
+b=6 n=1200 time=25.076 leaves=25399 roots=25392 valid=25392 here=19 pairs=23054717 cores=386 deg6=90728
+counts 23446795 22855327 46 40 0 18 11 11 0 0 0 0
+b=6 n=1300 time=27.801 leaves=28332 roots=28319 valid=28319 here=2 pairs=23446795 cores=433 deg6=102386
+counts 23905988 23310152 48 42 0 20 12 12 0 0 0 0
+b=6 n=1400 time=30.168 leaves=30524 roots=30503 valid=30503 here=0 pairs=23905988 cores=474 deg6=111858
+counts 23986813 23386267 48 42 0 20 12 12 0 0 0 0
+b=6 n=1500 time=32.062 leaves=31731 roots=31710 valid=31710 here=0 pairs=23986813 cores=509 deg6=116602
+counts 24113375 23502157 49 43 0 20 12 12 0 0 0 0
+b=6 n=1600 time=34.545 leaves=32861 roots=32840 valid=32840 here=0 pairs=24113375 cores=546 deg6=120390
+counts 24119942 23508677 51 45 0 21 12 12 0 0 0 0
+b=6 n=1700 time=35.911 leaves=33100 roots=33079 valid=33079 here=3 pairs=24119942 cores=571 deg6=121593
+counts 24120743 23509426 52 46 0 21 12 12 0 0 0 0
+b=6 n=1800 time=36.587 leaves=33199 roots=33178 valid=33178 here=0 pairs=24120743 cores=585 deg6=122066
+counts 24120863 23509540 52 46 0 21 12 12 0 0 0 0
+b=6 n=1900 time=37.094 leaves=33222 roots=33201 valid=33201 here=0 pairs=24120863 cores=588 deg6=122133
+counts 24375198 23752941 61 55 0 28 16 12 0 0 0 0
+b=6 n=2000 time=38.891 leaves=34586 roots=34565 valid=34565 here=0 pairs=24375198 cores=610 deg6=126532
+counts 24409764 23785910 88 80 0 44 27 18 0 0 0 0
+b=6 n=2100 time=40.493 leaves=35265 roots=35244 valid=35244 here=0 pairs=24409764 cores=651 deg6=128824
+counts 24415195 23790678 104 93 0 49 31 20 0 0 0 0
+b=6 n=2200 time=42.209 leaves=35643 roots=35622 valid=35622 here=2 pairs=24415195 cores=688 deg6=130252
+counts 24418223 23793679 104 93 0 49 31 20 0 0 0 0
+b=6 n=2300 time=43.11 leaves=35834 roots=35813 valid=35813 here=10 pairs=24418223 cores=708 deg6=130916
+counts 24418863 23794284 109 97 0 51 32 21 0 0 0 0
+b=6 n=2400 time=43.852 leaves=35941 roots=35920 valid=35920 here=0 pairs=24418863 cores=728 deg6=131303
+counts 24420099 23795501 109 97 0 51 32 21 0 0 0 0
+b=6 n=2500 time=45.091 leaves=36056 roots=36035 valid=36035 here=0 pairs=24420099 cores=741 deg6=131859
+counts 24420217 23795619 109 97 0 51 32 21 0 0 0 0
+b=6 n=2600 time=45.894 leaves=36084 roots=36063 valid=36063 here=0 pairs=24420217 cores=746 deg6=131952
+counts 24420462 23795863 109 97 0 51 32 21 0 0 0 0
+b=6 n=2700 time=46.982 leaves=36132 roots=36111 valid=36111 here=1 pairs=24420462 cores=756 deg6=132101
+counts 24420736 23796123 109 97 0 51 32 21 0 0 0 0
+b=6 n=2800 time=47.577 leaves=36198 roots=36177 valid=36177 here=0 pairs=24420736 cores=773 deg6=132286
+counts 24420809 23796172 109 97 0 51 32 21 0 0 0 0
+b=6 n=2900 time=48.325 leaves=36215 roots=36194 valid=36194 here=0 pairs=24420809 cores=776 deg6=132339
+counts 24420906 23796268 109 97 0 51 32 21 0 0 0 0
+b=6 n=3000 time=49.246 leaves=36252 roots=36231 valid=36231 here=0 pairs=24420906 cores=786 deg6=132479
+counts 24421255 23796604 109 97 0 51 32 21 0 0 0 0
+b=6 n=3100 time=49.96 leaves=36301 roots=36280 valid=36280 here=7 pairs=24421255 cores=794 deg6=132626
+counts 24421825 23797115 110 98 0 51 32 21 0 0 0 0
+b=6 n=3200 time=50.784 leaves=36405 roots=36384 valid=36384 here=1 pairs=24421825 cores=808 deg6=132981
+counts 24427633 23802885 111 99 0 51 32 21 0 0 0 0
+b=6 n=3300 time=51.881 leaves=36641 roots=36620 valid=36620 here=0 pairs=24427633 cores=826 deg6=133928
+counts 24431150 23806324 112 100 0 51 32 21 0 0 0 0
+b=6 n=3400 time=52.633 leaves=36846 roots=36825 valid=36825 here=0 pairs=24431150 cores=839 deg6=134674
+counts 24546695 23917390 113 101 0 51 32 21 0 0 0 0
+b=6 n=3500 time=54.295 leaves=37577 roots=37556 valid=37556 here=0 pairs=24546695 cores=860 deg6=137089
+counts 24854390 24209675 130 118 0 61 41 25 0 0 0 0
+b=6 n=3600 time=56.572 leaves=38908 roots=38887 valid=38887 here=0 pairs=24854390 cores=893 deg6=141437
+counts 26072735 25395624 136 124 0 63 43 27 0 0 0 0
+b=6 n=3700 time=59.51 leaves=40990 roots=40969 valid=40969 here=7 pairs=26072735 cores=930 deg6=149449
+counts 26147458 25467289 140 128 0 66 45 28 0 0 0 0
+b=6 n=3800 time=63.475 leaves=42226 roots=42205 valid=42205 here=158 pairs=26147458 cores=973 deg6=153782
+counts 27593016 26824701 140 128 0 66 45 28 0 0 0 0
+b=6 n=3900 time=65.061 leaves=44073 roots=44052 valid=44052 here=0 pairs=27593016 cores=981 deg6=159476
+counts 27593071 26824732 140 128 0 66 45 28 0 0 0 0
+b=6 n=4000 time=65.663 leaves=44083 roots=44062 valid=44062 here=0 pairs=27593071 cores=982 deg6=159510
+counts 27593071 26824732 140 128 0 66 45 28 0 0 0 0
+b=6 n=4100 time=66.078 leaves=44083 roots=44062 valid=44062 here=0 pairs=27593071 cores=982 deg6=159510
+counts 27593089 26824750 140 128 0 66 45 28 0 0 0 0
+b=6 n=4200 time=66.505 leaves=44090 roots=44069 valid=44069 here=0 pairs=27593089 cores=984 deg6=159536
+counts 27595341 26826876 140 128 0 66 45 28 0 0 0 0
+b=6 n=4300 time=67.646 leaves=44244 roots=44223 valid=44223 here=0 pairs=27595341 cores=995 deg6=160034
+counts 27596987 26828411 140 128 0 66 45 28 0 0 0 0
+b=6 n=4400 time=68.359 leaves=44329 roots=44308 valid=44308 here=0 pairs=27596987 cores=1001 deg6=160305
+counts 27597389 26828801 140 128 0 66 45 28 0 0 0 0
+b=6 n=4500 time=69.071 leaves=44381 roots=44360 valid=44360 here=0 pairs=27597389 cores=1009 deg6=160449
+counts 27598422 26829819 140 128 0 66 45 28 0 0 0 0
+b=6 n=4600 time=70.062 leaves=44481 roots=44460 valid=44460 here=0 pairs=27598422 cores=1022 deg6=160771
+counts 27598865 26830250 142 128 0 66 45 28 0 0 0 0
+b=6 n=4700 time=70.802 leaves=44550 roots=44529 valid=44529 here=9 pairs=27598865 cores=1033 deg6=161061
+counts 27605378 26836638 177 160 0 85 61 31 0 0 0 0
+b=6 n=4800 time=72.105 leaves=44805 roots=44784 valid=44784 here=0 pairs=27605378 cores=1059 deg6=161927
+counts 27605427 26836683 181 162 0 85 61 31 0 0 0 0
+b=6 n=4900 time=72.915 leaves=44826 roots=44805 valid=44805 here=0 pairs=27605427 cores=1066 deg6=162000
+counts 27605510 26836762 181 162 0 85 61 31 0 0 0 0
+b=6 n=5000 time=73.64 leaves=44847 roots=44826 valid=44826 here=0 pairs=27605510 cores=1072 deg6=162056
+counts 27606335 26837582 181 162 0 85 61 31 0 0 0 0
+b=6 n=5100 time=74.551 leaves=44910 roots=44889 valid=44889 here=0 pairs=27606335 cores=1077 deg6=162329
+counts 27643430 26871685 211 192 0 105 79 38 0 0 0 0
+b=6 n=5200 time=76.349 leaves=45666 roots=45645 valid=45645 here=0 pairs=27643430 cores=1108 deg6=165094
+counts 27644047 26872186 219 200 0 110 84 40 0 0 0 0
+b=6 n=5300 time=77.313 leaves=45733 roots=45712 valid=45712 here=0 pairs=27644047 cores=1115 deg6=165375
+counts 27649054 26876634 235 212 0 118 90 44 0 0 0 0
+b=6 n=5400 time=78.976 leaves=45995 roots=45974 valid=45974 here=0 pairs=27649054 cores=1138 deg6=166478
+counts 27649054 26876634 235 212 0 118 90 44 0 0 0 0
+b=6 n=5500 time=79.523 leaves=45995 roots=45974 valid=45974 here=0 pairs=27649054 cores=1138 deg6=166478
+counts 27649057 26876637 235 212 0 118 90 44 0 0 0 0
+b=6 n=5600 time=80.034 leaves=45998 roots=45977 valid=45977 here=0 pairs=27649057 cores=1141 deg6=166486
+counts 27649147 26876723 235 212 0 118 90 44 0 0 0 0
+b=6 n=5700 time=80.514 leaves=46020 roots=45999 valid=45999 here=0 pairs=27649147 cores=1147 deg6=166531
+counts 27649147 26876723 235 212 0 118 90 44 0 0 0 0
+b=6 n=5800 time=80.822 leaves=46020 roots=45999 valid=45999 here=0 pairs=27649147 cores=1147 deg6=166531
+counts 27649157 26876733 235 212 0 118 90 44 0 0 0 0
+b=6 n=5900 time=81.313 leaves=46024 roots=46003 valid=46003 here=0 pairs=27649157 cores=1148 deg6=166543
+counts 27649202 26876778 235 212 0 118 90 44 0 0 0 0
+b=6 n=6000 time=81.796 leaves=46033 roots=46012 valid=46012 here=0 pairs=27649202 cores=1149 deg6=166564
+counts 27649202 26876778 235 212 0 118 90 44 0 0 0 0
+b=6 n=6100 time=82.401 leaves=46033 roots=46012 valid=46012 here=0 pairs=27649202 cores=1149 deg6=166564
+counts 27649202 26876778 235 212 0 118 90 44 0 0 0 0
+b=6 n=6200 time=83.047 leaves=46033 roots=46012 valid=46012 here=0 pairs=27649202 cores=1149 deg6=166564
+counts 27649207 26876783 235 212 0 118 90 44 0 0 0 0
+b=6 n=6300 time=83.745 leaves=46038 roots=46017 valid=46017 here=0 pairs=27649207 cores=1154 deg6=166583
+counts 27649207 26876783 235 212 0 118 90 44 0 0 0 0
+b=6 n=6400 time=84.492 leaves=46038 roots=46017 valid=46017 here=0 pairs=27649207 cores=1154 deg6=166583
+counts 27650944 26878494 235 212 0 118 90 44 0 0 0 0
+b=6 n=6500 time=85.22 leaves=46199 roots=46178 valid=46178 here=0 pairs=27650944 cores=1175 deg6=167206
+counts 27655663 26882917 242 216 0 119 91 45 0 0 0 0
+b=6 n=6600 time=86.481 leaves=46594 roots=46573 valid=46573 here=0 pairs=27655663 cores=1214 deg6=168596
+counts 27658859 26885886 254 228 0 126 98 47 0 0 0 0
+b=6 n=6700 time=87.199 leaves=46816 roots=46795 valid=46795 here=0 pairs=27658859 cores=1242 deg6=169407
+counts 27658968 26885992 270 244 0 142 113 47 0 0 0 0
+final H=6766 leaves=46864 roots=46820 valid=46820 pairs=27658968 cores=1246 deg6=169488
+positive 21 after range 0 extensions 0 0 0 0 0
+All requested stages completed successfully.

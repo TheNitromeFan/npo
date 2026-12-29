@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.out
+*.o
+*.obj
+*.aux
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+.DS_Store
+Thumbs.db
+/npo-6/verify
+/npo-6/extremal/*.g6
+/verify-6
+/census21/

@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.96in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{20,47,68}
+\definecolor{sea}{RGB}{7,96,103}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Six formulations of an extremal graph inertia problem},pdfauthor={}}
+\newcommand{\NPO}{\operatorname{NPO}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\sourceheading}[1]{\par\medskip\noindent{\color{ink}\large\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{sea}\textsf{\textbf{SPECTRAL GRAPH THEORY}\quad / \quad #1}}\par\medskip{\color{ink}\hrule height 1pt}\medskip}
+\newcommand{\rowtitle}[1]{\par\smallskip\noindent{\bfseries #1}\quad}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\topline{SOURCES AND CONVENTIONS}
+\noindent{\color{ink}\LARGE\bfseries Six formulations of an extremal graph inertia problem\par}
+\medskip
+\noindent For a finite simple graph $G$, let $p(G),q(G),z(G)$ count the positive, negative and zero eigenvalues of its adjacency matrix, with multiplicity. For every integer $t\ge1$,
+\[
+ \boxed{\displaystyle A_t=n^+(t)=P(t)=f(t)-t=M(t)-t=\NPO(t+1)-t-1.}
+\]
+The chain combines several papers. The two identities below are proved explicitly.
+The remaining identifications follow from the definitions and the reductions on page 2.
+
+\sourceheading{Explicit identities}
+\rowtitle{$M(t)=P(t)+t$.}
+Elphick, Kumar, Pragada and Jung Spier~\cite{EKPS}, \href{https://arxiv.org/pdf/2609.06319v1\#page=4}{\S2, p.~4}, define
+\[
+ P(t)=\max_{q(G)\le t}p(G),\qquad
+ M(t)=\max_{q(G)+z(G)\le t}|V(G)|.
+\]
+They prove the identity in the unnumbered argument ending just above \S3.
+\href{https://arxiv.org/pdf/2609.06319v1\#page=3}{Lemma 2.3, p.~3} is the input that produces a nonsingular induced subgraph preserving $p$ and $q$.
+
+\rowtitle{$f(t)=\NPO(t+1)-1$.}
+Acevedo, Blekherman, Debus, Lee and Riener~\cite{ABDLR},
+\href{https://arxiv.org/pdf/2612.26932v1\#page=36}{\S5, Proposition 5.3, pp.~36--37},
+state and prove both inequalities. The text following the statement credits Lemma~2.3 of~\cite{EKPS} as a route to the result. The proof starts with $q(G)\le t$ in one direction and constructs a graph with $q=t$ in the other. It thus covers both conventions for $f$.
+
+\sourceheading{Definitions and attribution}
+\rowtitle{$A_t$ and $n^+(t)$.}
+Torga\v{s}ev~\cite{T}, \href{https://emis.de/ft/23770\#page=1}{pp.~25--26, Proposition~1 and the display after Theorem~A}, takes the supremum of $p$ over connected canonical graphs with $q=t$. Theorem~A gives finiteness.
+\href{https://emis.de/ft/23770\#page=3}{Theorem~1, p.~27}, gives the whole interval of possible values.
+Akbari, Elphick, Kumar, Pragada and Tang~\cite{AEKPT}, \href{https://arxiv.org/pdf/2508.01163v3\#page=3}{\S2, pp.~3--4}, define $n^+(t)$ before Table~1 over reduced graphs with $q=t$, allowing disconnected graphs. They paraphrase Torga\v{s}ev using $n^+(t)$ after Theorem~2.4. Their $n(t)$ counts maximum reduced order, a different parameter.
+
+\rowtitle{$f(t)$.}
+Akbari, Cameron and Khosrovshahi~\cite{ACK}, \href{https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/library/preprints/ranks.pdf\#page=15}{Remark~2 after Theorem~12, pp.~15--16}, define the maximum rank with \emph{exactly} $t$ negatives. Theorem~12 proves boundedness. Remark~2 credits Torga\v{s}ev for $f(2)=5$ and $f(3)=9$. In \href{https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/ranksign.pdf\#page=16}{Cameron's other copy} the definition begins on p.~16.
+
+\rowtitle{$\NPO(k)$.}
+Charles, Farber, Johnson and Kennedy-Shaffer~\cite{CFJK}, \href{https://arxiv.org/pdf/1108.4810v3\#page=4}{\S3, p.~4, before Theorem~3.1}, define the least order from which $q+z\ge k$ holds universally. Thus $M(t)=\NPO(t+1)-1$ by definition. \href{https://arxiv.org/pdf/1108.4810v3\#page=7}{Corollary~4.2, p.~7}, justifies the equivalent single-order formulation.
+\newpage
+\topline{PROOF AND REFERENCES}
+\noindent{\color{ink}\LARGE\bfseries A proof with the conventions made explicit\par}
+\medskip
+\noindent Write $B_t=\max\{p(G):q(G)=t\}$ over all finite simple graphs.
+The maximum exists by Theorem~12 of~\cite{ACK}. Every graph with $q=t$ has rank $p+t$, so $f(t)=B_t+t$ under the original convention.
+
+\rowtitle{Exactly versus at most.}
+If $q(G)=s\le t$, adjoining $t-s$ disjoint copies of $K_2$ gives a graph with $t$ negatives, $p(G)+t-s$ positives and rank $\rk G+2(t-s)$. Consequently $P(t)=B_t$ and the maximum rank is also unchanged if $q=t$ is replaced by $q\le t$.
+
+\rowtitle{Connected and reduced graphs.}
+Discard isolated vertices. To join two nontrivial components, choose one vertex $v,w$ from each, respectively, and add a new vertex $u$ adjacent precisely to $N(v)\cup N(w)$. The neighborhoods are disjoint, and $\{u,v,w\}$ is independent. The new adjacency row for $u$ equals the sum of the rows for $v$ and $w$. Subtracting these rows and then the corresponding columns gives a matrix congruent to the enlarged adjacency matrix, namely the old adjacency matrix direct summed with $[0]$.
+This preserves both $p$ and $q$. See \cite[Lemma~3.4 and Remark~3.5, p.~323]{DHH} and \cite[Lemma~2.5, type~II]{DHHSW}.
+
+Iterate until connected. As $t\ge1$, there is at least one nontrivial component. Collapsing vertices with identical open neighborhoods preserves both indices by \cite[Proposition~1]{T} or \cite[Lemma~3.2]{AEKPT}. The connected canonical graph obtained is reduced. Thus $B_t\le A_t\le n^+(t)\le B_t$.
+
+\rowtitle{Rank and order.}
+Lemma~2.3 of~\cite{EKPS} applied to a graph attaining $B_t$ gives a nonsingular induced subgraph of order $B_t+t$ with exactly $t$ negatives. Hence $M(t)\ge B_t+t$. Conversely, every graph with $q+z\le t$ has order $p+q+z\le P(t)+t=B_t+t$. This proves the full chain using the threshold definition on page~1.
+\hfill$\square$
+
+\medskip
+\noindent\textbf{Locally PSD consequence.}
+Combining Proposition~5.3 with \href{https://arxiv.org/pdf/2612.26932v1\#page=37}{Theorem~5.8 of~\cite{ABDLR}} identifies $\NPO(t+1)$ with the maximum rank of a locally singular, $2$-locally positive semidefinite matrix of arbitrary order having at most $t+1$ positive eigenvalues.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{T} A. Torga\v{s}ev, \href{https://emis.de/ft/23770}{On the numbers of positive and negative eigenvalues of a graph}, \emph{Publ. Inst. Math. (Beograd)} \textbf{51}(65) (1992), 25--28.
+\bibitem{ACK} S. Akbari, P. J. Cameron and G. B. Khosrovshahi, \href{https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/library/preprints/ranks.pdf}{Ranks and signatures of adjacency matrices}, manuscript (2004).
+\bibitem{CFJK} Z. B. Charles, M. Farber, C. R. Johnson and L. Kennedy-Shaffer, \href{https://arxiv.org/abs/1108.4810v3}{Nonpositive eigenvalues of the adjacency matrix and lower bounds for Laplacian eigenvalues}, \emph{Discrete Math.} \textbf{313} (2013), 1441--1451.
+\bibitem{DHH} F. Duan, Q. Huang and X. Huang, \href{https://doi.org/10.26493/1855-3974.1516.58f}{On graphs with exactly two positive eigenvalues}, \emph{Ars Math. Contemp.} \textbf{17} (2019), 319--347.
+\bibitem{DHHSW} F. Duan, Q. Huang, X. Huang, Z. Stani\'c and J. Wang, \href{https://arxiv.org/abs/1805.09151v3}{A complete characterization of graphs with exactly two positive eigenvalues}, \emph{Adv. Appl. Math.} \textbf{144} (2023), 102457.
+\bibitem{AEKPT} S. Akbari, C. Elphick, H. Kumar, S. Pragada and Q. Tang, \href{https://arxiv.org/abs/2508.01163v3}{A new conjecture on the inertia of graphs}, \emph{Discrete Math.} \textbf{349} (2026), 114953.
+\bibitem{EKPS} C. Elphick, H. Kumar, S. Pragada and T. Jung Spier, \href{https://arxiv.org/abs/2609.06319v1}{Resolution of a problem of Mohar on non-positive inertia}, arXiv:2609.06319v1 (2026).
+\bibitem{ABDLR} J. Acevedo, G. Blekherman, S. Debus, S. Lee and C. Riener, \href{https://arxiv.org/abs/2612.26932v1}{Eigenvalues of locally positive semidefinite matrices: Frames, Grassmannians, Graphs, and the GTZ Conjecture}, arXiv:2612.26932v1 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

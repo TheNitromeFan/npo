@@ -1,0 +1,11 @@
+s=3 h=15 total=2 eligible=2 wrong inertia=0
+s=4 h=14 total=110 eligible=110 wrong inertia=0
+s=5 h=13 total=993 eligible=993 wrong inertia=0
+s=6 h=12 total=4473 eligible=3962 wrong inertia=0
+s=7 h=11 total=10810 eligible=1065 wrong inertia=0
+s=8 h=10 total=14429 eligible=648 wrong inertia=0
+s=9 h=9 total=10429 eligible=0 wrong inertia=0
+s=10 h=8 total=3845 eligible=2 wrong inertia=0
+m=19 signed classes=3000 wrong inertia=0 s=3 count=174 s=4 count=1939 s=5 count=885 s=6 count=2
+m=20 signed classes=54 wrong inertia=0 s=4 count=20 s=5 count=34
+m=21 signed classes=5 wrong inertia=0 s=5 count=3 s=6 count=2

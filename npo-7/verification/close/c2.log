@@ -1,0 +1,489 @@
+20 with candidates 0 t 1.368
+40 with candidates 0 t 3.999
+60 with candidates 0 t 5.817
+80 with candidates 0 t 6.675
+100 with candidates 0 t 8.631
+120 with candidates 0 t 12.657
+140 with candidates 0 t 16.615
+160 with candidates 0 t 20.08
+180 with candidates 0 t 23.233
+200 with candidates 0 t 25.076
+220 with candidates 0 t 27.428
+240 with candidates 0 t 28.688
+large 163879 autos 2 weak 15640921
+slow 252 at 35.499 sec, dep 5 max pool 548 bottom 11 pairs 102311
+260 with candidates 0 t 36.463
+280 with candidates 0 t 39.573
+slow 290 at 42.782 sec, dep 5 max pool 276 bottom 11 pairs 62664
+slow 297 at 44.92 sec, dep 3 max pool 90 bottom 11 pairs 41637
+slow 298 at 46.692 sec, dep 4 max pool 222 bottom 11 pairs 51166
+slow 299 at 47.792 sec, dep 0 max pool 50 bottom 11 pairs 30642
+300 with candidates 0 t 47.794
+320 with candidates 0 t 51.663
+slow 331 at 55.228 sec, dep 6 max pool 381 bottom 11 pairs 96614
+340 with candidates 0 t 56.172
+360 with candidates 0 t 58.857
+380 with candidates 0 t 61.563
+slow 388 at 64.972 sec, dep 5 max pool 298 bottom 11 pairs 65007
+400 with candidates 0 t 67.753
+slow 407 at 71.759 sec, dep 7 max pool 253 bottom 11 pairs 58677
+420 with candidates 0 t 74.659
+slow 427 at 76.473 sec, dep 7 max pool 496 bottom 11 pairs 106510
+440 with candidates 0 t 78.545
+460 with candidates 0 t 79.631
+480 with candidates 0 t 80.654
+500 with candidates 0 t 81.724
+520 with candidates 0 t 82.942
+540 with candidates 0 t 85.029
+slow 540 at 86.078 sec, dep 5 max pool 226 bottom 11 pairs 54337
+slow 545 at 87.664 sec, dep 5 max pool 234 bottom 11 pairs 49250
+560 with candidates 0 t 89.605
+580 with candidates 0 t 91.246
+600 with candidates 0 t 93.189
+620 with candidates 0 t 94.626
+640 with candidates 0 t 95.354
+660 with candidates 0 t 96.016
+680 with candidates 0 t 96.661
+700 with candidates 0 t 97.818
+720 with candidates 0 t 98.687
+740 with candidates 0 t 99.533
+760 with candidates 0 t 101.028
+780 with candidates 0 t 101.951
+800 with candidates 0 t 103.018
+slow 807 at 104.817 sec, dep 6 max pool 522 bottom 11 pairs 96943
+slow 818 at 108.531 sec, dep 8 max pool 1307 bottom 11 pairs 162665
+820 with candidates 0 t 108.668
+slow 833 at 110.427 sec, dep 5 max pool 229 bottom 11 pairs 78512
+large 272904 autos 1 weak 8783429
+slow 834 at 112.818 sec, dep 4 max pool 208 bottom 11 pairs 68024
+large 167116 autos 8 weak 35712777
+slow 835 at 123.119 sec, dep 6 max pool 730 bottom 11 pairs 219324
+large 119601 autos 2 weak 7911072
+slow 836 at 124.262 sec, dep 4 max pool 205 bottom 11 pairs 61366
+large 139822 autos 2 weak 8802451
+slow 837 at 125.708 sec, dep 4 max pool 167 bottom 11 pairs 68264
+large 147651 autos 1 weak 6017008
+slow 838 at 126.867 sec, dep 3 max pool 99 bottom 11 pairs 49972
+840 with candidates 0 t 127.313
+large 120663 autos 1 weak 5561884
+large 114210 autos 1 weak 5225189
+large 110450 autos 2 weak 13594939
+slow 846 at 132.663 sec, dep 5 max pool 529 bottom 11 pairs 85579
+large 125314 autos 2 weak 14256949
+slow 849 at 137.079 sec, dep 6 max pool 450 bottom 11 pairs 91601
+large 114501 autos 1 weak 5217389
+slow 850 at 138.802 sec, dep 3 max pool 105 bottom 11 pairs 43126
+large 341382 autos 2 weak 24822236
+slow 853 at 153.316 sec, dep 6 max pool 481 bottom 11 pairs 153018
+860 with candidates 0 t 154.919
+slow 860 at 156.161 sec, dep 4 max pool 298 bottom 11 pairs 53356
+slow 863 at 161.639 sec, dep 6 max pool 815 bottom 11 pairs 217083
+slow 866 at 171.466 sec, dep 6 max pool 1328 bottom 11 pairs 256704
+880 with candidates 0 t 175.827
+large 140985 autos 1 weak 5765024
+slow 899 at 181.095 sec, dep 4 max pool 166 bottom 11 pairs 49034
+900 with candidates 0 t 181.095
+large 129825 autos 1 weak 5574774
+slow 901 at 183.497 sec, dep 4 max pool 139 bottom 11 pairs 45715
+920 with candidates 0 t 188.176
+slow 928 at 191.203 sec, dep 5 max pool 529 bottom 11 pairs 113304
+slow 939 at 196.68 sec, dep 6 max pool 533 bottom 11 pairs 119097
+940 with candidates 0 t 196.68
+960 with candidates 0 t 200.307
+large 127543 autos 2 weak 13646278
+slow 973 at 204.478 sec, dep 6 max pool 373 bottom 11 pairs 89032
+980 with candidates 0 t 205.061
+slow 995 at 210.118 sec, dep 5 max pool 426 bottom 11 pairs 88001
+1000 with candidates 0 t 210.754
+large 248857 autos 1 weak 13635640
+slow 1018 at 220.792 sec, dep 5 max pool 327 bottom 11 pairs 89090
+1020 with candidates 0 t 220.972
+1040 with candidates 0 t 222.74
+1060 with candidates 0 t 225.233
+1080 with candidates 0 t 226.503
+slow 1093 at 228.641 sec, dep 6 max pool 544 bottom 11 pairs 70654
+1100 with candidates 0 t 229.098
+1120 with candidates 0 t 230.712
+1140 with candidates 0 t 232.283
+1160 with candidates 0 t 233.11
+1180 with candidates 0 t 233.857
+1200 with candidates 0 t 234.521
+1220 with candidates 0 t 234.97
+1240 with candidates 0 t 235.379
+1260 with candidates 0 t 236.413
+1280 with candidates 0 t 239.598
+1300 with candidates 0 t 240.978
+1320 with candidates 0 t 241.692
+large 151295 autos 1 weak 5935838
+large 186911 autos 1 weak 6945677
+large 134677 autos 1 weak 5563274
+large 134375 autos 1 weak 5561478
+large 178678 autos 1 weak 12129393
+slow 1336 at 247.885 sec, dep 4 max pool 419 bottom 11 pairs 75454
+large 131751 autos 1 weak 5544390
+large 131886 autos 1 weak 5535094
+1340 with candidates 0 t 249.088
+large 137792 autos 1 weak 10157375
+slow 1343 at 250.697 sec, dep 4 max pool 294 bottom 11 pairs 65176
+large 184037 autos 1 weak 6719942
+large 132418 autos 1 weak 5538278
+large 132489 autos 1 weak 5551190
+large 149116 autos 1 weak 10990995
+slow 1358 at 256.867 sec, dep 4 max pool 283 bottom 11 pairs 66891
+1360 with candidates 0 t 257.274
+1380 with candidates 0 t 259.765
+1400 with candidates 0 t 262.307
+1420 with candidates 0 t 263.435
+1440 with candidates 0 t 264.689
+1460 with candidates 0 t 265.854
+1480 with candidates 0 t 267.297
+1500 with candidates 0 t 269.146
+1520 with candidates 0 t 270.988
+1540 with candidates 0 t 272.23
+1560 with candidates 0 t 273.557
+1580 with candidates 0 t 276.532
+1600 with candidates 0 t 279.117
+large 166953 autos 1 weak 6214667
+slow 1601 at 280.557 sec, dep 3 max pool 165 bottom 11 pairs 52336
+large 163571 autos 1 weak 6134914
+slow 1606 at 282.466 sec, dep 2 max pool 204 bottom 11 pairs 51198
+1620 with candidates 0 t 284.821
+1640 with candidates 0 t 286.593
+large 125484 autos 2 weak 30783613
+slow 1649 at 293.647 sec, dep 6 max pool 666 bottom 11 pairs 134763
+1660 with candidates 0 t 295.016
+large 173227 autos 1 weak 6263207
+slow 1679 at 298.357 sec, dep 3 max pool 167 bottom 11 pairs 52817
+1680 with candidates 0 t 298.357
+large 168606 autos 1 weak 6161904
+slow 1684 at 300.94 sec, dep 0 max pool 164 bottom 11 pairs 51622
+1700 with candidates 0 t 303.541
+1720 with candidates 0 t 305.661
+slow 1730 at 308.305 sec, dep 4 max pool 364 bottom 11 pairs 110108
+1740 with candidates 0 t 309.401
+1760 with candidates 0 t 311.105
+1780 with candidates 0 t 312.888
+1800 with candidates 0 t 315.502
+1820 with candidates 0 t 318.253
+1840 with candidates 0 t 319.217
+1860 with candidates 0 t 320.257
+1880 with candidates 0 t 322.101
+1900 with candidates 0 t 323.059
+slow 1907 at 324.79 sec, dep 6 max pool 462 bottom 11 pairs 98415
+1920 with candidates 0 t 325.871
+large 133378 autos 1 weak 9744809
+slow 1937 at 329.306 sec, dep 6 max pool 527 bottom 11 pairs 64743
+1940 with candidates 0 t 329.596
+1960 with candidates 0 t 330.42
+large 102862 autos 1 weak 4721257
+1980 with candidates 0 t 332.029
+2000 with candidates 0 t 332.812
+2020 with candidates 0 t 333.848
+2040 with candidates 0 t 334.772
+2060 with candidates 0 t 336.326
+2080 with candidates 0 t 337.945
+2100 with candidates 0 t 339.926
+2120 with candidates 0 t 342.505
+slow 2126 at 344.231 sec, dep 5 max pool 276 bottom 11 pairs 55455
+slow 2131 at 347.347 sec, dep 7 max pool 496 bottom 11 pairs 102974
+2140 with candidates 0 t 349.855
+slow 2159 at 355.671 sec, dep 5 max pool 319 bottom 11 pairs 61705
+2160 with candidates 0 t 355.671
+large 215103 autos 1 weak 7594471
+slow 2162 at 358.215 sec, dep 3 max pool 173 bottom 11 pairs 58670
+large 130042 autos 2 weak 8341633
+slow 2163 at 361.127 sec, dep 3 max pool 133 bottom 11 pairs 63014
+large 130359 autos 2 weak 8405955
+slow 2164 at 363.636 sec, dep 2 max pool 180 bottom 11 pairs 63874
+slow 2165 at 364.792 sec, dep 3 max pool 204 bottom 11 pairs 79990
+large 130614 autos 2 weak 8426132
+slow 2166 at 366.514 sec, dep 3 max pool 139 bottom 11 pairs 64277
+large 234723 autos 1 weak 7867169
+slow 2168 at 369.29 sec, dep 2 max pool 165 bottom 11 pairs 59482
+large 131446 autos 1 weak 5649548
+slow 2169 at 370.603 sec, dep 3 max pool 113 bottom 11 pairs 43400
+large 215058 autos 1 weak 7373760
+slow 2171 at 373.621 sec, dep 3 max pool 172 bottom 11 pairs 55618
+large 214379 autos 2 weak 18091890
+slow 2172 at 383.297 sec, dep 5 max pool 563 bottom 11 pairs 117304
+slow 2173 at 384.548 sec, dep 3 max pool 76 bottom 11 pairs 39789
+large 132457 autos 12 weak 68693345
+slow 2174 at 402.735 sec, dep 5 max pool 1285 bottom 11 pairs 317613
+large 261545 autos 4 weak 30684761
+slow 2175 at 416.244 sec, dep 6 max pool 762 bottom 11 pairs 182754
+large 212995 autos 1 weak 7395098
+slow 2176 at 418.662 sec, dep 2 max pool 171 bottom 11 pairs 56076
+large 107727 autos 2 weak 7410630
+slow 2177 at 420.122 sec, dep 0 max pool 138 bottom 11 pairs 56231
+2180 with candidates 0 t 421.723
+large 220777 autos 1 weak 7450488
+slow 2181 at 426.224 sec, dep 2 max pool 172 bottom 11 pairs 59950
+large 136715 autos 1 weak 5646829
+slow 2182 at 427.945 sec, dep 2 max pool 112 bottom 11 pairs 46390
+large 217470 autos 1 weak 7372452
+slow 2183 at 430.114 sec, dep 3 max pool 168 bottom 11 pairs 59023
+large 136403 autos 1 weak 5627504
+slow 2184 at 431.831 sec, dep 3 max pool 112 bottom 11 pairs 46063
+large 137741 autos 1 weak 5475683
+slow 2185 at 433.338 sec, dep 0 max pool 161 bottom 11 pairs 44837
+large 229184 autos 1 weak 7557499
+slow 2186 at 435.631 sec, dep 2 max pool 161 bottom 11 pairs 61045
+large 103977 autos 1 weak 4726342
+large 178785 autos 1 weak 6513418
+slow 2194 at 440.015 sec, dep 2 max pool 136 bottom 11 pairs 52398
+large 137407 autos 1 weak 5468942
+slow 2196 at 441.864 sec, dep 0 max pool 136 bottom 11 pairs 44511
+large 178154 autos 1 weak 11202355
+slow 2199 at 446.138 sec, dep 5 max pool 460 bottom 11 pairs 73213
+2200 with candidates 0 t 446.138
+large 262441 autos 2 weak 41129666
+slow 2200 at 466.164 sec, dep 5 max pool 906 bottom 11 pairs 192704
+large 158508 autos 1 weak 11745370
+slow 2215 at 474.893 sec, dep 6 max pool 427 bottom 11 pairs 70261
+large 102643 autos 1 weak 4858386
+2220 with candidates 0 t 477.492
+large 104556 autos 1 weak 4897759
+slow 2226 at 481.282 sec, dep 0 max pool 114 bottom 11 pairs 39124
+large 205294 autos 4 weak 49509858
+slow 2228 at 495.169 sec, dep 7 max pool 830 bottom 11 pairs 219110
+slow 2235 at 498.407 sec, dep 6 max pool 426 bottom 11 pairs 64015
+large 231581 autos 1 weak 7557226
+slow 2239 at 501.672 sec, dep 3 max pool 232 bottom 11 pairs 60828
+2240 with candidates 0 t 501.672
+large 106702 autos 1 weak 4755314
+large 272741 autos 2 weak 19666290
+slow 2243 at 509.873 sec, dep 6 max pool 617 bottom 11 pairs 129811
+large 182370 autos 1 weak 6526788
+slow 2244 at 511.242 sec, dep 0 max pool 219 bottom 11 pairs 52522
+2260 with candidates 0 t 513.773
+2280 with candidates 0 t 517.196
+large 174999 autos 4 weak 43029931
+slow 2295 at 529.26 sec, dep 7 max pool 1352 bottom 11 pairs 210650
+2300 with candidates 0 t 530.68
+large 122274 autos 2 weak 13900793
+slow 2314 at 536.775 sec, dep 5 max pool 458 bottom 11 pairs 85608
+large 191744 autos 1 weak 12133951
+slow 2319 at 542.447 sec, dep 5 max pool 427 bottom 11 pairs 73855
+2320 with candidates 0 t 542.447
+large 123079 autos 2 weak 13822578
+slow 2320 at 544.961 sec, dep 4 max pool 265 bottom 11 pairs 79501
+slow 2322 at 546.404 sec, dep 4 max pool 272 bottom 11 pairs 97736
+large 192249 autos 1 weak 12152512
+slow 2325 at 551.311 sec, dep 6 max pool 402 bottom 11 pairs 74229
+slow 2326 at 553.121 sec, dep 4 max pool 226 bottom 11 pairs 46820
+large 149433 autos 1 weak 10432460
+slow 2328 at 557.557 sec, dep 4 max pool 389 bottom 11 pairs 67120
+slow 2330 at 560.258 sec, dep 4 max pool 240 bottom 11 pairs 68906
+large 480009 autos 1 weak 18968161
+slow 2331 at 577.97 sec, dep 6 max pool 586 bottom 11 pairs 122192
+large 132994 autos 2 weak 32915581
+slow 2332 at 582.442 sec, dep 5 max pool 550 bottom 11 pairs 144976
+large 261760 autos 4 weak 52470615
+slow 2333 at 608.737 sec, dep 6 max pool 1364 bottom 11 pairs 251815
+large 131633 autos 1 weak 10213694
+slow 2334 at 611.127 sec, dep 5 max pool 280 bottom 11 pairs 61284
+large 102257 autos 1 weak 8549766
+slow 2336 at 612.878 sec, dep 4 max pool 218 bottom 11 pairs 56611
+slow 2338 at 614.556 sec, dep 4 max pool 404 bottom 11 pairs 52299
+large 121161 autos 1 weak 9825814
+slow 2339 at 617.263 sec, dep 5 max pool 277 bottom 11 pairs 58054
+2340 with candidates 0 t 617.263
+slow 2340 at 618.525 sec, dep 4 max pool 407 bottom 11 pairs 49802
+slow 2342 at 621.087 sec, dep 5 max pool 423 bottom 11 pairs 122155
+slow 2343 at 622.287 sec, dep 5 max pool 265 bottom 11 pairs 51269
+large 332745 autos 1 weak 15513583
+slow 2344 at 629.338 sec, dep 5 max pool 419 bottom 11 pairs 97811
+large 263372 autos 2 weak 39418539
+slow 2345 at 638.788 sec, dep 6 max pool 707 bottom 11 pairs 177376
+slow 2346 at 640.183 sec, dep 6 max pool 260 bottom 11 pairs 46740
+large 620816 autos 1 weak 22010176
+slow 2347 at 662.891 sec, dep 5 max pool 567 bottom 11 pairs 138148
+large 230909 autos 1 weak 31520220
+slow 2348 at 672.557 sec, dep 5 max pool 863 bottom 11 pairs 141575
+large 311186 autos 2 weak 21988591
+slow 2352 at 693.06 sec, dep 5 max pool 542 bottom 11 pairs 137204
+large 169201 autos 2 weak 15544780
+slow 2357 at 701.426 sec, dep 6 max pool 380 bottom 11 pairs 98274
+large 137048 autos 4 weak 39477288
+slow 2358 at 708.422 sec, dep 7 max pool 800 bottom 11 pairs 178021
+large 114112 autos 2 weak 31156489
+slow 2359 at 712.702 sec, dep 5 max pool 499 bottom 11 pairs 140532
+2360 with candidates 0 t 712.702
+2380 with candidates 0 t 714.266
+slow 2396 at 717.707 sec, dep 6 max pool 210 bottom 10 pairs 46947
+2400 with candidates 0 t 718.095
+2420 with candidates 0 t 720.522
+2440 with candidates 0 t 723.054
+2460 with candidates 0 t 724
+2480 with candidates 0 t 725.152
+2500 with candidates 0 t 725.966
+2520 with candidates 0 t 726.715
+2540 with candidates 0 t 728.221
+2560 with candidates 0 t 729.211
+2580 with candidates 0 t 730.718
+2600 with candidates 0 t 732.088
+2620 with candidates 0 t 732.717
+2640 with candidates 0 t 733.854
+2660 with candidates 0 t 734.846
+2680 with candidates 0 t 735.596
+2700 with candidates 0 t 736.245
+2720 with candidates 0 t 737.647
+large 169401 autos 2 weak 16715313
+slow 2724 at 740.787 sec, dep 6 max pool 562 bottom 11 pairs 106479
+2740 with candidates 0 t 742.121
+large 117214 autos 1 weak 9368094
+slow 2755 at 744.411 sec, dep 5 max pool 305 bottom 11 pairs 61225
+2760 with candidates 0 t 745.668
+2780 with candidates 0 t 747.151
+2800 with candidates 0 t 750.449
+2820 with candidates 0 t 751.687
+large 211448 autos 1 weak 12853501
+slow 2824 at 755.291 sec, dep 5 max pool 556 bottom 11 pairs 83320
+2840 with candidates 0 t 758.614
+2860 with candidates 0 t 759.345
+2880 with candidates 0 t 760.448
+large 171376 autos 2 weak 16154701
+slow 2882 at 764.637 sec, dep 6 max pool 598 bottom 11 pairs 105607
+2900 with candidates 0 t 766.092
+2920 with candidates 0 t 766.817
+2940 with candidates 0 t 767.403
+2960 with candidates 0 t 768.595
+2980 with candidates 0 t 769.261
+3000 with candidates 0 t 770.239
+slow 3017 at 772.04 sec, dep 5 max pool 303 bottom 11 pairs 58075
+3020 with candidates 0 t 772.145
+3040 with candidates 0 t 773.377
+3060 with candidates 0 t 774.178
+3080 with candidates 0 t 776.122
+3100 with candidates 0 t 777.531
+3120 with candidates 0 t 778.371
+3140 with candidates 0 t 779.033
+3160 with candidates 0 t 779.695
+large 170030 autos 2 weak 16722653
+slow 3179 at 785.261 sec, dep 5 max pool 564 bottom 11 pairs 106428
+3180 with candidates 0 t 785.261
+3200 with candidates 0 t 787.231
+3220 with candidates 0 t 788.305
+slow 3220 at 790.854 sec, dep 5 max pool 188 bottom 11 pairs 53369
+3240 with candidates 0 t 795.029
+3260 with candidates 0 t 797.78
+3280 with candidates 0 t 800.035
+3300 with candidates 0 t 801.215
+slow 3300 at 802.596 sec, dep 6 max pool 536 bottom 11 pairs 124427
+slow 3305 at 805.441 sec, dep 3 max pool 93 bottom 11 pairs 39296
+slow 3306 at 806.559 sec, dep 3 max pool 97 bottom 11 pairs 31665
+slow 3307 at 807.768 sec, dep 3 max pool 65 bottom 11 pairs 22518
+large 205425 autos 1 weak 12800670
+slow 3312 at 823.14 sec, dep 6 max pool 415 bottom 11 pairs 81999
+large 566757 autos 1 weak 21449863
+slow 3313 at 845.564 sec, dep 5 max pool 445 bottom 11 pairs 142867
+3320 with candidates 0 t 846.177
+3340 with candidates 0 t 847.577
+3360 with candidates 0 t 851.457
+3380 with candidates 0 t 854.731
+large 128386 autos 1 weak 9785442
+slow 3386 at 857.039 sec, dep 5 max pool 318 bottom 11 pairs 63984
+3400 with candidates 0 t 857.524
+3420 with candidates 0 t 858.991
+slow 3423 at 860.315 sec, dep 3 max pool 92 bottom 11 pairs 35341
+3440 with candidates 0 t 862.413
+large 173281 autos 1 weak 12281780
+slow 3447 at 866.522 sec, dep 6 max pool 449 bottom 11 pairs 75372
+large 184416 autos 4 weak 47577630
+slow 3448 at 875.84 sec, dep 6 max pool 834 bottom 11 pairs 215360
+large 131737 autos 1 weak 10671302
+slow 3449 at 877.027 sec, dep 6 max pool 437 bottom 11 pairs 65448
+large 276971 autos 2 weak 20516461
+slow 3451 at 881.956 sec, dep 6 max pool 658 bottom 11 pairs 134757
+3460 with candidates 0 t 882.369
+large 541596 autos 1 weak 20527303
+slow 3462 at 893.221 sec, dep 5 max pool 592 bottom 11 pairs 134522
+large 121771 autos 1 weak 5169257
+large 153325 autos 1 weak 6229478
+3480 with candidates 0 t 896.815
+large 180054 autos 1 weak 6941639
+large 103557 autos 1 weak 4900951
+large 104259 autos 1 weak 4948939
+large 210944 autos 1 weak 7551803
+slow 3496 at 901.643 sec, dep 4 max pool 212 bottom 11 pairs 60554
+large 159350 autos 1 weak 6167880
+large 313695 autos 1 weak 9445237
+slow 3499 at 904.889 sec, dep 4 max pool 210 bottom 11 pairs 73461
+3500 with candidates 0 t 904.889
+large 123574 autos 1 weak 5240588
+large 110708 autos 1 weak 5073995
+large 206113 autos 1 weak 7287668
+slow 3504 at 908.138 sec, dep 4 max pool 163 bottom 11 pairs 58893
+large 120217 autos 1 weak 5241278
+large 166698 autos 1 weak 11150404
+slow 3510 at 911.194 sec, dep 4 max pool 367 bottom 11 pairs 72577
+large 187593 autos 2 weak 38107324
+slow 3511 at 915.417 sec, dep 5 max pool 900 bottom 11 pairs 174646
+large 186841 autos 2 weak 10493080
+slow 3515 at 917.363 sec, dep 4 max pool 225 bottom 11 pairs 79562
+large 110712 autos 1 weak 5093595
+large 123498 autos 1 weak 5267672
+3520 with candidates 0 t 918.659
+large 123140 autos 2 weak 33263360
+slow 3522 at 920.99 sec, dep 5 max pool 575 bottom 11 pairs 148710
+large 101505 autos 4 weak 17762280
+slow 3523 at 922.961 sec, dep 5 max pool 408 bottom 11 pairs 113153
+large 115242 autos 1 weak 9332812
+slow 3538 at 924.954 sec, dep 4 max pool 256 bottom 11 pairs 60510
+large 127109 autos 2 weak 30566214
+slow 3539 at 927.311 sec, dep 6 max pool 635 bottom 11 pairs 140208
+3540 with candidates 0 t 927.311
+large 260362 autos 1 weak 13897921
+slow 3543 at 931.513 sec, dep 5 max pool 433 bottom 11 pairs 90228
+3560 with candidates 0 t 932.236
+large 263606 autos 1 weak 13911351
+slow 3561 at 936.134 sec, dep 6 max pool 417 bottom 11 pairs 90433
+3580 with candidates 0 t 937.407
+3600 with candidates 0 t 940.993
+large 169743 autos 1 weak 6439605
+3620 with candidates 0 t 945.6
+3640 with candidates 0 t 947.584
+3660 with candidates 0 t 948.312
+3680 with candidates 0 t 948.896
+3700 with candidates 0 t 949.82
+3720 with candidates 0 t 952.619
+large 160056 autos 4 weak 43337359
+slow 3726 at 959.048 sec, dep 6 max pool 1422 bottom 11 pairs 210892
+large 257301 autos 4 weak 29702078
+slow 3727 at 976.362 sec, dep 6 max pool 806 bottom 11 pairs 187539
+large 205487 autos 1 weak 7277284
+slow 3728 at 984.264 sec, dep 4 max pool 212 bottom 11 pairs 58618
+large 124436 autos 1 weak 5385215
+slow 3729 at 987.407 sec, dep 3 max pool 168 bottom 11 pairs 43491
+slow 3730 at 988.448 sec, dep 4 max pool 90 bottom 11 pairs 27794
+large 211131 autos 1 weak 7361124
+slow 3731 at 991.972 sec, dep 3 max pool 168 bottom 11 pairs 59247
+slow 3732 at 993.75 sec, dep 3 max pool 98 bottom 11 pairs 38287
+3740 with candidates 0 t 996.798
+slow 3743 at 999.318 sec, dep 4 max pool 395 bottom 11 pairs 61483
+large 380591 autos 2 weak 46052585
+slow 3747 at 1023.76 sec, dep 6 max pool 1318 bottom 11 pairs 224713
+large 198954 autos 1 weak 12041132
+slow 3748 at 1027.93 sec, dep 5 max pool 544 bottom 11 pairs 80638
+large 311085 autos 2 weak 21623506
+slow 3749 at 1035.86 sec, dep 5 max pool 614 bottom 11 pairs 143274
+large 230508 autos 1 weak 7539741
+slow 3753 at 1037.69 sec, dep 3 max pool 166 bottom 11 pairs 60755
+large 107545 autos 1 weak 4981331
+3760 with candidates 0 t 1038.72
+large 170319 autos 2 weak 36262504
+slow 3774 at 1044.99 sec, dep 5 max pool 978 bottom 11 pairs 162215
+3780 with candidates 0 t 1045.73
+large 151800 autos 1 weak 10317240
+slow 3781 at 1047.73 sec, dep 5 max pool 497 bottom 11 pairs 68872
+3800 with candidates 0 t 1050.38
+large 196594 autos 4 weak 46135957
+slow 3805 at 1059.35 sec, dep 7 max pool 1424 bottom 11 pairs 225248
+slow 3815 at 1062.43 sec, dep 6 max pool 490 bottom 11 pairs 68101
+3820 with candidates 0 t 1062.94
+slow 3826 at 1065.12 sec, dep 6 max pool 516 bottom 11 pairs 70884
+slow 3830 at 1068.41 sec, dep 7 max pool 1350 bottom 11 pairs 162414
+large 280458 autos 4 weak 53580498
+slow 3833 at 1110.82 sec, dep 6 max pool 2271 bottom 11 pairs 265533
+slow 3836 at 1156.38 sec, dep 7 max pool 2764 bottom 11 pairs 447044
+done 3837 with candidates 0 t 1156.38 profile 2832 0 136 338 228 154 118 28 3 0 0 0 0 0 0 0 0 0 0 0 0 0

@@ -1,0 +1,684 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{19,45,65}
+\definecolor{ocean}{RGB}{14,91,100}
+\usepackage[colorlinks,linkcolor=ocean,citecolor=ocean,urlcolor=ocean]{hyperref}
+\hypersetup{pdftitle={A fourth-moment proof of the first five nonpositive inertia thresholds},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\npo}{\operatorname{NPO}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KG}{\operatorname{KG}}
+\newcommand{\ones}{\mathbf 1}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\pagestyle{myheadings}
+\markright{\small\color{ink}\textsc{Fourth moments and nonpositive inertia thresholds}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ocean}\textsf{\textbf{SPECTRAL GRAPH THEORY}\quad / \quad RESEARCH NOTE}}\par
+\medskip
+{\color{ink}\hrule height 1.2pt}
+\vspace{1.2em}
+\noindent{\LARGE\bfseries\color{ink} A fourth-moment proof of the first five\\[3pt] nonpositive inertia thresholds\par}
+\vspace{1em}
+\noindent\textbf{Abstract.}
+A signed matrix associated with a graph lets us apply the same
+inertia bound to both signs of a triple. A quartic inequality then
+gives a proof of $\npo(5)=16$ requiring no graph enumeration.
+It also proves the two preceding thresholds. For the next open case
+we conjecture $\npo(8)=37$. We prove the sharp order bound 36 in the
+presence of an induced $\KG(8,2)$ and classify the 15 equality
+cases in that class. The Kneser bound holds in every dimension
+$n\ge5$. We also derive a general recurrence and, conditional on
+the earlier order-29 exclusion, the upper bound $\npo(8)\le46$.
+
+\section{Questions and notation}
+
+For a finite simple graph $G$, let $\nu(G)$ be the number of
+nonpositive eigenvalues of its adjacency matrix $A_G$, counted
+with multiplicity. Put
+\[
+ g_k=\npo(k)=\min\{n:\nu(G)\ge k\text{ for every graph of order }n\}.
+\]
+Interlacing makes this property persistent at larger orders.
+Finiteness follows from Ramsey's theorem, using a clique on $k+1$
+vertices or an independent set on $k$ vertices. Equivalently,
+$g_k-1$ is the greatest order with $\nu(G)\le k-1$.
+
+Let $f(t)$ denote the greatest adjacency rank with precisely $t$
+negative eigenvalues. Then $f(t)=g_{t+1}-1$. Indeed a symmetric
+matrix of rank $r$ has a nonsingular principal submatrix of order
+$r$, by the coefficient of degree $n-r$ in its characteristic
+polynomial. Apply this fact and interlacing to get $f(t)\le g_{t+1}-1$.
+Conversely a graph of order $g_{t+1}-1$ with $u$ negative and $z$
+zero eigenvalues, $u+z\le t$, becomes a graph of rank at least
+$g_{t+1}-1$ with exactly $t$ negatives on adding $t-u$ disjoint
+edges. See also \cite[Lemma 2.3]{ekps}.
+
+Charles, Farber, Johnson and Kennedy-Shaffer~\cite{cfjk} determined
+$g_1,\ldots,g_5$. Their Theorem 4.7 uses computer enumeration to
+exclude order 16. Sections~\ref{sec:sign} and~\ref{sec:quartic}
+give an elementary replacement for that enumeration.
+Section~\ref{sec:kneser} explains the role of the Kneser graph in
+the lower-bound construction. The computer-assisted conclusions
+$g_6=22,\ g_7=29$ of the companion manuscript~\cite{companion}
+motivate the following prediction.
+\begin{conjecture}\label{conj:eight}
+Every graph of order 37 has at least eight nonpositive adjacency
+eigenvalues. Equivalently, $g_8=37$ and $f(7)=36$.
+\end{conjecture}
+The equivalence uses the example on 36 vertices given below. Only
+one upper bound in Section~\ref{sec:log} assumes a result of the
+companion manuscript. In particular none of the structural proofs
+depends on those computations.
+
+\section{Controlling both signs of a triple}\label{sec:sign}
+For a graph on $N-1$ vertices let
+\[
+ T=\begin{pmatrix}1&\ones^\top\\ \ones&J-2A_G\end{pmatrix},
+\]
+with $J$ the all-ones matrix. This symmetric sign matrix is
+congruent to $[1]\oplus(-2A_G)$. Thus its nonnegative index
+(the number of eigenvalues at least zero) is $1+\nu(G)$.
+Conjugation by a diagonal matrix of signs, called switching,
+preserves the inertia and all products $T_{ij}T_{j\ell}T_{\ell i}$
+on triples of distinct indices. We may choose any index as
+\emph{apex}, switching to make its row positive and then deleting
+it to read off another ordinary graph from the remaining block
+$J-2A'$. This graph has the same inertia as $G$.
+
+\begin{lemma}\label{lem:pairs}
+Suppose $\nu(G)\le k-1$, where $k\ge2$, and let $b$ be any upper
+bound on $g_{k-1}$. For $i\ne j$ let $d_{ij}$ count the third
+indices making $T_{ij}T_{j\ell}T_{\ell i}=-1$. Then
+\[
+ N-1-b\le d_{ij}\le b,\qquad
+ X_{ij}:=T_{ij}(T^2)_{ij}=N-2d_{ij}.
+\]
+In particular, with $Q_c=\tr((T^2-cT)^2)$,
+\begin{equation}\label{eq:Q}
+ Q_c=N(N-c)^2+\sum_{i\ne j}(X_{ij}-c)^2,\qquad
+ Q_1\le N(N-1)\bigl(N-1+(2b+1-N)^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Make $i$ the apex. In the resulting graph, $j$ has $d_{ij}$
+neighbours and $N-2-d_{ij}$ other nonneighbours. On the latter
+set the induced graph has $\nu\le k-2$, since adjoining $j$
+as an isolate uses one nonpositive direction. Thus the set has
+size at most $b-1$.
+
+For the other inequality let $U$ be the set of $d_{ij}$ neighbours.
+For the bilinear form of $T$, the vector $e_i+e_j$ has squared
+length four and is orthogonal to every coordinate in $U$. The
+nonnegative index of $T[U]$ is therefore at most $k-1$.
+When $U$ is nonempty, choose an apex inside $T[U]$. The resulting
+graph on $d_{ij}-1$ vertices has $\nu\le k-2$. Hence
+$d_{ij}-1\le b-1$, proving the bound. An empty $U$ is immediate.
+
+The two endpoint terms in $T_{ij}(T^2)_{ij}$ both equal one,
+and precisely $d_{ij}$ remaining terms are negative. The trace
+in \eqref{eq:Q} is the sum of the squared entries of $T^2-cT$.
+Finally $|X_{ij}-1|\le2b+1-N$ by the two inequalities.
+\end{proof}
+
+\section{The first five thresholds without enumeration}\label{sec:quartic}
+\begin{theorem}
+$(g_1,g_2,g_3,g_4,g_5)=(1,3,6,10,16)$.
+\end{theorem}
+\begin{proof}
+The zero trace gives at least one nonpositive eigenvalue.
+Every graph on three vertices contains an independent pair or
+is a triangle, so $g_2=3$ by the example $K_2$.
+
+\paragraph{Upper bounds.}
+For $r>0$ consider
+\[
+ F_r(x)=x(x+r)^2(x-2r-2)
+       =x^2(x-1)^2-(r+1)(3r+1)x^2-2r^2(r+1)x.
+\]
+It is nonnegative for $x\le0$. For $x\ge0$ the two required
+bounds follow by completing squares in the expressions below.
+\begin{align*}
+ F_2(x)&=-288-24(x-4)+(x-4)^2(x^2+6x+12)\ge-300,\\
+ F_4(x)&=-2541+22(x-7)+(x-7)^2(x^2+12x+55)>-2544.
+\end{align*}
+Indeed the final factors are at least 12 and 55, respectively.
+If $\nu(G)\le k-1$, at most $k$ eigenvalues of $T$ are positive.
+Since $\tr T=N$ and $\tr T^2=N^2$, summing these inequalities
+over its spectrum gives
+\[
+ Q_1\ge 21N^2+24N-300k,\qquad
+ Q_1>65N^2+160N-2544k.
+\]
+Apply the first bound twice and the second once. In each row
+a hypothetical graph has order $N-1$ and $\nu(G)\le k-1$.
+Use the preceding upper bound for $b$ in Lemma~\ref{lem:pairs}.
+\[
+\begin{array}{ccccc|rr}
+ k&N-1&N&b&r&\text{lower bound on }Q_1&\text{upper bound on }Q_1\\ \hline
+ 3&6&7&3&2&297&252\\
+ 4&10&11&6&2&1605&1540\\
+ 5&16&17&10&4&8785&8704
+\end{array}
+\]
+Every row is contradictory. In the last row the pair lemma says
+$6\le d_{ij}\le10$, so the entire upper bound is just
+$17\cdot16^2+17\cdot16\cdot4^2$.
+
+\paragraph{Sharpness.}
+The cycle $C_5$ has two negative eigenvalues and three positives,
+as follows from $2\cos(2\pi j/5)$ for $0\le j<5$.
+For order nine take a triangle and a six-cycle, joining each
+triangle vertex to a different opposite pair of the cycle.
+On the space antisymmetric on opposite pairs the eigenvalues are
+$1,1,-2$, from the odd Fourier modes of $C_6$. On the orthogonal
+complement, use normalized opposite-pair sums and the three triangle
+coordinates. With $B=J_3-I_3$ the matrix is
+\[
+ \begin{pmatrix}B&\sqrt2 I\\\sqrt2 I&B\end{pmatrix}.
+\]
+Its eigenvalues are $2\pm\sqrt2$ and $-1\pm\sqrt2$, the latter
+two occurring twice each. Thus the graph has six positive and
+three negative eigenvalues.
+
+For $n\ge5$ use the graph $W(n)$ of \cite[Theorem 5.1]{cfjk}.
+Take a clique of $n$ points and the $\binom n2$ pairs, joining
+two pairs if they are disjoint and a point to a pair if incident.
+With $U$ the unsigned point--pair incidence matrix, its adjacency
+matrix and the Schur complement of the point block are
+\[
+ \begin{pmatrix}J-I&U\\U^\top&J+I-U^\top U\end{pmatrix},
+ \qquad I+\left(1-\frac{4}{n-1}\right)J\succ0 .
+\]
+Indeed $(J_n-I_n)^{-1}=-I_n+J_n/(n-1)$. Thus $W(n)$ is
+nonsingular with $n-1$ negatives. At $n=5$ this gives the required
+order-15 witness. At $n=8$ it gives $g_8\ge37$.
+\end{proof}
+
+\section{A sharp conditional bound from Kneser graphs}
+\label{sec:kneser}
+
+For $n\ge5$ write $P_n=KG(n,2)$ for the graph on the edges of
+$K_n$ in which disjoint edges are adjacent. An $i$-star is the family
+of all pairs containing $i$. We use $\nu(G)$ for the number of
+nonpositive adjacency eigenvalues, counted with multiplicity.
+
+\begin{theorem}\label{thm:kneser}
+Suppose $n\ge5$, $\nu(G)\le n-1$, and $G$ contains an induced copy
+of $P_n$. Then
+\[
+                  |V(G)|\le \binom{n+1}{2}.
+\]
+The bound is attained as follows. Add $n$ vertices to $P_n$, one
+for each $i\in\{1,\ldots,n\}$, and join vertex $i$ to the $i$-star.
+Partition the added vertices into at most $n-4$ nonempty cliques,
+with no edges between distinct cliques. For $5\le n\le8$ these
+are all the equality cases relative to the given copy of $P_n$.
+\end{theorem}
+
+A degree-square inequality will let us recognize the possible
+neighbourhoods in $P_n$ without enumerating graphs.
+
+\begin{lemma}\label{lem:nonuniv}
+Let $Y$ be a graph on $m\ge3$ vertices with $r$ edges and no
+universal vertex. Put $D(Y)=\sum_v d_Y(v)^2$. Then
+\[
+                D(Y)\le (m-3)r+\frac{2r^2}{m-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+First, on $h\ge2$ vertices de Caen's bound~\cite{decaen} is
+$D\le (h-2)r+2r^2/(h-1)$. To see this, let $U_h$ be the
+unsigned vertex--edge incidence matrix of $K_h$ and $x$ the
+edge indicator of the graph. Then $U_hU_h^\top=(h-2)I+J$,
+where $J$ denotes an all-ones matrix. The constant component
+of $U_hx$ has squared norm $4r^2/h$. Since $U_h$ takes the
+orthogonal complement of the constant line into the analogous
+complement, the remaining squared norm is at most
+$(h-2)(r-r^2/\binom h2)$. Adding gives the asserted bound.
+
+Now maximize $D$ at fixed $m,r$ under $\Delta\le m-2$.
+If the maximizer has an isolate, delete it and apply the first
+bound with $h=m-1$. Otherwise a vertex $u$ of maximum degree
+must have degree $m-2$. Indeed, if $d(u)<m-2$, choose a
+nonneighbour $w\ne u$ and an edge $vw$. Replacing $vw$ by
+$uw$ respects the degree ceiling and increases $D$ by
+$2(d(u)-d(v)+1)>0$. When $d(u)=m-2$, delete $u$ and let
+$r'=r-(m-2)$. On restoring $u$, the increase in $D$ is at most
+$(m-2)^2+4r'+m-2$, since the sum of the previous degrees of
+its neighbours is at most $2r'$. Thus
+\[
+ D\le (m-3)r'+\frac{2(r')^2}{m-2}+(m-2)^2+4r'+m-2
+   =(m-3)r+\frac{2r^2}{m-2}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kneser}]
+Put $U=U_n$, $L=(n-2)(n-3)$ and let $A$ be the adjacency
+matrix of $P_n$. The incidence identity gives
+\[
+ A=J+I-U^\top U,\qquad
+ M:=LA^{-1}=LI-(n-2)U^\top U+2J.
+\]
+Indeed the eigenvalues of $A$ on the constant line, the remaining
+row space of $U$, and $\ker U$ are respectively $L/2$, $-(n-3)$,
+and $1$. In particular $A$ has exactly $n-1$ negative eigenvalues.
+Write $X$ for the binary matrix of adjacencies from $P_n$ to
+the remaining vertices and $F$ for their adjacency matrix.
+By inertia additivity the scaled Schur complement
+\[
+                    S=LF-X^\top MX
+\]
+must be positive definite. The columns $x$ of $X$ therefore satisfy
+\[
+ Q(x):=-x^\top Mx>0,\qquad
+ (x-y)^\top M(x-y)<0
+\]
+for any two columns on distinct vertices. The second assertion
+follows by testing their coordinate difference in $S$.
+
+\paragraph{Recognizing the columns.}
+Interpret $x$ as the indicator of a graph $Y$ with $s$ edges on
+$n$ points. Then
+\[
+ Q(x)=(n-2)\bigl(D(Y)-(n-3)s\bigr)-2s^2.
+\]
+By Lemma~\ref{lem:nonuniv}, $Y$ has a universal vertex.
+Let $j\ge1$ be the number of its universal vertices, and put
+$m=n-j$. The graph $Z$ on the other $m$ vertices has no
+universal vertex. Write $r=|E(Z)|$. Then
+\[
+ s=\frac{j(2n-j-1)}2+r,\qquad
+ D(Y)=j(n-1)^2+mj^2+4jr+D(Z).
+\]
+For $r=0$ these formulas give
+\[
+ Q_0=\frac j2\bigl((3-j)m^2+(j-7)m+2-2j\bigr).
+\]
+If $r>0$, necessarily $m\ge3$ and $r\le R=m(m-2)/2$.
+Lemma~\ref{lem:nonuniv} gives
+\[
+ Q(x)\le B_j(r):=Q_0+j(2j-n-4)r+\frac{2j r^2}{m-2},
+ \qquad
+ B_j(R)=\frac j2\bigl(-m^2+(1-j)m+2-2j\bigr)<0.
+\]
+For $j\ge3$ the constant $Q_0$ is negative, as
+$(3-j)m^2+(j-7)m=-(j-3)m(m-1)-4m$.
+Convexity of $B_j$ excludes every such $j$, including the
+case $r=0$ by the formula for $Q_0$ alone.
+
+For $j=1,2$ we also use $D(Z)\le r(r+1)$, since any pair of
+distinct edges meets at most once. This gives
+\[
+ Q(x)\le C_j(r):=Q_0+(-n^2+6n-12)r+(n-4)r^2.
+\]
+The bounds $C_j$ and $B_j$ coincide at $r=m-2$. Their relevant
+endpoint values are
+\[
+\begin{array}{c|r|c|r|r}
+j& Q_0 & r_0 & C_j(r_0)& C_j(m-2)\\ \hline
+1&(n-1)(n-4)&2&-n^2+11n-36&-2(n-2)\\
+2&n^2-9n+12&1&-2n-4&-n^2+3n-4
+\end{array}
+\]
+Both final columns are negative. Convexity on $[r_0,m-2]$
+for $C_j$ and on $[m-2,R]$ for $B_j$ forces $r<r_0$.
+Thus every possible column is of one of the following types,
+where $s_i$ denotes the $i$-star indicator, $e_{ij}$ the unit
+vector for pair $ij$, and $e$ a pair avoiding $i$.
+\[
+\begin{array}{c|c|r}
+ &x& Q(x)\\ \hline
+\text{single star}&s_i&(n-1)(n-4)\\
+\text{star with an extra edge}&s_i+e_e&2(n-6)\\
+\text{double star}&y_{ij}=s_i+s_j-e_{ij}&n^2-9n+12
+\end{array}
+\]
+Here $e_e$ denotes the unit vector of the pair $e$.
+
+\paragraph{Disjointness of the centres.}
+Two columns of the first two types with the same centre $i$
+differ by zero, a signed unit vector or a difference of unit
+vectors. Each has nonnegative $M$-form, since $M$ has diagonal
+$(n-3)(n-4)$ and off-diagonal entries $4-n$ or $2$.
+For double stars the identities
+\[
+ M s_i=2\mathbf1-(n-2)s_i,\qquad
+ M y_{ij}=2\mathbf1-L e_{ij}
+\]
+are useful. Two double stars with a common centre have difference
+of $M$-form zero, because each contains the two pairs indexing
+the two double stars. Also $M(y_{ij}-s_i)$ is supported on the
+$i$-star whereas $y_{ij}-s_i$ vanishes there. Hence this
+difference has zero $M$-form, and subtracting a unit vector of
+any pair avoiding $i$ only increases the form.
+All these cases contradict strict negativity on column differences.
+
+Thus the sets of universal vertices of the column graphs are
+pairwise disjoint, giving at most $n$ columns. This proves the
+order bound. At equality all centres occur and double stars
+are impossible.
+
+\paragraph{Ruling out extra edges for $n\le8$.}
+For $n=5,6$ a star with an extra edge has $Q\le0$.
+For $n=7,8$, consider two such columns $x_i=s_i+e_e$,
+$x_j=s_j+e_f$ with $i\ne j$. Set
+$h=\mathbf1_{\{j\in e\}}+\mathbf1_{\{i\in f\}}$ and
+$t=|e\cap f|$. Direct multiplication gives
+\[
+ x_i^\top M x_j=n+6-(n-2)(h+t)+L\mathbf1_{\{e=f\}}.
+\]
+If $e=f$ then $h+t=2$, and otherwise $0\le h+t\le3$.
+The off-diagonal entry $S_{ij}$ must be either the negative
+of this expression or that negative plus $L$, and must satisfy
+$|S_{ij}|<2(n-6)$. At $n=7$ no value qualifies, and at $n=8$
+only $S_{ij}=-2$ qualifies. Hence there is at most one such
+column at $n=7$ and at most two at $n=8$, since three would
+give a singular block with diagonal $4$ and off-diagonal $-2$.
+
+Suppose $x_i=s_i+e_e$ occurs at equality. At $n=7$ choose a
+single star $s_a$ with $a\notin e\cup\{i\}$. The pairing
+$x_i^\top M s_a=n+2=9$ gives $S_{ia}\in\{-9,11\}$,
+impossible since $S_{ii}S_{aa}=2\cdot18$. At $n=8$ choose
+two single stars $s_a,s_b$ with both centres outside
+$e\cup\{i\}$. Their pairings with $x_i$ are $10$, forcing
+$S_{ia}=S_{ib}=-10$ since $S_{ii}S_{aa}=4\cdot28$.
+The entry $S_{ab}$ is at most $L-n=22$. The vector with
+coordinates $(5,1,1)$ on $i,a,b$ therefore has form at most
+$100+56+44-200=0$, again impossible.
+
+\paragraph{All equality cases using only single stars.}
+When $X=U^\top$ we have
+\[
+ S=(n-2)I+L(I+F)-nJ.
+\]
+For $n\ge6$ an induced path on three vertices in the exterior
+graph gives value $2(n-2)(6-n)\le0$ on $(1,-2,1)$ along
+the path. Thus each component is complete, by considering
+shortest paths. For $n=5$ a nonedge would give diagonal $4$
+and off-diagonal $-5$ in its principal block, so the graph is
+complete. With clique sizes $a_1,\ldots,a_k$, positivity of
+the rank-one subtraction is equivalent to
+\[
+                n\sum_{\ell=1}^k\frac{a_\ell}{n-2+La_\ell}<1 .
+\]
+Indeed the matrix before subtracting $nJ$ is block diagonal
+with blocks $(n-2)I+LJ$. If $k\ge n-3$ the left side is at
+least $n(n-3)/(n-2)^2>1$. For $k\le n-4$, concavity of
+$z/(n-2+Lz)$ gives an upper bound
+\[
+ \frac{n^2}{n-2+Ln/k}\le
+ \frac{n^2}{n-2+Ln/(n-4)}
+ =\frac{n^2}{n^2+8/(n-4)}<1.
+\]
+This proves both existence and the asserted classification.
+\end{proof}
+
+In particular, every graph on 37 vertices containing an induced
+$KG(8,2)$ has at least eight nonpositive adjacency eigenvalues.
+For each $n\ge6$ the one-clique and two-clique constructions have
+different edge counts, so the sharp examples are not unique.
+
+\paragraph{The change at nine points.}
+The classification relative to a fixed core is sharp in its
+range of $n$. For any $n\ge9$ choose distinct $i,a,b$.
+Replace the $i$-star column by $s_i+e_{ab}$, keeping all other
+columns as single stars. On the added vertices take the disjoint
+union of the singleton $i$, the edge $ab$ and the clique on the
+remaining $n-3$ vertices. For a real vector on the added vertices
+write $u$ for its $i$-th entry and $v,w$ for its sums on the
+two other groups. Write $z$ for the vector after removing entry $i$.
+The scaled Schur form is
+\[
+ 2(n-6)u^2-2u\bigl(4v+(n+2)w\bigr)
+ +(n-2)\|z\|^2+L(v^2+w^2)-n(v+w)^2.
+\]
+The last two terms together are at least $(L-2n)(v^2+w^2)$.
+Writing $t=n-9\ge0$, we have $L-2n=(n-1)(n-6)>0$ and
+\[
+ 2(n-6)(L-2n)-16-(n+2)^2=2t^3+27t^2+92t+7>0 .
+\]
+Completing squares in $v,w$ proves strict positivity.
+Thus equality is possible with an extra edge in one column.
+This graph is distinct even up to ordinary isomorphism from
+every example using only single stars. In the latter graphs the
+core vertices have degree $L/2+2$ and each added vertex has degree
+at most $2n-2<L/2+2$. In the modified example the pair $ab$ has
+degree $L/2+3$.
+
+\begin{corollary}\label{cor:15}
+There are exactly 15 isomorphism classes of order-36 graphs
+with $\nu\le7$ containing an induced $\KG(8,2)$.
+\end{corollary}
+\begin{proof}
+They correspond to the partitions of eight into at most four
+positive parts. There are $1,4,5,5$ partitions with respectively
+one, two, three and four parts. The core vertices have degree 17
+and the others have degree at most 14. We can thus identify the
+core from the graph and read off the partition on the remaining
+vertices. Conversely any relabelling of the eight points also
+permutes their pairs, proving that each partition gives one class.
+\end{proof}
+
+Any order-37 counterexample to Conjecture~\ref{conj:eight} must
+therefore avoid an induced $\KG(8,2)$. In fact it must avoid it in
+\emph{every} graph obtained by changing the apex of its signed matrix,
+since the operation preserves both order and inertia.
+
+
+\section{How far is the eighth threshold?}\label{sec:log}
+
+\begin{proposition}\label{prop:upper}
+Without graph enumeration one has
+\[
+ g_6\le25,\qquad g_7\le40,\qquad 37\le g_8\le63.
+\]
+Assuming $g_7\le29$ from the companion manuscript,
+\[
+                         37\le g_8\le46 .
+\]
+\end{proposition}
+
+\begin{proof}
+We give the constants explicitly to separate the dependence on
+$g_7\le29$ from the rest of the argument. In each application assume
+a graph on $N-1$ vertices with $\nu\le k-1$ and $g_{k-1}\le b$.
+The parameters will satisfy $N\ge b+2$.
+The graph must be nonsingular with exactly $k-1$ negatives.
+In fact, if it had at most $k-2$ negatives, the number of positive
+eigenvalues would be at most $b-1-(k-2)$, by the identity for
+$f$ and adjoining disjoint edges. This contradicts the lower
+bound $N-k$ on the number of positives. Hence $T$ has $k$
+positive and $N-k$ negative eigenvalues. Also
+\[
+ |\det T|=2^{N-1}|\det A_G|\ge 2^h,\qquad
+ h=N-1+\mathbf1_{\{N\text{ even}\}},
+\]
+since an odd-order adjacency matrix is alternating modulo two and
+therefore has even determinant.
+
+\paragraph{Lower estimates.}
+Write $P(x)=x^2(x-c)^2-Ax^2-Bx$ and
+$H(x)=P(x)-L\log|x|$ for $x\ne0$, using natural logarithms.
+Here are three choices of coefficients, together with the positive
+critical point $p$ and the other two parameters in the factorization
+\[
+                 xH'(x)=4(x-p)(x+1)(x+a)(x+e).
+\]
+\[
+\begin{array}{c|rrrr|rrr|rrr}
+ &c&A&B&L&p&a&e&P(p)&P(-1)&P(-e)\\\hline
+ \mathrm{I} &0&114&800&576&9&4&4&-9873&687&1632\\
+ \mathrm{II}&1&309&2766&2160&15&9/2&8&-66915&2461&7536\\
+ \mathrm{III}&1&563&6834&5720&20&13/2&11&-217480&6275&24475
+\end{array}
+\]
+On the positive half-line the minimum is at $p$. On the negative
+half-line the minimum is at $-1$ in each row. Indeed the additional
+critical point $-4$ is stationary without a change of monotonicity
+in row I. In rows II and III the only other candidate is $-e$,
+where $P(-e)-L\log e>P(-1)$ by $\log 8<9/4$ and
+$\log 11<3$, respectively. The inequalities $2/3<\log2<3/4$
+follow by integrating the midpoint and trapezoidal bounds for
+the strictly convex function $1/x$ on $[1,2]$.
+
+With $u=4,4,5$ respectively, $p<2^u$. Summing $H$ over the
+spectrum gives, since $h-ku>0$ in the cases used,
+\begin{equation}\label{eq:log}
+ Q_c>AN^2+BN+kP(p)+(N-k)P(-1)+\tfrac23 L(h-ku).
+\end{equation}
+The lower and upper estimates are displayed together.
+\[
+\begin{array}{c|rrr|r|rr}
+ &k&N&b&h&\text{lower estimate}&\text{upper estimate}\\\hline
+ \mathrm{I}  &6&26&16&26&53134&50440\\
+ \mathrm{II} &7&41&25&40&265384&229600\\
+ \mathrm{III}&8&64&40&64&1446504&1419264\\\hline
+ \mathrm{II} &8&47&29&46&393402&390540
+\end{array}
+\]
+
+\paragraph{Upper estimates.}
+For $N=41,64$ use \eqref{eq:Q} directly.
+For the other rows set $\rho_i=\prod_\ell T_{i\ell}$.
+By multiplying the triple products through a pair,
+\[
+             (-1)^{d_{ij}}=T_{ij}^{N-2}\rho_i\rho_j.
+\]
+At $N=26$ the interval is $9\le d_{ij}\le16$. Thus
+$|X_{ij}|\le6$ except at $d_{ij}=9$, where $X_{ij}=8$.
+That case requires opposite row products, possible on at most
+$2\cdot13^2=338$ ordered pairs. This proves
+$Q_0\le26^3+338\cdot64+312\cdot36=50440$.
+
+At $N=47$ switch using the row products themselves as signs.
+All new row products equal one, since $N$ is odd and
+$\prod_i\rho_i=1$. We have $17\le d_{ij}\le29$, and positive
+off-diagonal signs force $d_{ij}$ even, so
+$|X_{ij}-1|\le10$ there, compared with 12 in general.
+
+To count those positive entries let $w_i$ be the number of
+negative entries in row $i$. The Hamming distance between any
+two rows is at least 17. Indeed it is $d_{ij}$ for a positive
+mutual entry and $47-d_{ij}$ otherwise. Summing distances
+column by column gives
+\[
+ \sum_i w_i(47-w_i)\ge17\binom{47}{2},\qquad
+ \sum_i(47-2w_i)^2\le47\cdot645 .
+\]
+Cauchy--Schwarz implies that the number of positive ordered
+off-diagonal entries is at least
+$47(45-\sqrt{645})/2>460$. Therefore
+\[
+ Q_1\le47\cdot46^2+47\cdot46\cdot144-460(144-100)=390540.
+\]
+Each row contradicts \eqref{eq:log}. The first three can be
+used successively starting with $g_5=16$. The last one uses the
+external input $g_7\le29$ and excludes graph order 46.
+\end{proof}
+
+\section{What can persist for general indices?}
+
+For all $k\ge5$, $W(k)$ gives
+$g_k\ge\binom{k+1}{2}+1$. Equality cannot persist for all $k$.
+Elphick, Kumar, Pragada and Jung Spier~\cite[Theorem 1.5]{ekps}
+construct nonsingular graphs with negative index $t$ and order
+$\Omega(t^{7/3})$ along an unbounded sequence. Taking $k=t+1$
+therefore beats the triangular order by an unbounded factor.
+The eighth-threshold conjecture concerns the initial values.
+
+The same fourth-moment method gives a general upper bound.
+\begin{theorem}
+Let $\gamma=2\sqrt3-3$ and
+$\alpha=\gamma\big((2/3)^{3/2}-1/2\big)>0$. Then
+\[
+              g_k=O\!\left(2^k k^{-\alpha}
+                          \exp(-2\sqrt{\gamma k})\right).
+\]
+\end{theorem}
+\begin{proof}
+Put $N=g_k$ and choose a graph on $N-1$ vertices with $\nu\le k-1$.
+The matrix $T$ has at most $k$ positive eigenvalues. For $r>0$ the
+quartic
+\[
+  x(x+r)^2(x-2r)=x^4-3r^2x^2-2r^3 x
+\]
+is nonnegative for $x\le0$. On the positive half-line its minimum
+is $-9r^4/(4\gamma)$ at $x=r(1+\sqrt3)/2$, as differentiation
+shows. Thus, with $r=N\sqrt{2\gamma/(3k)}$,
+\[
+ \tr T^4 \ge 3r^2N^2+2r^3N-\frac{9kr^4}{4\gamma}
+       =N^4\left(\frac{\gamma}{k}+\frac{\beta}{k^{3/2}}\right),
+ \qquad \beta=2(2\gamma/3)^{3/2}.
+\]
+Lemma~\ref{lem:pairs} with $b=g_{k-1}$ gives
+$|X_{ij}|\le2g_{k-1}+2-N$. Consequently
+\[
+ N^4\left(\frac{\gamma}{k}+\frac{\beta}{k^{3/2}}\right)
+ \le N^3+N(N-1)(2g_{k-1}+2-N)^2 .
+\]
+This is a numerical recurrence even before passing to asymptotics.
+In particular, for all sufficiently large $k$,
+\[
+ g_k\left(1+\sqrt{\frac{\gamma}{k}+\frac{\beta}{k^{3/2}}
+                            -\frac1{g_k}}\right)
+                 \le 2(g_{k-1}+1).
+\]
+Indeed the expression under the square root is positive eventually
+because $g_k\ge1+\binom{k+1}{2}$. This same lower bound gives
+$1/g_k=O(k^{-2})$. The logarithm of the parenthesized factor is
+\[
+  \sqrt{\gamma}\,k^{-1/2}
+   +\left(\frac{\beta}{2\sqrt\gamma}-\frac\gamma2\right)k^{-1}
+   +O(k^{-3/2}).
+\]
+The coefficient of $1/k$ is $\alpha$. Taking logarithms of the
+recurrence and using $\log(1+1/g_{k-1})=O(k^{-2})$ yields
+\[
+ \log g_k-\log g_{k-1}\le
+       \log2-\sqrt{\gamma}\,k^{-1/2}-\alpha k^{-1}+O(k^{-3/2}).
+\]
+Summing proves the claim.
+\end{proof}
+
+The bound is still exponential. In particular it leaves open the
+polynomial upper-bound question posed in \cite[Problem 4.1]{ekps}.
+
+\begin{thebibliography}{9}
+\bibitem{cfjk}
+Z. B. Charles, M. Farber, C. R. Johnson and L. Kennedy-Shaffer,
+\href{https://doi.org/10.1016/j.disc.2013.03.010}{Nonpositive
+eigenvalues of the adjacency matrix and lower bounds for Laplacian
+eigenvalues}, \emph{Discrete Mathematics} \textbf{313} (2013), 1441--1451.
+Numbering follows \href{https://arxiv.org/abs/1108.4810}{arXiv:1108.4810}.
+
+\bibitem{decaen}
+D. de Caen,
+\href{https://doi.org/10.1016/S0012-365X(97)00213-6}
+{An upper bound on the sum of squares of degrees in a graph},
+\emph{Discrete Mathematics} \textbf{185} (1998), 245--248.
+
+\bibitem{ekps}
+C. Elphick, H. Kumar, S. Pragada and T. Jung Spier,
+\href{https://arxiv.org/abs/2609.06319}
+{\emph{Resolution of a problem of Mohar on non-positive inertia}},
+arXiv:2609.06319 (2026).
+
+\bibitem{companion}
+\emph{Maximum adjacency rank with five or six negative eigenvalues},
+companion research manuscript with computational supplement (2026).
+The order-29 exclusion used in Proposition~\ref{prop:upper} is
+computer-assisted and subject to independent verification.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,346 @@
+Graphs, q <= 4
+n 1, classes 1, alpha <= 3: 1
+n 2, classes 2, alpha <= 3: 2
+n 3, classes 4, alpha <= 3: 4
+n 4, classes 11, alpha <= 3: 10
+n 5, classes 33, alpha <= 3: 29
+n 6, classes 132, alpha <= 3: 109
+n 7, classes 659, alpha <= 3: 477
+n 8, classes 3845, alpha <= 3: 2001
+n 9, classes 10429, alpha <= 3: 2908
+n 10, classes 14429, alpha <= 3: 1113
+n 11, classes 10810, alpha <= 3: 51
+n 12, classes 4473, alpha <= 3: 0
+n 13, classes 993, alpha <= 3: 0
+n 14, classes 110, alpha <= 3: 0
+n 15, classes 2, alpha <= 3: 0
+n 16, classes 0, alpha <= 3: 0
+Cones, q <= 5 (n excludes the cone vertex)
+n 1, classes 1
+n 2, classes 2
+n 3, classes 4
+n 4, classes 11
+n 5, classes 34
+n 6, classes 145
+n 7, classes 801
+n 8, classes 5855
+n 9, classes 39693
+n 10, classes 82148
+n 11, classes 71328
+   degree 11, eligible cones 18059, survivors 0
+n 12, classes 32195
+   degree 12, eligible cones 10739, survivors 0
+n 13, classes 8703
+   degree 13, eligible cones 694, survivors 0
+n 14, classes 1424
+   degree 14, eligible cones 189, survivors 0
+n 15, classes 114
+   degree 15, eligible cones 2, survivors 0
+n 16, classes 2
+   degree 16, eligible cones 0, survivors 0
+n 17, classes 0
+Verified: no order-22 graph with q <= 5 and minimum degree >= 11.
+d=3 used 20 t=0.836 reps=914 D=29
+d=3 used 40 t=1.627 reps=1253 D=29
+d=3 used 60 t=2.652 reps=1540 D=29
+d=3 used 80 t=3.908 reps=1928 D=29
+d=3 used 100 t=5.237 reps=2304 D=29
+H=18 deg 3 total=110 used=110 singular=0 leaves=4520 threshold=7 t=6.018 nodes: 274403 3476 4520 
+s=3 reps=3016 maxdet=29
+d=4 used 20 t=6.954 reps=1780 D=24
+d=4 used 40 t=7.744 reps=2581 D=36
+d=4 used 60 t=8.478 reps=2954 D=36
+d=4 used 80 t=9.212 reps=3309 D=36
+d=4 used 100 t=9.916 reps=3383 D=36
+d=4 used 120 t=10.829 reps=5372 D=64
+d=4 used 140 t=11.833 reps=7238 D=64
+d=4 used 160 t=12.781 reps=8102 D=64
+d=4 used 180 t=13.88 reps=8839 D=64
+d=4 used 200 t=14.814 reps=9017 D=64
+d=4 used 220 t=15.768 reps=9698 D=64
+d=4 used 240 t=16.631 reps=9992 D=64
+d=4 used 260 t=17.365 reps=10110 D=64
+d=4 used 280 t=18.199 reps=10429 D=64
+d=4 used 300 t=18.999 reps=10511 D=64
+d=4 used 320 t=19.747 reps=10534 D=64
+d=4 used 340 t=20.433 reps=10552 D=64
+d=4 used 360 t=21.1 reps=10561 D=64
+d=4 used 380 t=21.9 reps=10710 D=64
+d=4 used 400 t=22.797 reps=10842 D=64
+d=4 used 420 t=23.567 reps=10930 D=64
+d=4 used 440 t=24.301 reps=10964 D=64
+d=4 used 460 t=25.017 reps=10980 D=64
+d=4 used 480 t=26.018 reps=11650 D=64
+d=4 used 500 t=27.018 reps=11765 D=64
+d=4 used 520 t=27.792 reps=11805 D=64
+d=4 used 540 t=28.536 reps=12050 D=64
+d=4 used 560 t=29.51 reps=12263 D=64
+d=4 used 580 t=30.214 reps=12294 D=64
+d=4 used 600 t=31.196 reps=12307 D=64
+d=4 used 620 t=32.21 reps=12636 D=64
+d=4 used 640 t=33.477 reps=12733 D=64
+d=4 used 660 t=34.942 reps=12983 D=64
+d=4 used 680 t=36.404 reps=13515 D=96
+d=4 used 700 t=37.843 reps=13524 D=96
+d=4 used 720 t=39.19 reps=13541 D=96
+d=4 used 740 t=40.074 reps=13541 D=96
+d=4 used 760 t=41.43 reps=13648 D=96
+d=4 used 780 t=42.525 reps=13662 D=96
+d=4 used 800 t=43.71 reps=13743 D=96
+d=4 used 820 t=44.618 reps=13747 D=96
+d=4 used 840 t=45.636 reps=13786 D=96
+d=4 used 860 t=46.501 reps=13792 D=96
+d=4 used 880 t=47.861 reps=13845 D=96
+d=4 used 900 t=49.311 reps=13865 D=96
+d=4 used 920 t=50.478 reps=13878 D=96
+d=4 used 940 t=51.434 reps=13889 D=96
+d=4 used 960 t=52.145 reps=13899 D=96
+d=4 used 980 t=53.158 reps=14222 D=96
+H=18 deg 4 total=993 used=993 singular=0 leaves=55835 threshold=7 t=53.696 nodes: 1937977 11342634 52117 55835 
+s=4 reps=14252 maxdet=96
+d=5 used 20 t=54.78 reps=146 D=105
+d=5 used 40 t=56.158 reps=437 D=105
+d=5 used 60 t=56.863 reps=554 D=105
+d=5 used 80 t=58.198 reps=756 D=105
+d=5 used 100 t=59.501 reps=873 D=105
+d=5 used 120 t=61.356 reps=1145 D=105
+d=5 used 140 t=63.216 reps=1241 D=105
+d=5 used 160 t=64.463 reps=1392 D=177
+d=5 used 180 t=65.483 reps=1397 D=177
+d=5 used 200 t=67.179 reps=1510 D=177
+d=5 used 220 t=68.267 reps=1511 D=177
+d=5 used 240 t=68.951 reps=1517 D=177
+d=5 used 260 t=69.735 reps=1529 D=177
+d=5 used 280 t=70.794 reps=1532 D=177
+d=5 used 300 t=72.086 reps=1542 D=177
+d=5 used 320 t=72.928 reps=1548 D=177
+d=5 used 340 t=73.632 reps=1580 D=177
+d=5 used 360 t=74.32 reps=1598 D=177
+d=5 used 380 t=75.454 reps=1601 D=177
+d=5 used 400 t=76.505 reps=1601 D=177
+d=5 used 420 t=77.82 reps=1607 D=177
+d=5 used 440 t=79.312 reps=1607 D=177
+d=5 used 460 t=80.911 reps=1610 D=177
+d=5 used 480 t=82.233 reps=1611 D=177
+d=5 used 500 t=83.51 reps=1620 D=177
+d=5 used 520 t=85.074 reps=1636 D=177
+d=5 used 540 t=86.174 reps=1637 D=177
+d=5 used 560 t=87.064 reps=1639 D=177
+d=5 used 580 t=87.963 reps=1643 D=177
+d=5 used 600 t=89.112 reps=1643 D=177
+d=5 used 620 t=89.996 reps=1643 D=177
+d=5 used 640 t=90.743 reps=1643 D=177
+d=5 used 660 t=92.027 reps=1649 D=177
+d=5 used 680 t=93.429 reps=1656 D=177
+d=5 used 700 t=95.211 reps=1658 D=177
+d=5 used 720 t=97.087 reps=1672 D=177
+d=5 used 740 t=98.518 reps=1675 D=177
+d=5 used 760 t=99.688 reps=1675 D=177
+d=5 used 780 t=101.03 reps=1676 D=177
+d=5 used 800 t=102.439 reps=1679 D=177
+d=5 used 820 t=104.337 reps=1681 D=177
+d=5 used 840 t=106.197 reps=1681 D=177
+d=5 used 860 t=108.217 reps=1697 D=297
+d=5 used 880 t=109.817 reps=1698 D=297
+d=5 used 900 t=110.867 reps=1698 D=297
+d=5 used 920 t=112.119 reps=1698 D=297
+d=5 used 940 t=113.32 reps=1698 D=297
+d=5 used 960 t=114.026 reps=1698 D=297
+d=5 used 980 t=115.71 reps=1700 D=297
+d=5 used 1000 t=116.605 reps=1701 D=297
+d=5 used 1020 t=117.438 reps=1701 D=297
+d=5 used 1040 t=118.319 reps=1702 D=297
+d=5 used 1060 t=119.003 reps=1702 D=297
+d=5 used 1080 t=119.707 reps=1703 D=297
+d=5 used 1100 t=120.649 reps=1706 D=297
+d=5 used 1120 t=121.321 reps=1707 D=297
+d=5 used 1140 t=121.847 reps=1707 D=297
+d=5 used 1160 t=122.421 reps=1708 D=297
+d=5 used 1180 t=123.005 reps=1708 D=297
+d=5 used 1200 t=123.528 reps=1708 D=297
+d=5 used 1220 t=124.139 reps=1708 D=297
+d=5 used 1240 t=124.819 reps=1709 D=297
+d=5 used 1260 t=125.312 reps=1709 D=297
+d=5 used 1280 t=125.956 reps=1710 D=297
+d=5 used 1300 t=126.423 reps=1710 D=297
+d=5 used 1320 t=127.015 reps=1710 D=297
+d=5 used 1340 t=127.573 reps=1710 D=297
+d=5 used 1360 t=128.21 reps=1710 D=297
+d=5 used 1380 t=129.351 reps=1711 D=297
+d=5 used 1400 t=130.057 reps=1712 D=297
+d=5 used 1420 t=130.859 reps=1712 D=297
+d=5 used 1440 t=131.816 reps=1712 D=297
+d=5 used 1460 t=132.99 reps=1712 D=297
+d=5 used 1480 t=133.779 reps=1712 D=297
+d=5 used 1500 t=134.48 reps=1712 D=297
+d=5 used 1520 t=135.159 reps=1712 D=297
+d=5 used 1540 t=135.66 reps=1712 D=297
+d=5 used 1560 t=136.293 reps=1712 D=297
+d=5 used 1580 t=137.16 reps=1712 D=297
+d=5 used 1600 t=137.927 reps=1716 D=297
+d=5 used 1620 t=138.527 reps=1717 D=297
+d=5 used 1640 t=139.352 reps=1717 D=297
+d=5 used 1660 t=139.963 reps=1717 D=297
+d=5 used 1680 t=140.795 reps=1718 D=297
+d=5 used 1700 t=141.545 reps=1718 D=297
+d=5 used 1720 t=142.453 reps=1718 D=297
+d=5 used 1740 t=143.184 reps=1718 D=297
+d=5 used 1760 t=143.756 reps=1718 D=297
+d=5 used 1780 t=144.429 reps=1718 D=297
+d=5 used 1800 t=144.851 reps=1718 D=297
+d=5 used 1820 t=145.25 reps=1718 D=297
+d=5 used 1840 t=145.757 reps=1727 D=297
+d=5 used 1860 t=146.382 reps=1727 D=297
+d=5 used 1880 t=147.078 reps=1728 D=297
+d=5 used 1900 t=147.664 reps=1728 D=297
+d=5 used 1920 t=148.598 reps=1728 D=297
+d=5 used 1940 t=149.419 reps=1728 D=297
+d=5 used 1960 t=150.198 reps=1728 D=297
+d=5 used 1980 t=150.661 reps=1728 D=297
+d=5 used 2000 t=151.089 reps=1728 D=297
+d=5 used 2020 t=151.487 reps=1728 D=297
+d=5 used 2040 t=151.916 reps=1728 D=297
+d=5 used 2060 t=152.357 reps=1728 D=297
+d=5 used 2080 t=152.866 reps=1728 D=297
+d=5 used 2100 t=153.333 reps=1728 D=297
+d=5 used 2120 t=153.968 reps=1728 D=297
+d=5 used 2140 t=154.914 reps=1728 D=297
+d=5 used 2160 t=156.055 reps=1728 D=297
+d=5 used 2180 t=156.943 reps=1728 D=297
+d=5 used 2200 t=157.71 reps=1728 D=297
+d=5 used 2220 t=158.913 reps=1728 D=297
+d=5 used 2240 t=161.128 reps=1739 D=297
+d=5 used 2260 t=162.791 reps=1739 D=297
+d=5 used 2280 t=164.654 reps=1739 D=297
+d=5 used 2300 t=165.784 reps=1739 D=297
+d=5 used 2320 t=167.672 reps=1739 D=297
+d=5 used 2340 t=168.727 reps=1739 D=297
+d=5 used 2360 t=169.689 reps=1739 D=297
+d=5 used 2380 t=171.04 reps=1739 D=297
+d=5 used 2400 t=172.391 reps=1739 D=297
+d=5 used 2420 t=173.624 reps=1739 D=297
+d=5 used 2440 t=174.746 reps=1739 D=297
+d=5 used 2460 t=176.115 reps=1739 D=297
+d=5 used 2480 t=177.159 reps=1739 D=297
+d=5 used 2500 t=178.086 reps=1739 D=297
+d=5 used 2520 t=178.91 reps=1739 D=297
+d=5 used 2540 t=179.859 reps=1739 D=297
+d=5 used 2560 t=180.444 reps=1739 D=297
+d=5 used 2580 t=181.404 reps=1739 D=297
+d=5 used 2600 t=182.01 reps=1739 D=297
+d=5 used 2620 t=182.578 reps=1739 D=297
+d=5 used 2640 t=183.078 reps=1739 D=297
+d=5 used 2660 t=183.562 reps=1739 D=297
+d=5 used 2680 t=183.982 reps=1739 D=297
+d=5 used 2700 t=184.826 reps=1739 D=297
+d=5 used 2720 t=185.835 reps=1739 D=297
+d=5 used 2740 t=187.189 reps=1739 D=297
+d=5 used 2760 t=188.465 reps=1739 D=297
+d=5 used 2780 t=189.593 reps=1739 D=297
+d=5 used 2800 t=191.911 reps=1739 D=297
+d=5 used 2820 t=193.95 reps=1739 D=297
+d=5 used 2840 t=195.499 reps=1739 D=297
+d=5 used 2860 t=197.131 reps=1739 D=297
+d=5 used 2880 t=198.224 reps=1739 D=297
+d=5 used 2900 t=198.82 reps=1739 D=297
+d=5 used 2920 t=199.342 reps=1739 D=297
+d=5 used 2940 t=200.034 reps=1739 D=297
+d=5 used 2960 t=200.619 reps=1739 D=297
+d=5 used 2980 t=201.15 reps=1739 D=297
+d=5 used 3000 t=201.725 reps=1739 D=297
+d=5 used 3020 t=202.402 reps=1740 D=297
+d=5 used 3040 t=203.069 reps=1740 D=297
+d=5 used 3060 t=203.79 reps=1740 D=297
+d=5 used 3080 t=204.302 reps=1740 D=297
+d=5 used 3100 t=204.985 reps=1740 D=297
+d=5 used 3120 t=205.336 reps=1740 D=297
+d=5 used 3140 t=205.67 reps=1740 D=297
+d=5 used 3160 t=206.17 reps=1740 D=297
+d=5 used 3180 t=206.622 reps=1740 D=297
+d=5 used 3200 t=207.253 reps=1740 D=297
+d=5 used 3220 t=207.97 reps=1740 D=297
+d=5 used 3240 t=208.713 reps=1740 D=297
+d=5 used 3260 t=209.321 reps=1740 D=297
+d=5 used 3280 t=209.726 reps=1740 D=297
+d=5 used 3300 t=210.165 reps=1740 D=297
+d=5 used 3320 t=210.514 reps=1740 D=297
+d=5 used 3340 t=210.954 reps=1740 D=297
+d=5 used 3360 t=211.362 reps=1740 D=297
+d=5 used 3380 t=211.939 reps=1740 D=297
+d=5 used 3400 t=212.756 reps=1740 D=297
+d=5 used 3420 t=213.487 reps=1740 D=297
+d=5 used 3440 t=214.103 reps=1740 D=297
+d=5 used 3460 t=214.809 reps=1740 D=297
+d=5 used 3480 t=215.251 reps=1740 D=297
+d=5 used 3500 t=215.852 reps=1740 D=297
+d=5 used 3520 t=216.421 reps=1740 D=297
+d=5 used 3540 t=216.75 reps=1740 D=297
+d=5 used 3560 t=217.072 reps=1740 D=297
+d=5 used 3580 t=217.324 reps=1740 D=297
+d=5 used 3600 t=217.613 reps=1740 D=297
+d=5 used 3620 t=217.991 reps=1740 D=297
+d=5 used 3640 t=218.258 reps=1740 D=297
+d=5 used 3660 t=218.591 reps=1745 D=297
+d=5 used 3680 t=218.958 reps=1745 D=297
+d=5 used 3700 t=219.235 reps=1745 D=297
+d=5 used 3720 t=219.622 reps=1745 D=297
+d=5 used 3740 t=219.958 reps=1745 D=297
+d=5 used 3760 t=220.246 reps=1745 D=297
+d=5 used 3780 t=220.865 reps=1745 D=297
+d=5 used 3800 t=221.287 reps=1745 D=297
+d=5 used 3820 t=221.809 reps=1745 D=297
+d=5 used 3840 t=222.219 reps=1745 D=297
+d=5 used 3860 t=222.621 reps=1746 D=297
+d=5 used 3880 t=223.202 reps=1746 D=297
+d=5 used 3900 t=223.583 reps=1746 D=297
+d=5 used 3920 t=223.923 reps=1746 D=297
+d=5 used 3940 t=224.276 reps=1746 D=297
+d=5 used 3960 t=224.651 reps=1746 D=297
+H=18 deg 5 total=4473 used=3962 singular=0 leaves=32703 threshold=7 t=224.685 nodes: 4240973 38423269 21699012 90366 33542 
+s=5 reps=1746 maxdet=297
+s=2 count=3837 high=0
+s=3 count=3016 high=155
+s=4 count=14252 high=1746
+s=5 count=1746 high=570
+s=6 count=3 high=0
+D s2 s3 s4 s5 s6 total
+1 3290 0 0 0 0 3290
+4 485 0 0 0 0 485
+5 0 0 0 0 1 1
+8 62 202 1079 181 0 1524
+9 0 2206 10993 958 0 14157
+12 0 393 385 36 0 814
+13 0 60 49 1 0 110
+16 0 99 1032 240 0 1371
+17 0 27 427 118 0 572
+20 0 8 96 65 0 169
+21 0 8 3 1 0 12
+24 0 0 72 5 0 77
+25 0 3 34 37 0 74
+28 0 0 1 3 0 4
+29 0 10 2 1 0 13
+32 0 0 7 7 1 15
+33 0 0 5 18 0 23
+36 0 0 38 19 0 57
+41 0 0 10 20 0 30
+44 0 0 4 1 0 5
+48 0 0 5 0 0 5
+49 0 0 1 3 0 4
+52 0 0 0 4 0 4
+53 0 0 0 1 0 1
+56 0 0 0 2 0 2
+60 0 0 1 3 0 4
+64 0 0 3 0 0 3
+65 0 0 0 5 0 5
+69 0 0 1 0 0 1
+72 0 0 2 1 0 3
+80 0 0 0 3 1 4
+81 0 0 0 2 0 2
+84 0 0 0 2 0 2
+89 0 0 0 2 0 2
+96 0 0 2 0 0 2
+105 0 0 0 4 0 4
+141 0 0 0 1 0 1
+177 0 0 0 1 0 1
+297 0 0 0 1 0 1
+All requested stages completed successfully.

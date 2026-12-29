@@ -1,0 +1,246 @@
+20 with candidates 0 t 1.655
+40 with candidates 0 t 5.276
+60 with candidates 0 t 7.034
+80 with candidates 0 t 11.322
+100 with candidates 0 t 14.557
+slow 105 at 17.452 sec, dep 5 max pool 601 bottom 11 pairs 57774
+slow 117 at 21.588 sec, dep 5 max pool 340 bottom 11 pairs 50956
+120 with candidates 0 t 21.957
+slow 126 at 24.468 sec, dep 4 max pool 388 bottom 11 pairs 52323
+slow 135 at 28.614 sec, dep 4 max pool 251 bottom 11 pairs 29854
+140 with candidates 0 t 29.927
+slow 153 at 36.064 sec, dep 6 max pool 417 bottom 11 pairs 107513
+160 with candidates 0 t 37.548
+slow 172 at 42.183 sec, dep 6 max pool 1240 bottom 11 pairs 143059
+slow 173 at 45.568 sec, dep 6 max pool 2970 bottom 11 pairs 243743
+180 with candidates 0 t 46.421
+200 with candidates 0 t 49.294
+slow 209 at 53.33 sec, dep 3 max pool 187 bottom 11 pairs 22137
+220 with candidates 0 t 55.788
+240 with candidates 0 t 59.244
+260 with candidates 0 t 62.633
+280 with candidates 0 t 65.936
+300 with candidates 0 t 68.037
+320 with candidates 0 t 70.896
+slow 320 at 71.961 sec, dep 5 max pool 275 bottom 11 pairs 39973
+340 with candidates 0 t 74.229
+360 with candidates 0 t 76.924
+380 with candidates 0 t 79.711
+400 with candidates 0 t 83.64
+420 with candidates 0 t 86.092
+440 with candidates 0 t 89.184
+460 with candidates 0 t 91.698
+480 with candidates 0 t 96.495
+500 with candidates 0 t 100.673
+520 with candidates 0 t 104.08
+540 with candidates 0 t 105.588
+560 with candidates 0 t 107.475
+580 with candidates 0 t 108.966
+600 with candidates 0 t 110.586
+620 with candidates 0 t 111.746
+640 with candidates 0 t 113.215
+660 with candidates 0 t 114.461
+680 with candidates 0 t 115.736
+700 with candidates 0 t 116.751
+720 with candidates 0 t 117.916
+740 with candidates 0 t 118.873
+760 with candidates 0 t 119.758
+780 with candidates 0 t 120.736
+800 with candidates 0 t 122.156
+820 with candidates 0 t 123.654
+840 with candidates 0 t 124.801
+860 with candidates 0 t 125.952
+880 with candidates 0 t 127.305
+900 with candidates 0 t 128.5
+920 with candidates 0 t 129.902
+940 with candidates 0 t 131.394
+960 with candidates 0 t 132.503
+980 with candidates 0 t 133.587
+1000 with candidates 0 t 134.748
+1020 with candidates 0 t 136.557
+1040 with candidates 0 t 138.582
+1060 with candidates 0 t 140.632
+1080 with candidates 0 t 142.758
+1100 with candidates 0 t 144.575
+1120 with candidates 0 t 146.746
+1140 with candidates 0 t 149.411
+1160 with candidates 0 t 151.819
+1180 with candidates 0 t 154.475
+1200 with candidates 0 t 156.338
+1220 with candidates 0 t 157.495
+1240 with candidates 0 t 158.424
+1260 with candidates 0 t 159.633
+1280 with candidates 0 t 161.941
+1300 with candidates 0 t 163.594
+1320 with candidates 0 t 165.244
+1340 with candidates 0 t 168.986
+1360 with candidates 0 t 171.869
+1380 with candidates 0 t 174.802
+1400 with candidates 0 t 177.8
+slow 1417 at 181.838 sec, dep 5 max pool 197 bottom 11 pairs 32432
+1420 with candidates 0 t 183.07
+slow 1424 at 185.296 sec, dep 6 max pool 160 bottom 11 pairs 28814
+slow 1437 at 190.467 sec, dep 5 max pool 205 bottom 11 pairs 33976
+1440 with candidates 0 t 190.747
+1460 with candidates 0 t 196.108
+slow 1473 at 200.694 sec, dep 5 max pool 180 bottom 11 pairs 29430
+slow 1479 at 204.386 sec, dep 7 max pool 161 bottom 11 pairs 31828
+1480 with candidates 0 t 204.386
+slow 1492 at 208.933 sec, dep 7 max pool 354 bottom 11 pairs 60033
+1500 with candidates 0 t 209.788
+1520 with candidates 0 t 212.09
+slow 1531 at 215.474 sec, dep 6 max pool 294 bottom 11 pairs 57163
+slow 1539 at 218.363 sec, dep 5 max pool 200 bottom 11 pairs 36535
+1540 with candidates 0 t 218.363
+slow 1547 at 222.434 sec, dep 5 max pool 678 bottom 11 pairs 58601
+slow 1559 at 226.889 sec, dep 6 max pool 947 bottom 11 pairs 95019
+1560 with candidates 0 t 226.889
+slow 1561 at 228.294 sec, dep 5 max pool 196 bottom 11 pairs 30781
+slow 1564 at 235.85 sec, dep 6 max pool 1023 bottom 11 pairs 113554
+slow 1572 at 243.61 sec, dep 6 max pool 986 bottom 11 pairs 110351
+1580 with candidates 0 t 244.783
+1600 with candidates 0 t 248.702
+1620 with candidates 0 t 251.416
+slow 1639 at 254.356 sec, dep 6 max pool 314 bottom 11 pairs 63162
+1640 with candidates 0 t 254.356
+1660 with candidates 0 t 256.654
+1680 with candidates 0 t 258.107
+1700 with candidates 0 t 259.702
+1720 with candidates 0 t 261.217
+1740 with candidates 0 t 263.526
+1760 with candidates 0 t 265.327
+1780 with candidates 0 t 266.918
+1800 with candidates 0 t 268.23
+1820 with candidates 0 t 270.277
+1840 with candidates 0 t 272.949
+slow 1844 at 275.175 sec, dep 6 max pool 879 bottom 11 pairs 93890
+slow 1856 at 278.249 sec, dep 7 max pool 1099 bottom 11 pairs 84152
+1860 with candidates 0 t 278.879
+slow 1874 at 281.594 sec, dep 6 max pool 1026 bottom 11 pairs 98172
+slow 1877 at 283.512 sec, dep 7 max pool 1204 bottom 11 pairs 113076
+1880 with candidates 0 t 283.657
+1900 with candidates 0 t 285.161
+1920 with candidates 0 t 289.509
+1940 with candidates 0 t 291.047
+1960 with candidates 0 t 295.417
+slow 1964 at 298.447 sec, dep 6 max pool 766 bottom 11 pairs 86533
+1980 with candidates 0 t 303.218
+slow 1991 at 309.505 sec, dep 7 max pool 1115 bottom 11 pairs 112722
+2000 with candidates 0 t 310.897
+slow 2009 at 313.374 sec, dep 6 max pool 306 bottom 11 pairs 62480
+slow 2015 at 315.838 sec, dep 6 max pool 324 bottom 11 pairs 65051
+2020 with candidates 0 t 316.306
+slow 2023 at 317.774 sec, dep 6 max pool 274 bottom 11 pairs 40294
+slow 2025 at 324.318 sec, dep 7 max pool 1919 bottom 11 pairs 105816
+slow 2026 at 325.598 sec, dep 6 max pool 286 bottom 11 pairs 76783
+slow 2027 at 326.89 sec, dep 6 max pool 433 bottom 11 pairs 42530
+slow 2038 at 333.028 sec, dep 6 max pool 2008 bottom 11 pairs 144198
+slow 2039 at 335.678 sec, dep 6 max pool 2122 bottom 11 pairs 179262
+2040 with candidates 0 t 335.678
+slow 2044 at 340.094 sec, dep 6 max pool 1125 bottom 11 pairs 130560
+slow 2045 at 348.673 sec, dep 7 max pool 1840 bottom 11 pairs 189936
+slow 2049 at 355.16 sec, dep 7 max pool 1870 bottom 11 pairs 229526
+2060 with candidates 0 t 357.208
+slow 2077 at 365.866 sec, dep 6 max pool 1076 bottom 11 pairs 85516
+2080 with candidates 0 t 366.473
+slow 2085 at 371.823 sec, dep 6 max pool 1116 bottom 11 pairs 110501
+slow 2095 at 378.007 sec, dep 6 max pool 4390 bottom 11 pairs 140843
+2100 with candidates 0 t 379.119
+2120 with candidates 0 t 382.45
+2140 with candidates 0 t 385.929
+2160 with candidates 0 t 389.107
+2180 with candidates 0 t 393.964
+slow 2190 at 400.528 sec, dep 7 max pool 483 bottom 11 pairs 42670
+2200 with candidates 0 t 402.743
+slow 2207 at 406.126 sec, dep 5 max pool 291 bottom 11 pairs 52786
+slow 2212 at 408.264 sec, dep 7 max pool 526 bottom 11 pairs 45270
+2220 with candidates 0 t 409.044
+slow 2227 at 411.033 sec, dep 7 max pool 382 bottom 11 pairs 41186
+slow 2233 at 412.932 sec, dep 7 max pool 470 bottom 11 pairs 42669
+2240 with candidates 0 t 414.072
+large 100292 autos 1 weak 21114457
+slow 2245 at 420.1 sec, dep 7 max pool 827 bottom 11 pairs 81015
+slow 2248 at 423.788 sec, dep 6 max pool 791 bottom 11 pairs 110732
+slow 2249 at 428.901 sec, dep 7 max pool 2362 bottom 11 pairs 75461
+2260 with candidates 0 t 429.715
+2280 with candidates 0 t 432.036
+2300 with candidates 0 t 434.591
+2320 with candidates 0 t 438.34
+2340 with candidates 0 t 440.314
+2360 with candidates 0 t 442.051
+2380 with candidates 0 t 444.495
+2400 with candidates 0 t 445.658
+2420 with candidates 0 t 446.962
+2440 with candidates 0 t 448.259
+2460 with candidates 0 t 449.838
+2480 with candidates 0 t 451.329
+2500 with candidates 0 t 453.358
+2520 with candidates 0 t 454.69
+2540 with candidates 0 t 456.225
+2560 with candidates 0 t 458.85
+2580 with candidates 0 t 460.607
+slow 2591 at 464.951 sec, dep 6 max pool 1080 bottom 11 pairs 99337
+2600 with candidates 0 t 465.541
+slow 2608 at 468.624 sec, dep 7 max pool 296 bottom 11 pairs 55610
+2620 with candidates 0 t 469.91
+slow 2636 at 473.291 sec, dep 6 max pool 280 bottom 11 pairs 52776
+2640 with candidates 0 t 473.496
+slow 2658 at 478.483 sec, dep 7 max pool 2577 bottom 11 pairs 116045
+2660 with candidates 0 t 478.617
+2680 with candidates 0 t 479.839
+2700 with candidates 0 t 481.15
+2720 with candidates 0 t 481.865
+2740 with candidates 0 t 484.257
+2760 with candidates 0 t 487.403
+2780 with candidates 0 t 489.181
+slow 2796 at 493.689 sec, dep 7 max pool 435 bottom 11 pairs 42399
+2800 with candidates 0 t 494.156
+slow 2806 at 496.746 sec, dep 7 max pool 488 bottom 11 pairs 44894
+slow 2812 at 499.104 sec, dep 7 max pool 380 bottom 11 pairs 40982
+2820 with candidates 0 t 500.073
+slow 2833 at 504.241 sec, dep 7 max pool 435 bottom 11 pairs 42140
+slow 2837 at 506.153 sec, dep 6 max pool 754 bottom 11 pairs 110602
+slow 2838 at 508.863 sec, dep 7 max pool 2119 bottom 11 pairs 74935
+2840 with candidates 0 t 508.989
+2860 with candidates 0 t 511.006
+2880 with candidates 0 t 513.246
+slow 2889 at 516.891 sec, dep 6 max pool 953 bottom 11 pairs 66514
+2900 with candidates 0 t 518.407
+slow 2900 at 521.669 sec, dep 6 max pool 1031 bottom 11 pairs 93045
+slow 2903 at 552.242 sec, dep 6 max pool 1122 bottom 11 pairs 111524
+slow 2908 at 560.441 sec, dep 6 max pool 312 bottom 11 pairs 61634
+slow 2910 at 562.013 sec, dep 6 max pool 83 bottom 11 pairs 8902
+slow 2915 at 584.152 sec, dep 6 max pool 314 bottom 11 pairs 64491
+2920 with candidates 0 t 585.729
+slow 2923 at 598.165 sec, dep 6 max pool 320 bottom 11 pairs 57961
+slow 2927 at 602.099 sec, dep 7 max pool 271 bottom 11 pairs 39836
+slow 2930 at 604.594 sec, dep 7 max pool 483 bottom 11 pairs 42411
+2940 with candidates 0 t 607.085
+slow 2940 at 613.474 sec, dep 6 max pool 302 bottom 11 pairs 61557
+slow 2941 at 615.377 sec, dep 7 max pool 494 bottom 11 pairs 48041
+slow 2943 at 617.246 sec, dep 6 max pool 302 bottom 11 pairs 65532
+slow 2945 at 619.282 sec, dep 6 max pool 304 bottom 11 pairs 67080
+slow 2946 at 620.306 sec, dep 7 max pool 270 bottom 10 pairs 41176
+slow 2947 at 642.472 sec, dep 7 max pool 1846 bottom 11 pairs 112372
+slow 2951 at 644.938 sec, dep 6 max pool 87 bottom 11 pairs 9363
+slow 2953 at 654.983 sec, dep 7 max pool 280 bottom 11 pairs 56669
+2960 with candidates 0 t 658.627
+slow 2961 at 660.195 sec, dep 5 max pool 139 bottom 11 pairs 16869
+slow 2962 at 716.696 sec, dep 7 max pool 1081 bottom 11 pairs 71215
+slow 2963 at 717.895 sec, dep 4 max pool 1185 bottom 11 pairs 17683
+slow 2969 at 722.143 sec, dep 7 max pool 270 bottom 11 pairs 39217
+slow 2972 at 726.813 sec, dep 7 max pool 270 bottom 11 pairs 39375
+slow 2973 at 730.324 sec, dep 6 max pool 306 bottom 11 pairs 67164
+2980 with candidates 0 t 732.032
+slow 2980 at 733.319 sec, dep 6 max pool 784 bottom 11 pairs 65985
+slow 2981 at 734.688 sec, dep 6 max pool 582 bottom 10 pairs 71359
+slow 2983 at 742.034 sec, dep 7 max pool 897 bottom 11 pairs 80272
+slow 2986 at 745.894 sec, dep 6 max pool 1950 bottom 11 pairs 112553
+slow 2987 at 769.985 sec, dep 7 max pool 1816 bottom 11 pairs 186346
+slow 2988 at 771.334 sec, dep 6 max pool 550 bottom 11 pairs 105338
+slow 2989 at 774.872 sec, dep 7 max pool 2522 bottom 11 pairs 157103
+slow 2990 at 782.696 sec, dep 7 max pool 2819 bottom 11 pairs 157690
+slow 2991 at 808.645 sec, dep 7 max pool 3718 bottom 11 pairs 192581
+slow 2996 at 811.558 sec, dep 6 max pool 3576 bottom 11 pairs 132739
+3000 with candidates 0 t 812.656
+done 3000 with candidates 0 t 812.656 profile 1565 0 1 219 134 385 584 112 0 0 0 0 0 0 0 0 0 0 0 0 0 0

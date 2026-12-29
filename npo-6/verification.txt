@@ -1,0 +1,50 @@
+Graph census, q <= 4
+   size 1, classes 1
+   size 2, classes 2
+   size 3, classes 4
+   size 4, classes 11
+   size 5, classes 33
+   size 6, classes 132
+   size 7, classes 659
+   size 8, classes 3845
+   size 9, classes 10429
+   size 10, classes 14429
+   size 11, classes 10810
+   size 12, classes 4473
+   size 13, classes 993
+   size 14, classes 110
+   size 15, classes 2
+   size 16, classes 0
+Degrees at order 15: 5 6 8
+Low minimum degree
+   h 11, minimum degree 10, tested 1065, nodes at depths 1 through 10: 102735 1279706 2323267 878567 65423 4 0 0 0 0
+   h 12, minimum degree 9, tested 3962, nodes at depths 1 through 9: 765652 10580812 13125143 2381020 1049 46 0 0 0
+   h 13, minimum degree 8, tested 993, nodes at depths 1 through 8: 744426 5290853 3358217 1383 28 0 0 0
+   h 14, minimum degree 7, tested 110, nodes at depths 1 through 7: 249917 1013874 1046 109 1 0 0
+   h 15, minimum degree 6, tested 2, nodes at depths 1 through 6: 13200 868 23 2 0 0
+Cone census, q <= 5 (size excludes apex)
+   size 1, classes 1
+   size 2, classes 2
+   size 3, classes 4
+   size 4, classes 11
+   size 5, classes 34
+   size 6, classes 145
+   size 7, classes 801
+   size 8, classes 5855
+   size 9, classes 39693
+   size 10, classes 82148
+   size 11, classes 71328
+   degree 11, eligible cones 18059, survivors 0
+   size 12, classes 32195
+   degree 12, eligible cones 10739, survivors 0
+   size 13, classes 8703
+   degree 13, eligible cones 694, survivors 0
+   size 14, classes 1424
+   degree 14, eligible cones 189, survivors 0
+   size 15, classes 114
+   degree 15, eligible cones 2, survivors 0
+   size 16, classes 2
+   degree 16, eligible cones 0, survivors 0
+   size 17, classes 0
+W(6): 16 positive, 5 negative, 0 zero.
+Verified: NPO(6) = 22 and f(5) = 21.

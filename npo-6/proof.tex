@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{sea}{RGB}{7,96,103}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\NPO}{\operatorname{NPO}}
+\newcommand{\npi}{\nu}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\definecolor{ink}{RGB}{20,47,68}
+\hypersetup{pdftitle={Five negative adjacency eigenvalues and the sixth nonpositive inertia threshold}}
+\begin{document}
+\noindent{\small\color{sea}\textsf{\textbf{SPECTRAL GRAPH THEORY}\quad / \quad RESEARCH NOTE}}\par
+{\color{ink}\hrule height 1.2pt}
+\vspace{0.8em}
+{\LARGE\bfseries\color{ink} Five negative adjacency eigenvalues\\[3pt] and the sixth nonpositive inertia threshold\par}
+
+For a real symmetric matrix $A$, write $\npi(A)$ for the number of nonpositive eigenvalues, counted with multiplicity. Write $\npi(G)=\npi(A_G)$ for a finite simple graph. Let $f(5)$ be the largest adjacency rank among graphs with exactly five negative eigenvalues. Write $\NPO(6)$ for the least order forcing $\npi\ge6$. Charles, Farber, Johnson and Kennedy-Shaffer suggested $\NPO(6)=22$ in \cite[Section 5.1]{CFJK}.
+
+\begin{theorem}
+Every graph on 22 vertices has at least six nonpositive adjacency eigenvalues. Consequently $\NPO(6)=22$ and $f(5)=21$.
+\end{theorem}
+
+The upper bound below is computer-assisted. The accompanying \texttt{verify.cpp} generates both graph lists from the empty graph and checks every case with integer arithmetic. The two searches use opposite sides of the partition into neighbours and nonneighbours of a vertex.
+
+\paragraph{Related work.}
+For the rank formulation see Akbari, Cameron and Khosrovshahi~\cite{ACK}.
+The general rank--threshold identity is Proposition~5.3 of Acevedo, Blekherman, Debus, Lee and Riener~\cite{ABDLR}.
+Ireland~\cite{Ireland} also gives a computer-assisted proof of the order-22
+result and classifies the 28 graphs attaining order 21. Both searches use
+nonneighbours of a minimum-degree vertex. Here the case of minimum degree
+at least eleven uses a separate search on cones. The program here
+requires no lists or code from~\cite{Ireland}.
+
+\section{The witness and two reductions}
+The lower bound is the graph $W(6)$ of \cite[Theorem 5.1]{CFJK}. Take six points inducing $K_6$ and fifteen pairs inducing $KG(6,2)$, and join points to pairs by incidence. Write $U$ for the point--pair incidence matrix and use $J$ for an all-ones matrix of the indicated size. The pair block is $J+I-U^\top U$. Since $(J_6-I_6)^{-1}=-I_6+J_6/5$, the Schur complement of the point block is
+\[
+ J+I-U^\top U-U^\top(-I_6+J_6/5)U=I_{15}+J_{15}/5\succ0 .
+\]
+Thus $W(6)$ has 16 positive and five negative eigenvalues. By interlacing, the assertion at order 22 gives the threshold for all larger orders. Also, a real symmetric matrix of rank $r$ has a nonsingular principal submatrix of order $r$ (use the coefficient of degree $n-r$ in the characteristic polynomial). If the matrix has five negative eigenvalues, that submatrix has at most five nonpositive eigenvalues. Thus the order-22 assertion gives $r\le21$, as also follows from $f(t)=\NPO(t+1)-1$.
+
+Suppose henceforth that $\npi(G)\le5$. We use the fact that any graph with $\npi\le4$ has at most 15 vertices \cite[Theorem 4.7]{CFJK}. The verifier also proves this fact. All induced subgraphs inherit the upper bound on $\npi$ by interlacing.
+
+\textbf{Nonadjacent pair.} For $uv\notin E(G)$ with $u\ne v$, retain $u,v$ and every other vertex adjacent to both or to neither. The retained rows of $u,v$ are identical. Replacing one coordinate vector by $e_u-e_v$ splits off a zero by congruence. The graph left after deleting $u$ has $\npi\le4$, so it has at most 15 vertices.
+
+\textbf{Adjacent pair.} For $uv\in E(G)$ write $c=|N(u)\cap N(v)|$. Retain $u,v$ and the other vertices adjacent to exactly one of them. Pivot on the invertible adjacency matrix of $K_2$. In the Schur complement the two diagonal blocks on the exclusive neighbour sets are unchanged, and the cross block changes from $P$ to $P-J$. Negating the coordinates of one set changes this to $J-P$. The result is an adjacency matrix with $\npi\le4$, since the pivot accounts for one negative eigenvalue. Counting the remaining vertices gives
+\begin{equation}
+ d(u)+d(v)-2c\le17. \label{edge}
+\end{equation}
+
+\section{The two finite lists}
+Assume $|V(G)|=22$. Write $K_1\vee X$ for the graph obtained by adding a universal vertex to $X$. We enumerate, up to isomorphism,
+\[
+ \mathcal B_h=\{B:|B|=h,\ \npi(B)\le4\},\qquad
+ \mathcal C_m=\{X:|X|=m,\ \npi(K_1\vee X)\le5\}.
+\]
+Both classes are hereditary in the variable graph. For each parent of minimum degree $a$, add a vertex with each possible neighbourhood of size at most $a$, and each of size $a+1$ containing all vertices of degree $a$. This covers every child by deleting a minimum-degree vertex of the child. Start with the empty graph and its unique one-vertex extension. A graph is discarded as a duplicate only after checking an explicit isomorphism. For cones, isomorphisms act on $X$ alone.
+
+The inertia test uses symmetric elimination by congruence. If all active diagonals vanish and some off-diagonal entry is nonzero, adding one corresponding basis vector to the other gives a nonzero pivot. A remaining zero block contributes its full dimension to $\npi$. When a parent already attains its permitted $\npi$, a border must add a positive eigenvalue. This happens if its component in the residual zero block is nonzero (a two-dimensional indefinite pivot), or if this component vanishes and the scalar Schur complement is positive. Parents below the limit admit every border.
+
+\begin{center}
+\begin{tabular}{c r r r}
+\toprule
+Size $j$ & $|\mathcal B_j|$ & $|\mathcal C_j|$ & Eligible in Section 4\\
+\midrule
+11 & 10810 & 71328 & 18059\\
+12 & 4473 & 32195 & 10739\\
+13 & 993 & 8703 & 694\\
+14 & 110 & 1424 & 189\\
+15 & 2 & 114 & 2\\
+16 & 0 & 2 & 0\\
+17 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The empty levels terminate the lists. In the two graphs of $\mathcal B_{15}$ the union of the sets of degrees is $\{5,6,8\}$.
+
+\section{Minimum degree at most ten}
+Choose $v$ of minimum degree $d$. Put $C=N(v)$ and $B=G[V(G)\setminus(C\cup\{v\})]$, of order $h=21-d$. Since $v$ is isolated on $B\cup\{v\}$, we have $B\in\mathcal B_h$. Thus $11\le h\le15$ and $6\le d\le10$. For $u\in B$, write $k=d_B(u)$ and $s=|N(u)\cap C|$. The nonadjacent pair reduction retains $h-k+s$ vertices after deleting $u$, including $v$. Hence
+\begin{equation}
+ d-k\le s\le15-h+k. \label{row}
+\end{equation}
+It follows that $k\ge3$. If $k=3$ then $s=d-3$ and the retained graph has order 15 with $v$ of degree $d-3$. This is possible only for $d-3\in\{5,6,8\}$.
+
+For every remaining $B$, the verifier checks that $A=A_B$ is invertible with $\npi(A)=4$. Let $X$ have columns $x_i\in\{0,1\}^h$ giving the neighbours in $B$ of the vertices $i\in C$. Write $F=A_{G[C]}$ and $T=F-X^\top A^{-1}X$. After eliminating $A$, the remaining block is
+\[
+ \begin{pmatrix}0&\mathbf 1^\top\\ \mathbf 1&T\end{pmatrix}.
+\]
+Its nonpositive index is at most one. Consequently $T$ must be positive definite on $\mathbf 1^\perp$. Indeed, any nonzero $z\perp\mathbf1$ with $z^\top Tz\le0$ gives, together with the first coordinate, a two-dimensional nonpositive subspace.
+
+Put $D=|\det A|$, $M=DA^{-1}$, and define
+\[
+ r(x,y)=-(x-y)^\top M(x-y),\qquad R_{ij}=r(x_i,x_j)-2D F_{ij}.
+\]
+For $i\ne j$, the positive value $D(e_i-e_j)^\top T(e_i-e_j)$ equals $R_{ij}$. Thus columns are distinct, $r>0$ is necessary for a pair, and $r>2D$ is necessary for an edge. If $x$ has weight $w$ and its vertex has degree $c$ inside $C$, minimum degree and \eqref{edge} applied to its edge with $v$ give
+\begin{equation}
+ c\ge\max\{0,d-1-w,d-16+w\}. \label{need}
+\end{equation}
+
+The search starts with every binary column. It repeatedly deletes columns with fewer than $d-1$ possible partners or fewer possible edges than \eqref{need} requires. To generate pairs it lists ternary differences up to sign, then restores every possible common support. For each possible least column $x_0$ in binary order, list larger compatible columns, trying each allowed edge bit to vertex 0. In the basis $e_i-e_0$ the matrix of the restricted form, scaled by $D$, is
+\[
+ L_{ij}=\tfrac12(R_{0i}+R_{0j}-R_{ij}),\quad i,j\ne0,\qquad R_{ii}=0 .
+\]
+Append columns in the order of the list, keeping both edge bits whenever possible. When a column is chosen, each later option branches on its edge to the new column. Keep an option exactly when the corresponding next pivot is positive, subject to the pair tests and degree bounds. Enforce \eqref{row} and \eqref{need} whenever the number of remaining choices makes them impossible. Distinct options for one column stay together, so skipping its other options upon selection loses no graph.
+
+For exact elimination start with $p_0=D$. At step $t$ let $p_t$ be the current diagonal pivot. Each trailing entry becomes
+\[
+ L'_{ij}=(p_t L_{ij}-L_{it}L_{tj})/p_{t-1}.
+\]
+The positive scaling preserves the sign test. A still-undecided edge adds $D$ to its original off-diagonal entry, hence adds $p_{t-1}$ just before step $t$ by telescoping. The verifier checks exact division. No branch selects all $d$ columns.
+\begin{center}
+\begin{tabular}{c r r r r r}
+\toprule
+$h$ & 11 & 12 & 13 & 14 & 15\\
+$d$ & 10 & 9 & 8 & 7 & 6\\
+Bases tested & 1065 & 3962 & 993 & 110 & 2\\
+Full extensions & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Minimum degree at least eleven}
+Now take $v$ of \emph{maximum} degree $m$. Its neighbourhood induces $X\in\mathcal C_m$, so $11\le m\le16$. Each vertex $i$ of $X$ must satisfy $m+11-2d_X(i)\le17$ by \eqref{edge}. The last column of the first table counts the remaining cases.
+
+For each of these cones the program verifies that $A=A_{K_1\vee X}$ is invertible with $\npi(A)=5$. Its Schur complement must therefore be positive definite. Set $D=|\det A|$, $M=DA^{-1}$. A vertex outside the cone has a binary column $u$ on $X$ extended by zero at $v$. Write $w(u)$ for its weight. We need $b=21-m$ distinct columns, since identical columns violate positivity on their difference. The diagonal and two-by-two principal minors require
+\[
+ a_u=-u^\top Mu>0,\qquad
+ (D\varepsilon-u^\top Mz)^2<a_u a_z
+\]
+for each pair of distinct chosen columns $u,z$ with mutual edge bit $\varepsilon$. Keep a pair if at least one bit works, recording which bits work.
+
+Search for a clique of size $b$ in this compatibility graph, in nonincreasing order of column weight. The sum of row $i$ across the chosen columns must lie in $[10-d_X(i),m-1-d_X(i)]$. The weight of each chosen column plus its degree among the outside vertices must lie in $[11,m]$. Bound that degree below by forced edges and above by possible edges plus the number of vertices still to choose. Also discard a branch if the maximum weight available times the number of remaining columns is below the sum of the outstanding row lower bounds. These are all necessary conditions. The search finds no surviving clique. This finishes the proof.\hfill$\square$
+
+\paragraph{Reproduction.}
+Compile \texttt{verify.cpp} with \texttt{g++ -std=c++17 -O3 verify.cpp -o verify} and run \texttt{./verify}. No data files are needed. The program checks the two inverse identities $AM=DI$ in the respective searches, uses checked integer arithmetic and tests the lower-bound witness directly. The accompanying log gives the output of a complete run.
+
+\section{The extremal graphs of arbitrary order}
+
+Ireland~\cite[Theorem 1.2]{Ireland} reports 28 isomorphism classes on 21 vertices
+with five nonpositive eigenvalues. The link census in \S3 of our
+\emph{Maximum adjacency rank with five or six negative eigenvalues}
+also produces 28 such classes, and the two lists agree up to explicit
+isomorphisms. The following additional observation uses this census.
+It is independent of the exclusion search in Sections 2--4.
+
+\begin{theorem}
+Assuming the completeness of the order-21 census, the graphs of rank 21
+with five negative eigenvalues are precisely the graphs obtained from
+the 28 representatives by replacing each vertex by a nonempty independent
+set of false twins and adjoining any number of isolated vertices.
+\end{theorem}
+
+\begin{proof}
+For each representative with adjacency matrix $A$, the checker
+\texttt{extremal/check.py} verifies inertia $(16,5,0)$ and the identity
+\[
+ \{b\in\{0,1\}^{21}:b^\top A^{-1}b=0\}
+   =\{0,Ae_1,\ldots,Ae_{21}\}.
+\]
+It tests all $2^{21}$ vectors for each matrix using a positive integer
+multiple of the inverse. The two coordinate blocks have sizes 10 and 11,
+so each quadratic form can be evaluated by combining the two diagonal
+contributions with their cross term. The computation uses only integer
+arithmetic.
+
+In a graph of rank 21 with five negative eigenvalues, take a nonsingular
+principal submatrix $A$ of order 21. In the block form
+\[
+ \begin{pmatrix}A&B\\B^\top&C\end{pmatrix}
+\]
+the Schur complement vanishes, so $C=B^\top A^{-1}B$ and $A$ has the
+required inertia. By the census $A$ is one of the representatives up
+to permutation. The zero diagonal of $C$ forces each column of $B$
+to be either zero or $Ae_i$. In the first case the corresponding
+vertex is isolated. In the second case its row in $C$ is $e_i^\top B$,
+so its entire adjacency row equals that of vertex $i$. Conversely
+each duplication and each added isolate contributes just one zero by
+congruence.
+\end{proof}
+
+\paragraph{A shorter bound using only $\NPO(5)=16$.}
+For any $n$-vertex graph with $\npi\le5$, every degree is at least $n-16$. Put $a_{uv}=|N(u)\mathbin{\triangle} N(v)|$. The nonadjacent reduction gives $a_{uv}\ge n-16$ on nonedges. On edges the other $n-a_{uv}$ vertices with equal adjacencies induce a graph with $\npi\le4$, since $e_u-e_v$ is negative and orthogonal to those coordinates for the adjacency form. Hence $a_{uv}\ge n-15$ on edges. Thus
+\[
+ \frac{n^3}{4}\ge\sum_w d(w)(n-d(w))=\sum_{u<v}a_{uv}
+ \ge(n-16)\binom n2+|E(G)|\ge\frac{n^2(n-16)}2.
+\]
+So $n\le32$. Equality forces regularity of degree 16 and $a_{uv}=17$ on edges, impossible since equal-sized sets have even symmetric difference. This gives $f(5)\le31$ without the new enumeration.
+
+\begin{thebibliography}{9}
+\bibitem{ABDLR} J. Acevedo, G. Blekherman, S. Debus, S. Lee and C. Riener.
+\href{https://arxiv.org/abs/2612.26932v1}{Eigenvalues of locally positive semidefinite matrices: Frames, Grassmannians, Graphs, and the GTZ Conjecture}.
+arXiv:2612.26932v1 (2026).
+\bibitem{ACK} S. Akbari, P. J. Cameron and G. B. Khosrovshahi.
+\href{https://webspace.maths.qmul.ac.uk/l.h.soicher/designtheory.org/library/preprints/ranks.pdf}{Ranks and signatures of adjacency matrices}. Manuscript (2004).
+\bibitem{CFJK} Z. B. Charles, M. Farber, C. R. Johnson and L. Kennedy-Shaffer.
+Nonpositive eigenvalues of the adjacency matrix and lower bounds for Laplacian eigenvalues.
+\emph{Discrete Mathematics} 313 (2013), 1441--1451.
+\href{https://doi.org/10.1016/j.disc.2013.03.010}{doi:10.1016/j.disc.2013.03.010}.
+Numbering follows \href{https://arxiv.org/abs/1108.4810}{arXiv:1108.4810v3}.
+\bibitem{Ireland} D. Ireland.
+\href{https://hexagonmath.org/2612.07599v1}{Every graph on 22 vertices has at least six nonpositive eigenvalues}.
+Hexagon preprint 2612.07599v1 (2026).
+\end{thebibliography}
+\end{document}

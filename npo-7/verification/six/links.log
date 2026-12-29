@@ -1,0 +1,40 @@
+nu<=4, n=1 classes=1
+nu<=4, n=2 classes=2
+nu<=4, n=3 classes=4
+nu<=4, n=4 classes=11
+nu<=4, n=5 classes=33
+nu<=4, n=6 classes=132
+nu<=4, n=7 classes=659
+nu<=4, n=8 classes=3845
+nu<=4, n=9 classes=10429
+nu<=4, n=10 classes=14429
+nu<=4, n=11 classes=10810
+nu<=4, n=12 classes=4473
+nu<=4, n=13 classes=993
+nu<=4, n=14 classes=110
+nu<=4, n=15 classes=2
+nu<=4, n=16 classes=0
+  m=21 d=5 bases=2 representatives=8
+  m=21 d=6 bases=110 representatives=7
+  m=21 d=7 bases=454 representatives=0
+  m=21 d=8 bases=886 representatives=0
+  m=21 d=9 bases=14 representatives=0
+  m=21 d=10 bases=17 representatives=0
+nu<=5, m=21, reoriented classes=28
+  deepest search levels by class (0 through 7): 14 0 8 1 2 3 0 0
+  m=20 d=4 bases=2 representatives=52
+  m=20 d=5 bases=110 representatives=195
+  m=20 d=6 bases=993 representatives=0
+  m=20 d=7 bases=886 representatives=0
+  m=20 d=8 bases=1065 representatives=0
+  m=20 d=9 bases=17 representatives=0
+  m=20 d=10 bases=0 representatives=0
+nu<=5, m=20, reoriented classes=649
+  tested 100
+  tested 200
+  tested 300
+  tested 400
+  tested 500
+  tested 600
+  deepest search levels by class (0 through 8): 88 0 229 98 56 150 28 0 0
+Verified: no maximum link of size 20 or 21 at order 29.

@@ -1,0 +1,2088 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{19,45,65}
+\definecolor{ocean}{RGB}{14,91,100}
+\usepackage[colorlinks,linkcolor=ocean,citecolor=ocean,urlcolor=ocean]{hyperref}
+\hypersetup{pdftitle={Maximum adjacency rank with five or six negative eigenvalues},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\npo}{\operatorname{NPO}}
+\newcommand{\NPO}{\operatorname{NPO}}
+\newcommand{\npi}{\nu}
+\newcommand{\pdet}{\operatorname{pdet}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\allowdisplaybreaks[2]
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\color{ink}\textsc{Maximum adjacency rank with five or six negative eigenvalues}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ocean}\textsf{\textbf{SPECTRAL GRAPH THEORY}\quad / \quad RESEARCH MANUSCRIPT}}\par
+\medskip
+{\color{ink}\hrule height 1.2pt}
+\vspace{1.2em}
+\noindent{\LARGE\bfseries\color{ink} Maximum adjacency rank with five or six\\[3pt] negative eigenvalues\par}
+\vspace{1em}
+\noindent\textbf{Abstract.}
+We prove by computer-assisted arguments that the largest rank of
+the adjacency matrix of a finite simple graph with exactly six negative
+eigenvalues is 28. Equivalently, 29 is the first order forcing seven
+nonpositive eigenvalues. We also obtain the corresponding values 21 and
+22 for five negative eigenvalues. For the six-negative case we associate
+a symmetric sign matrix to a hypothetical graph on 29 vertices.
+A fourth moment estimate forces a balanced triple in which two
+pairs each belong to 18 balanced triples and the third belongs to
+16 or 18. We enumerate the possible graphs of large determinant
+on the 18 associated vertices. For small determinants
+a restriction on two simultaneous Schur complements makes it possible
+to test the overlap directly. The accompanying programs use integer
+arithmetic for the graph searches and rational bounds for the scalar
+inequalities.
+
+\tableofcontents
+\clearpage
+\section{The two extremal questions}
+All graphs here are finite, simple and undirected. Write $A_G$ for
+the adjacency matrix of $G$. For a real symmetric matrix $A$, use
+$n_+(A),n_-(A),n_0(A)$ for the numbers of positive, negative and zero
+eigenvalues, with multiplicity, and set $\nu(A)=n_-(A)+n_0(A)$.
+The same notation on a graph refers to its adjacency matrix.
+Recall the extremal functions of Akbari, Cameron and
+Khosrovshahi~\cite[Remark 2 after Theorem 12]{ack} and Charles,
+Farber, Johnson and Kennedy-Shaffer~\cite{cfjk},
+\begin{align*}
+ f(t)&=\max\{\operatorname{rank} A_G:n_-(G)=t\},\\
+ \npo(k)&=\min\{n:\text{every graph of order $n$ satisfies $\nu(G)\ge k$}\}.
+\end{align*}
+The threshold property persists at all larger orders by principal
+submatrix interlacing. Finiteness also follows from Ramsey's theorem,
+since a clique of order $k+1$ or an independent set of order $k$ suffices.
+
+\begin{theorem}\label{thm:main}
+Every graph on 22 vertices has at least six nonpositive adjacency
+eigenvalues, and every graph on 29 vertices has at least seven.
+Both orders are sharp. In particular
+\[
+ \boxed{\ f(5)=21,\quad \npo(6)=22,\qquad f(6)=28,\quad \npo(7)=29.\ }
+\]
+\end{theorem}
+
+\paragraph{Equivalence.}
+For completeness, $f(t)=\npo(t+1)-1$ for every positive integer $t$.
+This is also immediate from the induced subgraph reduction
+of Elphick, Kumar, Pragada and Jung Spier~\cite[Lemma 2.3]{ekps}.
+Indeed, a real symmetric matrix of rank $r$ has a nonsingular principal
+submatrix of order $r$. The coefficient of degree $n-r$ in the
+characteristic polynomial is nonzero and, up to sign, is the sum of
+the corresponding principal minors. If $n_-(G)=t$, interlacing gives
+$\nu\le t$ on this induced subgraph, proving $r\le\npo(t+1)-1$.
+Conversely take a graph of order $n=\npo(t+1)-1$ with $u$ negative
+and $z$ zero eigenvalues, $u+z\le t$. Adjoining $t-u$ disjoint copies
+of $K_2$ gives exactly $t$ negatives and rank $n-z+2(t-u)\ge n$.
+In particular $f(t)$ bounds the rank even when $n_-\le t$.
+
+\paragraph{Sharp examples.}
+For $k=6,7$ take the graph $W(k)$ of
+\cite[Theorem 5.1]{cfjk}. Its $k$ points form a clique. Its
+$\binom{k}{2}$ pairs are adjacent when disjoint, and a point is
+joined to the pairs containing it. Write $U$ for the point--pair
+incidence matrix and $J$ for an all-ones matrix of the indicated size.
+Then
+\[
+ A_{W(k)}=\begin{pmatrix}J-I&U\\ U^\top&J+I-U^\top U\end{pmatrix}.
+\]
+The point block has inverse $-I+J/(k-1)$, so its Schur complement
+is $I+(1-4/(k-1))J\succ0$. Thus $W(6)$ has inertia $(16,5,0)$
+and $W(7)$ has inertia $(22,6,0)$, in the order $(n_+,n_-,n_0)$.
+The two determinants are $-20$ and $48$, respectively.
+The case $k=6$ attains the value suggested in \cite[Section 5.1]{cfjk}.
+
+\paragraph{Other formulations.}
+The maximum possible $n_+$ at fixed $n_-=t$ is $f(t)-t$ by the rank
+identity. Thus the values at $t=5,6$ are 16 and 22. The same holds
+for connected graphs, since both examples above are connected.
+This also answers the corresponding fixed-index question in the
+setting considered by Torga\v{s}ev~\cite{torgasev}. Allowing at most
+$t$ negatives does not raise these maxima, as adding a disjoint
+edge increases both indices by one. In the notation of~\cite[Section 2]{ekps}
+the two parameters are $P(t)=f(t)-t$ for the
+positive index and $M(t)=f(t)$ for the order with at most $t$
+\emph{nonpositive} eigenvalues. The examples here attain
+$\binom{t+2}{2}$ in order. The asymptotic construction of
+\cite[Theorem 1.5]{ekps} gives an infinite sequence on which $f(t)$
+grows faster than this quadratic expression.
+
+\paragraph{Organization of the proof.}
+We use $(f(1),f(2),f(3),f(4))=(2,5,9,15)$ from
+\cite[Section 4]{cfjk}. Appendix~\ref{sec:five} gives the
+order-22 proof, including a fresh census for $\nu\le4$.
+In the main argument we assume this order-22 result and rule out
+$\nu\le6$ at order 29. The central steps are to bound both signs
+of the triple counts, force a balanced triple with two extremal
+pairs, and prove two incompatible restrictions on the determinants
+of the associated graphs. The determinant arguments split the calculation
+into a test of single links and a test of two links sharing a core.
+
+\section{Signed matrices and extension by neighbours}\label{sec:sign}
+\paragraph{Normalization.}
+Suppose for contradiction that $\nu(G)\le6$ and $|V(G)|=29$.
+Then $G$ has six negatives and is nonsingular. Otherwise its rank
+would be at least 23 with at most five negatives, contradicting
+$f(5)=21$. Form the matrix
+\[
+ T=\begin{pmatrix}1&\mathbf1^\top\\ \mathbf1&J-2A_G\end{pmatrix}.
+\]
+It is congruent to $[1]\oplus(-2A_G)$, so its inertia is $(7,23,0)$.
+Since $A_G$ is alternating modulo two and has odd order, its
+determinant is even. Thus $|\det T|=2^{29}|\det A_G|\ge 2^{30}$.
+In a symmetric sign matrix with diagonal $+1$, call a triple of
+distinct indices $i,j,k$ \emph{balanced} if $T_{ij}T_{jk}T_{ki}=1$,
+and \emph{unbalanced} otherwise. The numbers of such triples containing
+$i,j$ are $t_{ij}$ and $d_{ij}$, respectively. Here $t_{ij}+d_{ij}=28$.
+Conjugating by a diagonal sign matrix is called switching. This
+preserves all triple signs. Making row $i$ entirely positive and
+dropping $i$ gives the graph whose adjacency matrix is
+$(J-T_{\mathrm{rest}})/2$ in the new orientation. We call $i$ its
+\emph{apex}. This graph has the same inertia and absolute determinant
+as the original graph by the same congruence. Two sign matrices are
+equivalent when they agree up to permutation and switching. Their
+equivalence classes will be called signed classes.
+
+\paragraph{Pairs and links.}
+At apex $i$, the number $t_{ij}$ is the number of nonneighbours
+of $j$ other than $j$ itself, and $d_{ij}$ is its degree.
+Thus $t_{ij}\le21$, since the graph on those nonneighbours has
+$\nu\le5$ by adjoining $j$ as an isolated vertex.
+We use the same notation at other orders and for other inertia limits.
+Let a graph on $n$ vertices have $\nu\le q$ and put
+$H=\max_{i\ne j}t_{ij}$ for its signed matrix of order $n+1$.
+
+
+Choose a pair attaining $H=m$, take one
+endpoint as apex and call the other $v$. In the resulting graph on $n$
+vertices write $B$ for the graph on the $m$ nonneighbours of $v$ and
+$C=N(v)$, with $d=|C|=n-1-m$. Call $B$ the link of this pair in this
+orientation. If $\nu(G)\le q$, then $\nu(B)\le q-1$ because $v$ is
+isolated on $B\cup\{v\}$. Deleting any vertices of $C$ preserves the
+maximum $m$ since it preserves the selected balanced triples and cannot
+increase any other count.
+
+Every choice of apex gives minimum degree at least $d$. Exchanging the
+apex and $v$ complements all adjacencies between $B$ and $C$ while
+leaving the internal graphs unchanged. Thus if $i\in B$ has $k$ neighbours
+in $B$ and $s$ neighbours in $C$, then
+\[
+d-k\le s\le k,\qquad 2k\ge d. \tag{A}
+\]
+Likewise, if a vertex in $C$ has $w$ neighbours in $B$, it needs at least
+\[
+\max(0,d-1-w,d-1-m+w) \tag{B}
+\]
+neighbours in $C$. For any two graph vertices with adjacency rows at Hamming
+distance $\ell$, the number of negative-product triples on their pair is
+$\ell$ for a nonedge and $n+1-\ell$ for an edge. This follows by counting
+the two endpoint positions and the apex separately. Hence a nonedge
+requires $\ell\ge d$ and an edge requires $\ell\le m+2$. A partial
+distance can grow by at most the number of unseen coordinates.
+
+\paragraph{The extension test.}
+The searches below check that every eligible base $A=A_B$ is invertible
+with exactly $q-1$ negatives. Let $X$ have columns $x_j$ of adjacencies
+from $C$ to $B$, and write $F=A_{G[C]}$. After pivoting on $A$, the
+remaining matrix is
+\[
+ \begin{pmatrix}0&\mathbf1^\top\\\mathbf1&L\end{pmatrix},
+ \qquad L=F-X^\top A^{-1}X.
+\]
+It has at most one nonpositive eigenvalue. Thus $L$ is positive definite on
+$\mathbf1^\perp$, since a nonzero vector there with nonpositive form,
+together with the first coordinate, would span a nonpositive plane.
+For $D=|\det A|$ and $M=DA^{-1}$ set
+\[
+r(x,y)=-(x-y)^\top M(x-y),\qquad R_{ij}=r(x_i,x_j)-2D F_{ij}.
+\]
+Testing $e_i-e_j$ gives $R_{ij}>0$ whenever $i\ne j$. All columns are
+distinct. A pair requires $r>0$ and an edge requires $r>2D$. In the
+basis $e_i-e_0$ for $i>0$, the Gram matrix of the scaled form is
+\[
+ G_{ij}=(R_{0i}+R_{0j}-R_{ij})/2,\quad R_{ii}=0.
+\]
+The search tries both allowable edge choices to each selected column,
+retaining only positive pivots. Options for the same column stay
+consecutive. After selecting one, skip all others for this column and
+continue in list order. Degree and distance conditions can be checked
+early, allowing the maximum possible contribution of unseen vertices.
+Counting multiple options for one vertex in an upper bound on possible
+neighbours is safe.
+
+The initial denominator is $p_0=D$. With $p_t$ the current pivot,
+the integer elimination rule for the trailing entries is
+$G'_{ij}=(p_tG_{ij}-G_{it}G_{tj})/p_{t-1}$.
+A pending edge initially adds $D$ to an off-diagonal entry, so just before
+step $t$ it adds $p_{t-1}$ by telescoping. All divisions are checked.
+The final graph tests use no floating-point eigenvalue decisions.
+
+\paragraph{Generating the links.}
+First enumerate graphs with $\nu\le4$ by repeated one-vertex extension.
+For a parent of minimum degree $a$, append all neighbourhoods of size at
+most $a$ and those of size $a+1$ containing every degree-$a$ vertex.
+Deleting a minimum-degree vertex from any child proves coverage. Start
+from the empty graph. Appendix~\ref{sec:five} describes the integer inertia test.
+An isomorphism rejection requires a full adjacency-preserving bijection.
+The counts at orders 11 through 16 are $10810,4473,993,110,2,0$.
+
+For a graph on $m$ vertices with $\nu\le5$ apply the same maximum-pair
+argument internally, using $q=5$. Its inner link has size $h\le15$ and
+its remaining neighbour set has size $s=m-1-h$. The case $h=0$ would
+give a clique. Apply (A) and (B) with $(h,s)$ replacing $(m,d)$.
+When a row with inner degree $k$ has forced sum $z$ and $h-k+z=15$,
+the link of its nonedge with the distinguished vertex has order 15 and
+contains a vertex of degree $z$. Indeed the retained vertices are those
+agreeing on the two adjacencies, with one copy of the duplicated vertex
+kept. Thus $z\in\{5,6,8\}$ by the order-15 census.
+For $s>5$ the neighbour set contains an edge by interlacing.
+Choose its smaller endpoint first and then the largest neighbour of that
+endpoint. For smaller $s$ one can simply start with the least column.
+The list need include only one orientation of each signed graph.
+Repeating the choice of apex at every possible index recovers all ordinary
+isomorphism classes.
+
+\paragraph{Enumerating differences.}
+Enumerate $x-y$ with entries $0,\pm1$ up to sign, then restore every
+common support on the zero entries. To accelerate larger cases, if the
+current matrix is $\left(\begin{smallmatrix}P&b\\b^\top&w\end{smallmatrix}\right)$
+with scale $D$ and $w>0$, use the smaller matrix
+$M'=(wP-bb^\top)/D$ with scale $w$. Indeed
+\[
+ \frac{(u,t)^\top M(u,t)}D =
+ \frac{u^\top M'u}w+\frac{(b^\top u+wt)^2}{Dw}.
+\]
+Successively remove coordinates with a positive diagonal, evaluating the
+smallest form directly. A nonnegative prefix cannot extend to a negative
+form. This argument also works with the signed inverse below.
+
+\paragraph{Arithmetic of the graph census.}
+A change of basis splitting off an invertible principal block $A$
+and its Schur complement preserves inertia. If $A$ already uses the
+full allowance of negative directions, all remaining pivots must be
+positive. When the pivot on $A$ is followed by the distinguished
+vertex and the first neighbour, the extra two-coordinate block
+has the form $\left(\begin{smallmatrix}0&1\\1&a\end{smallmatrix}\right)$.
+It contributes one sign of each kind, and in difference coordinates
+the remaining block is $G/D$ in the notation above.
+Consequently the scaled pivots are integer bordered minors in
+absolute value for the diagonal entries, and signed bordered
+minors up to a fixed sign for the other entries. Iterated elimination
+of positive diagonal entries of the inverse, as in the difference
+test, uses the complementary minor identity. A sign or a vanishing
+pivot is always tested before division.
+
+\section{The census and the upper bound on balanced counts}\label{sec:census}
+The following computations work with an ordinary graph on $m$ vertices
+with $\nu\le5$, where $18\le m\le21$. Each such graph has five
+negative eigenvalues and is nonsingular. Otherwise its rank would
+be at least $m-1$ if there were four negatives, or it would have at
+least $m-5$ positive eigenvalues with at most three negatives. Both
+possibilities contradict the known ranks for the smaller indices.
+The inner graph on $h=m-1-s$ vertices from the preceding section
+comes from the census for $\nu\le4$. The programs check full rank
+and exactly four negatives for each inner graph retained for the
+Gram test. The case $h=0$ would make every signed triple negative,
+giving a clique. Where applicable the lower bound $2k\ge s$ on
+inner degrees excludes further cases directly in the census.
+
+\subsection*{Orders 20 and 21}
+For each $m$, the loop in \texttt{six/verify\_links.cpp} considers
+$s=m-16,\ldots,m-1$. After the degree tests no inner graph remains
+for $s>10$. For $m=20$ the numbers of bases for $s=4,\ldots,10$ are
+$2,110,993,886,1065,17,0$. For $m=21$ the corresponding counts
+starting at $s=5$ are $2,110,454,886,14,17$. Reorienting at all
+apices and retaining one copy per ordinary isomorphism class gives
+the inputs to the outer extension test.
+
+
+For $m=20,21$, test $n=29$ by deleting neighbours if necessary.
+Now $d=8,7$ respectively. There is an edge in $C$, and there are at least
+$d-6$ edges since deleting one endpoint per edge leaves an independent
+set. Orient an initial edge by the first differing bit of its columns.
+Test every third column compatible with its endpoints, and then continue
+by the Gram test. The program \texttt{six/verify\_links.cpp} gives
+\[
+\begin{array}{r|r|r|r}
+ m&\text{ordinary link classes}& d &\text{full extensions}\\ \hline
+20&649&8&0\\
+21&28&7&0
+\end{array}
+\]
+
+Thus $H\le19$ and every $d_{ij}$ is at least nine.
+
+\subsection*{Order 19}
+Here the internal parameter $s=18-h$ runs from 3 through 10.
+Indeed $s\ge11$ forces $h\le7$ and minimum degree at least 6 by (A),
+leaving only $K_7$, which has six negatives. In the faster generator
+for $s=5,6,7$ split off the edgeless case. This requires $s=5$.
+The vertices outside an independent set of five have distinct nonzero
+neighbourhoods in it. A zero column would extend the independent set,
+and the difference of two equal columns would extend its nonpositive
+subspace. Thus a prefix of length $t$ occurs at most $2^{5-t}$ times,
+including the prohibited zero vector and the all-ones vector contributed
+by the distinguished vertex. When there is an edge, order the masks by
+number of compatible partners and then by the smaller of a mask and
+its complement. Take a first nonisolated mask of least key, complement
+all masks if needed to make this one the smaller in its pair, and take a
+largest-ranked neighbour second. The key is invariant under simultaneous
+complementation. The only possible equal-key partner is the complement,
+which is allowed explicitly. In the edgeless case use a least-key mask.
+
+Removing switching duplicates by testing every apex against earlier
+representatives gives the following counts.
+\[
+\begin{array}{c|rrrrr|r}
+s&3&4&5&6&7\text{--}10&\text{total}\\\hline
+\text{signed classes}&174&1939&885&2&0&3000
+\end{array}
+\]
+One can test all apex choices at once. For each representative with
+adjacency matrix $A$ use its sign matrix $W$ of order 20 with the
+apex last. Here $W$ describes the link alone. With $M=DA^{-1}$,
+\[
+ M_*=-2DW^{-1}=
+ \begin{pmatrix}
+ M&-M\mathbf1\\ -\mathbf1^\top M&\mathbf1^\top M\mathbf1-2D
+ \end{pmatrix}.
+\]
+When the apex changes to $k$, conjugate by the signs of row $k$.
+Deleting $k$ from the transformed $M_*$ gives the scaled inverse of
+the new ordinary link by this same block identity. The scale $D$ is
+unchanged since $|\det W|=2^{19}D$.
+
+Write $b_k$ for the bit mask of the negative signs of row $k$ of $W$.
+Encode each neighbour column by a mask $y$ on 20 coordinates. For the
+correct apex $k$ all masks agree on bit $k$. Their ordinary columns
+are obtained by deleting coordinate $k$ after replacing bit $i$ by
+$y_i\oplus y_k\oplus (b_k)_i$. Every collection of ordinary columns
+has such an encoding. Consequently the value $r$ is obtained directly
+from $M_*$ and the mask differences. The ordinary Hamming distance
+between columns is also unchanged. Keep all possible common apex
+coordinates satisfying (A), where the degree of $i$ at apex $k$ is
+the number of negative triples of $W$ through $i,k$. For a safe weaker
+version of (B), subtract from $d-1$ the maximum over eligible $k$ of
+$\min(\ell,20-\ell)$ where $\ell$ is the distance from $y$ to $b_k$.
+Indeed the actual weight is $\ell$ or $20-\ell$.
+
+\subsection*{Excluding $d_{ij}\ge21$}
+For a pair $p,q$ put $d=d_{pq}$ and write $U$ for its $d$ unbalanced
+neighbours. Switch so $T_{pq}=1$ and all other indices outside
+$U\cup\{p,q\}$ have positive signs to both $p,q$. On $U$ the two
+columns are now $\phi,-\phi$. The sum $e_p+e_q$ is positive for the
+form and orthogonal to $U$. Hence $W=T[U]$ has at most six
+nonnegative eigenvalues. For $d\ge1$ its ordinary graph has order
+$d-1$ and $\nu\le5$, so $d\le22$.
+
+If $d=21$ or 22, write $R=W^{-1}$. Take any further index outside
+$U\cup\{p,q\}$ with column $y$ on $U$. After eliminating $W$, the
+block in the half-sum, half-difference and new coordinate is
+\[
+ \begin{pmatrix}
+ 1&0&1\\
+ 0&-\phi^\top R\phi&-\phi^\top Ry\\
+ 1&-y^\top R\phi&1-y^\top Ry
+ \end{pmatrix}.
+\]
+The first pivot exhausts the positive index, so the negative of
+its Schur complement must be positive definite. Thus both columns
+have positive $R$-norm and $(\phi^\top Ry)^2<(\phi^\top R\phi)(y^\top Ry)$.
+Neither column can equal a column of $W$ up to sign. If it did, the
+outside index and the corresponding index of $U$ would have only
+balanced triples with third index in $U$. There are at most
+$29-d\le8$ possible unbalanced triples left, contradicting $d_{ij}\ge9$.
+
+Reorienting the ordinary census gives 54 and five signed classes,
+respectively. With the apex first write $x=(1,\mathbf1-2u)$ and
+$y=(1,\mathbf1-2v)$ for binary columns $u,v$, allowing an overall
+sign. For $D$ the absolute determinant of the ordinary graph and
+$M$ its scaled inverse we have $D x^\top Ry=D-2u^\top Mv$.
+Omit the zero mask and all ordinary adjacency rows. The program
+\texttt{sixsearch/odd\_verify.cpp} finds 320 remaining positive
+columns over the 54 classes and none over the five. There is no
+pair satisfying the strict inequality. We have proved $d_{ij}\le20$.
+
+\subsection*{Excluding $t_{ij}=19$}
+For a maximum link of order 19 we need nine neighbours in the
+outer graph of order 29. The signed test above allows every apex
+choice at once. The nine neighbours contain an edge since the
+independence number is at most six by interlacing. Take an initial
+edge of largest $r$, with its first differing bit positive in the first
+mask and a chosen common bit one. This is possible by exchanging the
+two endpoints and complementing all masks. No later edge may have
+a larger $r$. Among equivalent ordered edges the program may discard
+one if a verified signed permutation preserving $W$, followed by
+normalization, gives a smaller representative. Such operations
+preserve the form, apex conditions and distances.
+
+Test every third mask compatible with both endpoints. Among the
+remaining seven vertices another edge is necessary. An option for
+such an edge must admit a common apex bit for all four masks and a
+positive definite three-dimensional Gram matrix. Mark the masks of
+the endpoints of all possible such edges. Put all options for marked
+masks first and require at least two distinct marked masks before
+using the others. This is necessary because the remaining seven
+contain an edge. For ten neighbours the same argument needs at least
+two more edges and three marked masks, since deleting a single vertex
+cannot leave an independent set of seven.
+
+At a complete selection the program tests $d\le d_{ij}\le20$ on pairs
+within the neighbour set and within the link, where $d$ is the outer
+minimum degree. In the second test let $u$ be the unbalanced count of
+two ordinary link vertices inside the signed link, $e$ their edge bit
+and $a$ the distance between their rows to the $d$ neighbours.
+The full count is $u+e+(1-e)a+e(d-a)$, including the extra copy
+of the apex on the link. On all 3,000 classes the program
+\texttt{close/c1.cpp} finds no nine-column extension. Hence
+$t_{ij}\le18$ and $d_{ij}\ge10$.
+
+
+
+\section{The 18-vertex links and the lower bound on balanced counts}
+\subsection*{A determinant threshold within the census}
+Let $A$ be any adjacency matrix of order 18 with $\nu(A)\le5$. It
+has exactly five negatives and is nonsingular by the argument
+at the start of Section~\ref{sec:census}. Normalize the signed lift of $A$ at a pair with a
+minimum negative count $s$. Its inner link $B_0$ has $h=17-s$ vertices
+and $\nu(B_0)\le4$, so $s\ge2$. By (A) every degree in $B_0$ is at
+least $s/2$. The complete-graph case is impossible, and $s\ge11$
+would leave at most six vertices with minimum degree at least six.
+The small census verifies that every eligible $A_{B_0}$ has full rank
+and exactly four negative eigenvalues.
+
+Eliminate $A_{B_0}$, then the distinguished vertex and the initial
+neighbour using the two-by-two pivot of determinant $-1$. The
+remaining matrix is precisely the \emph{unscaled} Gram matrix on
+the $s-1$ column differences. Put $D_0=|\det A_{B_0}|$. After selecting
+$t$ columns, the current pivot $P$ is $D_0$ times the determinant
+of the Gram matrix of the first $t-1$ differences, starting at $D_0$.
+At a complete selection $P=|\det A|$. For $\ell=s-t$ remaining
+columns let $a_1,\ldots,a_\ell$ be the largest $\ell$ available
+diagonals scaled by $P$. Hadamard's inequality gives
+\[
+ |\det A|\le\frac{\prod_i a_i}{P^{\ell-1}}.
+\]
+Using repeated options of one column can only increase this upper bound.
+This tests a determinant threshold without listing every graph of lower
+determinant.
+
+For a branch requiring a particular option, its diagonal may replace
+the smallest of the $\ell$ factors unless it is already among them.
+
+\paragraph{Details of the inner enumeration.}
+For $s=2$ list the two columns in increasing order. At $s=3,4,5,6$
+the faster routines use the ordering from the order-19 search,
+allowing smaller isolated columns when processing the remaining
+list. They split off the independent case whenever $s\le5$.
+The prefix multiplicity bound for an independent set applies only at
+$s=5$. A checked automorphism of the inner graph can be applied to
+all masks. One may therefore minimize the key of the initial mask
+over all such images as well. If the list of automorphisms considered
+is incomplete, every minimum still survives. For $s\ge7$ the inner
+neighbour set necessarily contains an edge.
+
+We detail the distance tests used during this enumeration. In
+addition to testing the degree interval (A) on every inner row, the
+program keeps budgets for Hamming distances. For a pair in the
+inner base with present distance $r$, at most $r$ of the $s$ new bits
+may agree on a nonedge, and at most $h+2-r$ may differ on an edge.
+For a base vertex and a new column at distance $r$ on the base, the
+distinguished vertex contributes one further difference and the
+new column's own coordinate contributes its edge bit. Hence among
+the other $s-1$ columns at most $r$ may agree for a nonedge and
+at most $h-r$ may differ for an edge. For two new columns count
+the already assigned differences and allow one for each still
+unassigned coordinate. These are the distance bounds of
+Section~\ref{sec:sign}. When $s\le6$, counters for a row are
+sometimes packed into four-bit fields. Initial budgets above seven
+may be truncated to seven, since each step spends at most one.
+On subtraction the first field that underflows has high bit set,
+which detects a failed budget.
+
+The tests for $s=2,6$ and all $s\ge7$ enumerate without any
+determinant cutoff. For $s=3,4,5$ the program
+\texttt{finalinner/gen.cpp} lists every signed class with
+$|\det A|\ge8$, using the bound above. For a duplicate to be
+discarded, a bijection preserving all triple signs through a fixed
+vertex is required. On switching both matrices to make the matched
+vertices apices, this is ordinary graph isomorphism. Thus hash
+collisions alone cannot remove a class. The census for the three
+determinant-filtered rows checks each output by an independent
+inertia and determinant calculation.
+\[
+\begin{array}{r|r|r|r}
+s&\text{inner bases}&\text{signed classes retained}&
+     \text{maximum }|\det A|\\\hline
+2&2&3837&8\\
+3&110&3016&29\\
+4&993&14252&96\\
+5&3962&1746&297\\
+6&7529&3&80\\
+7&648&0&--\\
+8&289&0&--\\
+9&2&0&--\\
+10&0&0&--
+\end{array}
+\]
+In particular the maximum absolute adjacency determinant at this
+order with $\nu\le5$ is 297. The following graph attains it. Each
+integer encodes one row of the adjacency matrix, in order from
+left to right, with vertex zero in the least significant bit.
+\[
+\begin{array}{rrrrrr}
+238678&246329&49449&75846&27011&140422\\
+148105&98416&197140&42306&84513&164888\\
+253952&4665&5206&6791&5515&6499
+\end{array}
+\]
+\subsection*{The unbalanced counts 20 and 19}
+Take a pair $p,q$ with $d=d_{pq}$ maximum. Let $U$ consist of its
+$d$ unbalanced neighbours and let $C$ be the $b=28-d$ remaining
+indices apart from $p,q$. Switch signs so that $T_{pq}=1$ and
+all entries joining either of $p,q$ to $C$ are one. The columns
+from $p,q$ on $U$ are then $\phi,-\phi$. Write $W=T[U]$.
+The vector $e_p+e_q$ is positive and orthogonal to the coordinates
+of $U$ for this form, so $W$ has at most six nonnegative eigenvalues.
+Its ordinary graph after normalizing an apex has order $d-1$ and
+at most five nonpositive eigenvalues. For $d=19,20$ it is nonsingular
+with exactly five negatives by $f(4)=15$. Thus $W$ has six positives.
+
+Put $R=W^{-1}$. Pivot on $W$, replace $p,q$ by their half-sum
+and half-difference, and pivot on the half-sum whose diagonal is 1.
+The negative of the remaining Schur complement is positive definite.
+Calling it $K$, and writing $y,z$ for columns on $U$ from $C$, we get
+\[
+ K_{00}=\phi^\top R\phi,\quad K_{0y}=\phi^\top Ry,\quad
+ K_{yz}=y^\top Rz+2e_{yz},
+\]
+where $e_{yz}$ is 1 for a negative entry between the two indices
+of $C$ and 0 otherwise. In particular $e_{yy}=0$.
+
+This gives a finite test on $W$. Enumerate the sign columns $x$
+with $x^\top Rx>0$ up to sign. Try each possible $\phi$ and allow
+both signs on the other columns. Enforce positive diagonals and
+two-by-two minors after the pivot on $K_{00}$, together with the
+necessary bounds on negative triple counts. Two identical columns
+are impossible by testing their difference in $K$. 
+Here are the pair tests, with $a=9$ or 10 a lower bound on the
+unbalanced counts. For a sign column $x$ let $r_i(x)$ be its
+distance to row $i$ of $W$ after giving $x$ positive $i$-th entry.
+A column $y$ from $C$ must have $r_i(y)+b\ge a$, since exactly one
+of $p,q$ contributes to the count through $i,y$. If $z_i$ actual
+columns of $C$ differ from $\phi$ at $i$, the counts through $p,i$
+and $q,i$ are $1+r_i(\phi)+z_i$ and $1+r_i(\phi)+b-z_i$.
+Thus
+\[
+\max(0,a-1-r_i(\phi),b+1+r_i(\phi)-d)\le\min(z_i,b-z_i).
+\]
+For $w=\min(\operatorname{dist}(\phi,y),d-\operatorname{dist}(\phi,y))$
+the number of negative signs of $y$ inside $C$ lies in $[a-w,w]$,
+by the counts with $p,q$. If actual columns $y,z$ are at distance
+$\ell$, their pair requires $\ell+b-2\ge a$ for $e_{yz}=0$ or
+$2\le\ell\le d+b-a$ for $e_{yz}=1$. Indeed in the latter case
+$d-\ell$ triples from $U$ and both triples from $p,q$ are unbalanced.
+The search tries every compatible choice of $b$ columns with both
+possible signs where permitted, bounding forced and possible degrees
+and row sums as in the preceding enumerations.
+
+
+For $d=20$, all 3,000 signed classes of the 19-vertex ordinary
+graphs are available. The test excludes every case, even allowing
+the weaker minimum negative count nine. For $d=19$ a further reduction
+avoids generating every ordinary graph of order 18. Let $D$ be the
+absolute adjacency determinant of the normalized graph of $W$.
+Then $|\det W|=2^{18}D$ and $D\le297$ by the preceding calculation.
+The half-sum and half-difference transformation has absolute determinant
+$1/2$, whence
+\[
+ \det K=\frac{|\det T|}{4|\det W|}\ge\frac{1024}{D}>1.
+\]
+Hadamard's inequality now forces a column $x$ of the above type
+with $x^\top Rx>1$. Bordering $W$ by $x$ and diagonal entry 1
+gives a strictly negative Schur pivot. This larger signed matrix
+still has exactly six positives and is nonsingular. Its ordinary
+graph has order 19 and exactly five negatives. Consequently it is
+enough to test the 20 one-index deletions of each of the 3,000
+known representatives, with repetitions permitted.
+\[
+\begin{array}{r|r|r|r|r}
+ d&\text{instances}& b&\text{greatest depth visited}&
+ \text{complete selections}\\\hline
+ 20&3000&8&2&0\\
+ 19&60000&9&6&0
+\end{array}
+\]
+The computation uses integer arithmetic. It leaves $10\le d_{ij}\le18$
+and hence $10\le t_{ij}\le18$ for every pair.
+
+\subsection*{Two further exclusions at $t_{pq}=18$}
+Applying the same outer test as for $t_{pq}=19$, now with ten
+columns, eliminates all 3,837 signed classes at $s=2$ and all three
+at $s=6$. This uses the weaker upper bound $d_{ij}\le20$ in
+\texttt{close/c1.cpp}. The rows of the table with $s\ge7$ were
+empty. We conclude that
+\[
+ 10\le d_{ij},t_{ij}\le18\quad(i\ne j),\qquad
+ s\in\{3,4,5\}\quad\text{for every link of order 18}.
+\]
+
+
+\section{A balanced triple through two maximum pairs}
+
+\begin{lemma}
+Let $T$ be a symmetric sign matrix of order $30$ with diagonal $+1$,
+seven positive eigenvalues and $23$ negative eigenvalues.
+Suppose every pair $i,j$ lies in $10\le t_{ij}\le18$ balanced triples,
+where a triple is balanced if the product of its three signs is $+1$.
+Then there are distinct $p,q,r$ such that $pqr$ is balanced and
+\[
+             t_{pq}=t_{pr}=18,\qquad t_{qr}\in\{16,18\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the graph whose edges are the pairs $p,q$ with $t_{pq}=18$,
+and put $m=e(E)$. For each $t$ let $B_t$ count choices of a vertex $p$
+and an unordered pair $q,r$ of its neighbours in $E$ such that $pqr$
+is balanced and $t_{qr}=t$. A balanced triangle of $E$ thus contributes
+three to $B_{18}$. We will prove
+\[
+                         28B_{16}+36B_{18}\ge136 .
+\]
+
+\medskip
+\noindent\textbf{A fourth moment estimate.}
+We first show that $Q_{-1}:=\tr\big((T^2+T)^2\big)>96290$.
+Conjugating $T$ by a diagonal sign matrix makes the first row and
+column positive. The Schur complement of the first diagonal entry
+is then $-2A$, where $A$ is a symmetric zero-diagonal integer matrix
+of order $29$. Modulo two, $A$ is alternating of odd order, hence
+singular. As $T$ is nonsingular, $\det A$ is nonzero and even, giving
+$|\det T|\ge2^{30}$. Also $|\det(T+I)|\ge1$, since modulo two
+$T+I=J+I$ and $(J+I)^2=I$.
+
+For $z\ne0,-1$ define
+\[
+ F(z)=z^2(z+1)^2-165z^2-1408.7z-1041\log|z|-78.74\log|z+1|.
+\]
+The scalar bounds we need are $F(z)>-21092.5$ for $z>0$ and
+$F(z)>1370.9$ for $z<0$. To check them, observe that
+\[
+ F'(z)=2z(z+1)(2z+1)-330z-1408.7-1041/z-78.74/(z+1)
+\]
+is negative at the left endpoint and positive at the right endpoint of
+the four intervals
+\[
+ (-7.4,-6),\quad(-1.6,-1.1),\quad(-0.9,-0.6),\quad(10,11).
+\]
+There is a further zero between the first two intervals.
+These exhaust the roots of the quintic $z(z+1)F'(z)$. Since $F$
+tends to $+\infty$ at both poles and at both infinities, the four
+intervals contain all its local minima.
+
+For completeness, the rational check in \texttt{qminus1.py} bisects
+each interval 32 times using the derivative signs. On each resulting
+interval it bounds $z^2(z+1)^2$ below by the product of the separate
+minima of its two factors and each subtracted term above by its
+endpoint maximum. For $x>0$, setting $w=(x-1)/(x+1)$ gives
+\[
+ \left|\log x-2\sum_{j=0}^{99}\frac{w^{2j+1}}{2j+1}\right|
+ \le \frac{2|w|^{201}}{201(1-w^2)}
+\]
+by bounding the tail by a geometric series. This verifies both scalar
+bounds. Summing them over the spectrum, using $\tr T=30$,
+$\tr(T^2)=900$ and the determinant bounds, yields
+\[
+ Q_{-1}>165\cdot900+1408.7\cdot30+1041\cdot30\log2
+             -7\cdot21092.5+23\cdot1370.9>96290 .
+\]
+
+\medskip
+\noindent\textbf{Pair counts.}
+Partition the vertices according to the row products
+$\rho_i=\prod_j T_{ij}$. Their product is one, so both class sizes
+$a\le b$ are even and $a+b=30$. Put $s=224-ab\ge0$.
+For $i\ne j$, multiplication of the $28$ triple signs through $i,j$
+gives $\rho_i\rho_j=(-1)^{d_{ij}}$, where $d_{ij}=28-t_{ij}$
+is the number of unbalanced triples through this pair. Thus $t_{ij}$
+is even within a class and odd across classes. In particular every
+edge of $E$ lies within a class.
+
+Adding the same $28$ signs and including the two diagonal terms gives
+\[
+              x_{ij}:=T_{ij}(T^2)_{ij}=2t_{ij}-26 .
+\]
+Hence the off-diagonal summand of $Q_{-1}$ at $(i,j)$ is
+$(x_{ij}+1)^2=(2t_{ij}-25)^2$. This is at most $81$ across classes.
+Define $\pi(10)=3$, $\pi(12)=6$, $\pi(14)=5$ and $\pi(t)=0$
+otherwise. Within a class the summand is exactly
+$49+72\mathbf1_{\{t_{ij}=18\}}-8\pi(t_{ij})$.
+Writing $P=\sum_{i<j}\pi(t_{ij})$, we obtain
+\begin{align*}
+ 96290<Q_{-1}
+ &\le 30\cdot31^2+2(435-ab)\cdot49+2ab\cdot81+144m-16P\\
+ &=85796+144m-64s-16P .
+\end{align*}
+As $(96290-85796)/16=655.875$, integrality gives
+\[
+                         P\le9m-656-4s .
+\]
+
+\medskip
+\noindent\textbf{Counting pairs of neighbours.}
+For each $p$ let $I_p=N_E(p)$, $h_p=|I_p|$, and put
+\[
+ y_{ip}=T_{ip}\sum_{j\in I_p}T_{ij}T_{jp}.
+\]
+For $i\ne p$ let $\alpha_{ip}$ and $\beta_{ip}$ count common neighbours
+of $i,p$ in $E$ forming, respectively, a balanced and an unbalanced
+triple with $i,p$. Write $r_{ip}=\alpha_{ip}-\beta_{ip}$ and
+$k_{ip}=\alpha_{ip}+\beta_{ip}$. We have $y_{pp}=h_p$ and
+\[
+ \sum_{i\ne p}y_{ip}
+ =\sum_{j\in I_p}x_{jp}-h_p=9h_p ,
+\]
+since $x_{jp}=10$ on $I_p$. In the next three identities sums over
+distinct indices run through all ordered pairs.
+\begin{align*}
+ \sum_p\sum_i y_{ip}^2
+   &=30\sum_p h_p+\sum_p\sum_{i\ne p}x_{ip}r_{ip},\\
+ \sum_p\sum_{i\ne p}k_{ip}
+   &=\sum_p h_p(h_p-1),\\
+ \sum_p\sum_{i\ne p}r_{ip}
+   &=\sum_p\left(\sum_{i\in I_p}y_{ip}-h_p\right).
+\end{align*}
+For the first identity, expand the square and sum over $i$.
+Equal neighbours contribute $30h_p$. Distinct neighbours $j,k$ of
+$p$ contribute $T_{jp}T_{kp}(T^2)_{jk}=x_{jk}T_{jp}T_{pk}T_{kj}$.
+Regrouping by $j,k$ gives the result. The other identities count
+ordered pairs of distinct neighbours, first without signs and then
+with signs. In the last identity subtracting $h_p$ removes the terms
+with equal neighbours.
+
+For $i\ne p$, writing $t=t_{ip}$ and $y=y_{ip}$, set
+\[
+ Z_{ip}=-y^2+(6-\mathbf1_{\{i\in I_p\}})y
+                +(2t-25)r_{ip}+7k_{ip}-12\pi(t).
+\]
+The identities above give
+\[
+ \sum_p\sum_{i\ne p}Z_{ip}
+     =\sum_p(16h_p+8h_p^2)-24P .
+\]
+Indeed $2t-25=x_{ip}+1$, so the terms in $x_{ip}r_{ip}$ cancel.
+The linear coefficient of $h_p$ is $-30+6\cdot9-1-7=16$,
+and the quadratic coefficient is $1+7=8$. Consequently
+\[
+ \sum_p\left(92h_p-8h_p^2+\sum_{i\ne p}Z_{ip}\right)
+       =216m-24P\ge24(656+4s).
+\]
+
+\medskip
+\noindent\textbf{Bounding the contribution of each vertex.}
+Fix $p$, let $h=h_p$ and let $c$ be the size of its class.
+Set $g_h=8$ for even $h$ and $g_h=9$ for odd $h$.
+Since $y$ is a sum of $h$ signs,
+\[
+ \alpha_{ip}\le(h+y)/2,\qquad \beta_{ip}\le(h-y)/2,\qquad
+                  -y^2+6y=9-(y-3)^2\le g_h .
+\]
+If $i$ is in the other class there are no common neighbours, giving
+$Z_{ip}\le g_h$. If $i\in I_p$, then $t=18$ and
+\[
+ Z_{ip}=-y^2+5y+18\alpha_{ip}-4\beta_{ip}
+                  \le6+18\alpha_{ip}.
+\]
+For a nonedge in the same class with $t=16$, the coefficient of
+$\beta_{ip}$ vanishes and $Z_{ip}\le g_h+14\alpha_{ip}$.
+For $t=10,12,14$, the coefficients of $\alpha_{ip}$ and
+$\beta_{ip}$ are $2t-18$ and $32-2t$, both nonnegative. Therefore
+\[
+ Z_{ip}\le7h-12\pi(t)-y^2+(2t-19)y .
+\]
+The integer maxima of the last two terms are $0,6,20$, respectively,
+giving $7h-36,7h-66,7h-40$ as bounds for these three cases.
+
+Set $M(0)=0$ and, for $c>0$, define
+\[
+ M(c)=\max_{0\le h<c}
+ \big[98h-8h^2+(30-c)g_h+(c-1-h)\max\{g_h,7h-36\}\big],
+\]
+where $h$ is integral. The term $98h$ combines $92h$ with $6h$
+from the neighbours of $p$. Each choice counted by $B_{16}$ or
+$B_{18}$ contributes to $\alpha_{ip}$ for both orders of its two
+endpoints. Summing the bounds over $p$ now gives
+\[
+ 28B_{16}+36B_{18}\ge24(656+4s)-aM(a)-bM(b).
+\]
+Direct substitution of $h=0,\ldots,c-1$ gives the following values.
+\[
+\begin{array}{rr|r|rr|r}
+ a&b&s&M(a)&M(b)&24(656+4s)-aM(a)-bM(b)\\\hline
+ 14&16&0  &516&524&136\\
+ 12&18&8  &508&558&372\\
+ 10&20&24 &506&594&1108\\
+ 8 &22&48 &506&630&2444\\
+ 6 &24&80 &506&670&4308\\
+ 4 &26&120&456&722&6668\\
+ 2 &28&168&342&784&9236\\
+ 0 &30&224&0  &848&11808
+\end{array}
+\]
+Thus $28B_{16}+36B_{18}\ge136$, so $B_{16}+B_{18}\ge4$.
+In particular the required balanced triple exists.
+\end{proof}
+
+
+\section{Extension of a maximum link of determinant at least eight}
+
+Let $T$ have order 30, and assume that
+$10\le d_{ij}\le18$, where $d_{ij}=28-t_{ij}$ counts unbalanced
+triples through $i,j$. Choose $p,q$ with $t_{pq}=18$. Normalize $p$
+to an all-positive row and take it as apex. The ordinary graph $G$
+on the other 29 vertices has six negative eigenvalues and no zero
+eigenvalues. Write $B$ for the graph on the 18 nonneighbours of $q$
+other than $q$, put $C=N_G(q)$, and write $F=G[C]$. Thus $d=|C|=10$.
+We use $A_B,A_F$ for the two adjacency matrices. The preceding link
+bounds give $A_B$ nonsingular with five negative eigenvalues. Put
+\[
+ D=|\det A_B|,\qquad M=D A_B^{-1}.
+\]
+This section gives the extension test used for $D\ge8$. It suffices
+to obtain a negative answer to a search using necessary conditions.
+In particular, a full selection passing the test would require further
+verification.
+
+\paragraph{Inputs.}
+Use $W$ for the principal sign matrix on $\{p\}\cup V(B)$. Two
+matrices related by a permutation and simultaneous sign changes of
+corresponding rows and columns represent the same signed class.
+Write $\delta_{ki}$ for the number of unbalanced triples through $k,i$
+\emph{inside} $W$, and $s=\min_{k\ne i}\delta_{ki}$. The input here
+consists of the following classes from the order-18 link enumeration.
+The determinant columns split the list into two disjoint ranges.
+\[
+\begin{array}{c|rr|r}
+s&8\le D<16&D\ge16&\text{total}\\\hline
+3&2861&155&3016\\
+4&12506&1746&14252\\
+5&1176&570&1746\\\hline
+\text{total}&16543&2471&19014
+\end{array}
+\]
+The programs \texttt{p2.cpp}, \texttt{p3.cpp} and \texttt{p4.cpp} implement the same
+extension conditions, with different ways of finding an initial edge
+and listing its possible companions. Each takes arguments
+\(\texttt{19}\), the input filename and \(\texttt{10}\), optionally
+followed by the first and past-the-last row numbers, starting at zero.
+One input row gives the 18 binary adjacency rows of an ordinary
+representative as integers. The initial apex is appended last.
+A single run on this row considers all 19 choices of apex.
+
+\subsection*{The form on the ten neighbours}
+Let $X$ be the matrix of incidences between $B$ and $C$, with columns
+$X_j$ indexed by $C$. Eliminating $A_B$ in $A_G$ leaves
+\[
+ \begin{pmatrix}0&\mathbf1^\top\\ \mathbf1&L\end{pmatrix},
+ \qquad L=A_F-X^\top A_B^{-1}X.
+\]
+This form has just one nonpositive eigenvalue. Thus $L$ is positive
+definite on $\mathbf1^\perp$. Otherwise a nonpositive direction there,
+together with the first coordinate, would span a nonpositive plane.
+The positive index of $-X^\top A_B^{-1}X$ is at most five.
+Consequently $A_F$ has at least four positive eigenvalues, since the
+positive index of a sum is at most the sum of the positive indices.
+
+Three consequences make it useful to search first for the vertices
+of positive degree in $F$.
+\begin{itemize}
+\item There are at least seven such vertices. Otherwise add isolates
+to the graph on them to obtain a six-vertex graph with at least four
+positive eigenvalues, contrary to $\npo(3)=6$.
+\item $F$ has at least four edges, since the adjacency matrix of one
+edge has positive index one.
+\item Deleting the endpoints of any edge of $F$ leaves at least two
+positive eigenvalues by interlacing. Hence at least two edges and at
+least four vertices incident with those edges remain. Every graph on
+at most three vertices has positive index at most one.
+\end{itemize}
+
+For distinct vertices $i,j$ of $C$, set
+\[
+ r_{ij}=-(X_i-X_j)^\top M(X_i-X_j),\qquad
+ R_{ij}=r_{ij}-2D(A_F)_{ij},\qquad R_{ii}=0.
+\]
+Evaluating $DL$ on $e_i-e_j$ gives $R_{ij}>0$. Thus the columns are
+distinct, every pair has $r_{ij}>0$, and an edge requires $r_{ij}>2D$.
+Choose an initial vertex $0$ of $C$. The Gram matrix of $DL$ on
+the basis $e_i-e_0$ for $i\ne0$ is
+\[
+ \Gamma_{ij}=\tfrac12(R_{0i}+R_{0j}-R_{ij}).
+\]
+Every principal submatrix of $\Gamma$ must be positive definite.
+This condition allows an exact test after each additional vertex.
+
+\subsection*{All choices of apex in a single search}
+For the initial input representative, with its apex last, put
+\[
+ W=\begin{pmatrix}J-2A_B&\mathbf1\\ \mathbf1^\top&1\end{pmatrix},
+ \qquad
+ M_*=-2DW^{-1}=
+ \begin{pmatrix}
+ M&-M\mathbf1\\
+ -\mathbf1^\top M&\mathbf1^\top M\mathbf1-2D
+ \end{pmatrix}.
+\]
+The inverse formula follows by pivoting on the last entry. The same
+pivot shows $|\det W|=2^{18}D$, so $D$ is independent of the apex.
+For an apex $k$ write $S_k=\operatorname{diag}(W_{ki})_{i=1}^{19}$.
+Then $S_kWS_k$ has row $k$ all positive. Deleting coordinate $k$
+from $S_kM_*S_k$ gives $D$ times the inverse of the ordinary
+adjacency matrix for that apex.
+
+Identify a binary vector with its mask, using one bit per coordinate.
+Let $b_k$ have entries $(1-W_{ki})/2$ and use $\oplus$ for addition
+modulo two. A collection of masks $x$ of length 19 represents ordinary
+columns at apex $k$ if they all agree in bit $k$. The corresponding
+ordinary column is
+\[
+ X_i(x)=x_i\oplus x_k\oplus (b_k)_i,\qquad i\ne k.
+\]
+Indeed, choosing the common bit and solving these equations gives a
+mask for each prescribed ordinary column. For masks $x,y$ with a
+common bit at $k$, the difference of the two ordinary columns is
+$(-1)^{x_k}S_k(x-y)$ with its zero coordinate $k$ removed. It follows
+that both the Hamming distance and the quantity
+\[
+                     r(x,y)=-(x-y)^\top M_*(x-y)
+\]
+give the required ordinary values simultaneously for every common
+apex. Complementing all masks preserves the encoding. In particular
+a permutation or switching used to choose the representative loses
+no candidate.
+
+\paragraph{Apex and degree tests.}
+For any choice $k$, the degree of vertex $i$ in the resulting ordinary
+link is $\delta_{ki}$. If $b_i,b_k$ are at Hamming distance $\ell$,
+then $\delta_{ki}=\ell$ when $W_{ki}=1$ and $19-\ell$ otherwise.
+In the latter case the two endpoint positions already disagree.
+Only the other positions where the rows agree give negative triples.
+
+Suppose $i$ has $z$ neighbours in $C$ in the ordinary graph for this
+choice. Exchanging the outer endpoints $p,q$ complements all incidences
+between $B$ and $C$ and leaves $F$ unchanged. The two degrees of $i$
+are $\delta_{ki}+z$ and $\delta_{ki}+10-z$. Each is at least ten.
+Thus
+\[
+ \delta_{ki}\ge5,\qquad z\le\delta_{ki},\qquad 10-z\le\delta_{ki}.
+\]
+First retain the set $K$ of all $k$ satisfying the first inequality
+for every $i\ne k$. A partial selection must agree on at least one
+coordinate in $K$. For such a coordinate the numbers of ones and
+zeros already assigned in each ordinary row must each be at most
+$\delta_{ki}$. The programs may postpone the latter check or keep
+untested coordinates. They reject on these grounds only if no
+coordinate can serve.
+
+If $x$ represents a vertex of degree $e$ in $F$ with $w$ neighbours
+in $B$, the same exchange gives
+$1+w+e\ge10$ and $1+18-w+e\ge10$. For
+$\ell_k=\operatorname{dist}(x,b_k)$, the weight $w$ is either
+$\ell_k$ or $19-\ell_k$. A lower bound usable before fixing $k$ is
+\[
+ e\ge m(x)=\max\left(0,\,
+       9-\max_{k\in K}\min(\ell_k,19-\ell_k)\right).
+\]
+Indeed $\min(w,18-w)\le\min(\ell_k,19-\ell_k)$.
+An isolate must have $w=9$, so some available $k$ must have
+$\ell_k\in\{9,10\}$.
+
+\paragraph{Distances between neighbours.}
+For vertices $i,j$ of $C$ let $\ell$ be the Hamming distance of their
+masks plus that of their rows of $A_F$. Their entries at $q$ agree.
+Thus $d_{ij}=\ell$ if $ij$ is a nonedge, and $d_{ij}=30-\ell$ if it
+is an edge. With $t$ vertices fixed, consider two further candidates
+and let $\ell_0$ count distances in the masks and in the $t$ known
+edge bits. Put $l=10-t$. For a nonedge the possible interval
+$[\ell_0,\ell_0+l-2]$ must meet $[10,18]$. For an edge the interval
+$[\ell_0+2,\ell_0+l]$ must meet $[12,20]$. The two extra units are
+the endpoint positions. These necessary tests can also be omitted
+on some initial pairs without affecting coverage.
+
+\subsection*{Enumerating the masks}
+The two programs first list the ternary vectors $v=x-y$ with
+$v^\top M_*v<0$, up to sign. Fix the first nonzero entry to be $+1$.
+A ternary vector is stored by two disjoint masks for its positive
+and negative supports. To recover an unordered pair $x,y$, put
+the same arbitrary bits in the coordinates outside these supports.
+This lists each unordered pair exactly once.
+
+For the enumeration one may simultaneously permute the rows and
+columns, recording the permutation for the masks. At a stage with
+integer matrix $Q$ and positive scale $a$, initially $M_*,D$, move
+a positive diagonal $w$ to the last coordinate and put
+\[
+ Q=\begin{pmatrix}P&u\\u^\top&w\end{pmatrix},\qquad
+ Q'=(wP-uu^\top)/a .
+\]
+Use $Q'$ with scale $w$ on the shorter vectors. If
+$v^\top Q'v=q'$, the form on an extended vector is
+\[
+ \begin{pmatrix}v\\j\end{pmatrix}^{\!\top}
+ Q\begin{pmatrix}v\\j\end{pmatrix}
+       =\frac{a q'+(u^\top v+wj)^2}{w}.
+\]
+Consequently any extension with negative value has a negative prefix.
+When no positive diagonal remains, or only one coordinate remains,
+enumerate the shorter vectors directly. Restore the removed positions
+in reverse order, retaining only negative values. This is the
+recursion \texttt{rec}. The divisions for the smaller matrices and
+the retained values are checked for exactness.
+
+Call masks $x,y$ compatible if $r(x,y)>0$ and they agree in at least
+one position in $K$. Call them possible edge endpoints if in addition
+$r(x,y)>2D$. For each mask $x$, let $n(x)$ count its compatible
+partners and $e(x)$ its possible edge partners. A necessary condition
+for using $x$ is $n(x)\ge9$ and $e(x)\ge m(x)$. A nonisolate also
+requires $e(x)\ge1$. Some of these bounds are applied only to selected
+vertices. Both programs treat the remaining vertices of positive degree
+before the isolates.
+
+\paragraph{Choosing an initial edge.}
+The first endpoint is a nonisolate of minimum key
+\[
+   (\omega(x),\min(x,\bar x)),
+ \qquad
+ \omega(x)=
+ \begin{cases}
+ n(x)&\text{in \texttt{p2.cpp}},\\
+ e(x)&\text{in \texttt{p3.cpp}},
+ \end{cases}
+\]
+where $\bar x$ is the bitwise complement on 19 coordinates and the
+masks in the minimum are read as integers. The only possible tie
+between distinct masks is a complementary pair, which has no common
+apex. Complement all masks, if necessary, so the first endpoint $x$
+is less than $2^{18}$. Among its neighbours choose the numerically
+least mask $y$. Thus no further nonisolate may have smaller key than
+$x$, and no further neighbour of $x$ may be numerically smaller than
+$y$ in this normalization.
+
+The program also uses some signed permutations of $W$. Each accepted
+permutation $\pi$ and signs $\epsilon_i$ are checked to satisfy
+$W_{\pi(i)\pi(j)}=\epsilon_i\epsilon_jW_{ij}$ for every $i,j$.
+Send bit $i$ to $\pi(i)$, flipping it when $\epsilon_i=-1$. This
+preserves $r$ by the inverse identity, takes $K$ to itself, and
+preserves agreement in common apex positions. In the ordinary
+encoding the extra flips cancel against the signs in the new apex
+row. In particular $\omega$ is invariant. To justify the comparison
+used in \texttt{canonical}, take a realization with the least
+normalized pair $(x,y)$ in its orbit. If a tested image, complemented
+to normalize the image of $x$, gives a smaller pair, its first endpoint
+still has minimum $\omega$. Choosing the minimum key anew can only
+decrease its normalized first mask, and if the first mask stays fixed
+one can only decrease the second mask by the neighbour rule. This
+contradicts minimality. The search for signed permutations may therefore
+be stopped early.
+
+\paragraph{A third vertex.}
+Take the initial edge as vertices $0,1$ with masks $x,y$.
+For another mask $z$ try both edge bits $a,b$ to $0,1$, respectively,
+subject to the preceding tests. Put
+\[
+ P=r(x,y)-2D,\quad Q=r(x,z)-2Da,\quad U=r(y,z)-2Db,
+ \qquad g=(P+Q-U)/2.
+\]
+We need $P,Q,U>0$ and $PQ-g^2>0$. The option for $z$ records the
+edge bits, $Q$, $g$ and the next scaled diagonal $(PQ-g^2)/D$.
+
+In \texttt{p2.cpp}, lists of compatible partners of the endpoints
+are constructed by restoring common bits of the ternary differences.
+Intersecting the lists and requiring a common apex of $x,y,z$ gives
+the possible masks $z$. Only potential nonisolates are needed here.
+
+The program \texttt{p3.cpp} performs this step before restoring all
+common bits. We give details because two distinct normalizations
+are used. Write $v=x-y$ in its stored orientation and
+$O=\{i:v_i=0\}$. For fixed $v$ the endpoints are determined by their
+common mask on $O$. The transformation
+\[
+                      (x,y,z)\longmapsto(\bar y,\bar x,\bar z)
+\]
+preserves $v$ and complements the common mask on $O$. Since $O$
+contains an eligible apex, the program may keep the orientation with
+a one at the least position of $O$. It temporarily orders the endpoints
+by key and normalizes the smaller one for the initial-edge tests.
+It stores the surviving cases in the orientation specified by $v,O$.
+
+Now enumerate $u=x-z$ in both signs from the ternary list.
+The condition for $u,v$ to have a shared binary first vector $x$ is
+that their nonzero entries never have opposite signs in the same
+position. This is tested by intersecting four precomputed bit sets,
+one for each group of five positions, with a zero padding position.
+For each ternary group the bit set is the intersection of the tests
+excluding a negative entry opposite a positive one and conversely.
+Reversing the sign of $u$ amounts to testing the opposite sign of $v$
+against the stored $u$.
+
+Let $j$ be the least position with $v_j\ne0$. It suffices to enumerate
+$u$ with $u_j=0$ at this stage. Indeed $z_j$ equals exactly one of
+$x_j,y_j$, so the transformation displayed above exchanges the two
+possibilities for $u_j=0$ and $u_j\ne0$. Leave the normalization on
+$O$ temporarily free during this enumeration. Outside the common
+zero positions of $u,v$, all three bits are determined. On the common
+zeros enumerate every common support, requiring that some common
+zero position be in $K$. Return each triple to its prescribed
+orientation on $O$, using the transformation if needed. This
+interchanges $a,b$ and $Q,U$, sends $g$ to $P-g$, and preserves
+$PQ-g^2$. The initial-edge ordering tests on $z$ use the edge bits
+and numerical order in the normalized minimum-key orientation.
+Grouping all resulting options by the common mask on $O$ and sorting
+by $z$ therefore supplies the same type of list as in the first
+implementation.
+
+\subsection*{Positive pivots and completion of the search}
+The Gram test uses integer elimination. Starting with $\Gamma$ and
+$p_0=D$, let $p_i$ be the current diagonal when eliminating coordinate
+$i$ in the difference basis, so $p_1=P$. Require $p_i>0$ and update
+the remaining entries by
+\[
+                  a'_{jk}=(p_i a_{jk}-a_{ji}a_{ik})/p_{i-1}.
+\]
+The remaining matrix after step $i$ is the ordinary Schur complement
+of the first $i$ coordinates in $\Gamma/D$, multiplied by $p_i$.
+In particular $p_i$ is $D$ times the determinant of the corresponding
+leading submatrix of $\Gamma/D$. The scaled entries are integral.
+Indeed they are $D$ times bordered minors of $\Gamma/D$, and this
+last matrix is the Schur complement of $A_B$ in an integral matrix
+obtained by taking differences on $C$. The determinant formula for
+a Schur complement cancels the denominator $\det A_B=\pm D$.
+Equivalently this integrality holds for a partial choice in an
+ordinary normalization at any common apex. Exact division is verified
+during the search.
+
+An option stores the mask, its bits to all already chosen vertices,
+its initial diagonal, and the successive off-diagonal entries and
+current diagonal in this elimination. For a pair of options, the
+choice of an edge increases their initial off-diagonal entry by $D$.
+That edge affects none of their entries against earlier vertices,
+so after $i$ steps the increment is $p_i$, by telescoping the factors
+$p_j/p_{j-1}$. The program can therefore eliminate earlier coordinates
+once, then try the possible edge bits. A pair with nonpositive new
+principal minor cannot occur.
+
+\paragraph{Testing edges among the remaining vertices.}
+For each pair of third-vertex options with distinct masks, test whether
+the masks could be adjacent. Require a common eligible apex for both
+options and the initial endpoints, the edge bound on $r$, and a
+positive three-by-three Gram determinant on the four vertices. Only
+pairs of masks with enough potential partners need be examined.
+The program stores each potential edge once, updating the counts at
+both ends. An option is discarded if its two initial edge bits and
+the number of possible further edges together fall short of
+$\max(1,m(z))$. Counting multiple options for the same partner only
+enlarges this upper bound.
+
+Mark each mask with some option passing such a pair test as a
+possible endpoint of an edge among the remaining vertices.
+There must be at least two possible edges and at least four distinct
+marked masks with surviving options, by the positive index bound
+after deleting the initial edge. There must also be at least five
+more nonisolates. Put marked masks first, keeping all options of
+each mask together. In this order the first four further nonisolates
+in any realization are marked.
+
+\paragraph{Recursion.}
+After selecting an option, skip the rest of its mask group and append
+each permitted mutual edge bit to each later option. Apply the Gram
+and distance tests above, retaining the resulting order by mask groups.
+No pair of columns from a realization can agree, so selecting masks
+in this order loses no solution. Check that a common apex is still
+possible, that enough options and places remain for seven nonisolates,
+and that the degree requirements can still be met. For the latter
+test each already chosen vertex may count all options having the
+required edge bit, even if several represent the same future vertex.
+The number of remaining places also bounds its possible additional
+degree.
+
+Whenever at least seven nonisolates have been selected, their required
+degrees have been attained and at least four edges are present, try
+completing the set by isolates. The branch adding further nonisolates
+is retained as well. In the completion branch, enumerate compatible
+partners of the first endpoint in a fixed order. The second program
+reconstructs this list on demand by checking whether an oriented
+ternary difference agrees with the first mask on its support.
+Require an available common apex, the necessary weight test for an
+isolate, and all remaining positive pivots. For a new isolate and an
+earlier vertex the full row distance is their mask distance plus the
+earlier vertex's current degree. It must be in $[10,18]$.
+
+Every realization has a first edge satisfying the normalization rules.
+Its remaining nonisolates pass the marking test and can be selected in
+the indicated order with their actual edge bits. Its isolates can then
+be appended in list order. Thus a search that never reaches ten
+selected vertices rules out the input class for every choice of apex.
+
+\paragraph{Arithmetic and storage bounds.}
+The reference programs use exact integer tests. They check the input
+adjacency rows, form the scaled inverse by fraction-free elimination,
+and verify $WM_*=-2DI$ in the permuted coordinates. In the inversion
+each accepted quotient has absolute value below $10^7$. Products
+and differences of two products therefore fit in signed 64-bit
+integers. The ordinary scaled inverse entries and determinant are
+checked to have absolute value at most $10^4$ before assembling the
+last row and column. Even the sum of all $18^2$ entries and the
+determinant correction fits in signed 32 bits. The same $10^4$ bound
+is checked on the signed matrix of inverse coefficients and on all
+smaller matrices and scales used in the ternary recursion.
+Consequently every ternary quadratic form has absolute value at most
+$19^2\cdot10^4$, and the row products have absolute value at most
+$19\cdot10^4$. The temporary products in the recursion use signed
+64 bits. In the Gram test the initial entries have absolute value
+below $10^7$, and each divided entry is checked against this same
+bound. Adding a pending edge pivot keeps the absolute value below
+$2\cdot10^7$. Thus even a difference of two products is bounded in
+absolute value by $8\cdot10^{14}<2^{63}$.
+
+There are $2^{19}$ masks and at most $(3^{19}-1)/2$ nonzero ternary
+differences up to sign. Each partner list has fewer than $2^{19}$
+entries. The combined lists in \texttt{p2.cpp} therefore have fewer
+than $2^{38}$ entries, and the four tables in \texttt{p3.cpp} together
+use at most
+\[
+     4\cdot 3^5\left\lceil(3^{19}-1)/128\right\rceil<2^{34}
+\]
+64-bit words. The reference copies use 64-bit or wider unsigned
+offsets for these combined arrays. There are at most four initial
+edge-bit choices per third mask. Before the pairwise marking test
+the programs check that its input has fewer than $10^5$ options.
+The number of option pairs fits in 64 bits. Each subsequent selection
+can at most double the length of the remaining list and at most
+eight such selections occur. Hence individual option indices and
+degree counts fit in signed 32 bits. Diagnostic counters and elapsed
+times have no role in the decisions.
+
+\paragraph{An equivalent evaluation of distances.}
+The variant \texttt{p4.cpp} uses the same ternary test as
+\texttt{p3.cpp}. For $v=x-y$, $u=x-z$ the distance for $y,z$ is
+$r(x,y)+r(x,z)+2v^\top M_*u$. Precomputing $2v^\top M_*$
+on blocks of five coordinates evaluates this with additions.
+A separate bit table imposes the existing zero condition on the
+distinguished coordinate before visiting a difference. The additional
+twenty rows of bit sets keep the storage bound below $2^{34}$ words.
+
+\paragraph{The executed versions.}
+The archive preserves the exact sources used for the two initial
+implementations together with copies that add input checks and use
+wide offsets. In the initial implementations the last-row accumulation
+is safe even before checking the inverse. Each entry in the ordinary
+scaled inverse is a $17$-rowed cofactor, bounded by $18^9/2^{17}$
+by applying Hadamard to its bordered sign matrix. Summing 324 such
+entries and the determinant correction stays within signed 32 bits.
+The program \texttt{bounds.cpp} checks the original bit-table lengths
+and the strong-pair counts for the earlier signed search. Each strong
+pair is tested with at most four initial options per endpoint, so
+sixteen times the strong-pair count suffices to bound the marking
+counter. The large-class logs also record the total length of the
+stored partner lists in the first implementation. The supplementary
+audit checks these quantities against the original signed 32-bit
+limit. The largest pooled list contained 62,149,187 entries.
+The bit-table run with the original narrower offsets needed at most
+270,913 ternary differences up to sign. The bound on the number
+of strong pairs in these earlier runs was 5,861,514. The reference
+programs retain the same mathematical tests.
+
+\paragraph{Result of the test.}
+The six batches in the input table were tested in full. The
+following table counts records by the greatest number of
+nonisolated vertices selected in the recursive search. A record
+with no recursive call has depth zero. An attempted completion by
+isolates is tested separately whenever applicable. The final column
+counts successes by either route.
+\[
+\begin{array}{c|r|r|r|r|r}
+s&D&\text{classes}&\text{depth }8&\text{depth }9&\text{successes}\\\hline
+3&8\text{--}15&2861&71&4&0\\
+3&\ge16&155&24&4&0\\
+4&8\text{--}15&12506&314&0&0\\
+4&\ge16&1746&403&18&0\\
+5&8\text{--}15&1176&39&0&0\\
+5&\ge16&570&225&15&0\\\hline
+ &\text{all}&19014&1076&41&0
+\end{array}
+\]
+No class admits a complete selection. Thus for every pair with $t_{pq}=18$
+the absolute determinant of the link is less than eight.
+For an even symmetric integral matrix of order $2n$ the determinant
+is congruent to $(-1)^n$ times a square modulo four.
+Here and below an even form means an integral form with even diagonal.
+To see the congruence, if every entry is even the claim is immediate
+in positive dimension. Otherwise an odd off-diagonal entry gives a
+two-coordinate pivot with determinant $-1$ modulo four. Eliminate it
+over $\mathbb Z/4\mathbb Z$ by congruence, leaving an even form, and
+induct. In our case the determinant is negative and $n=9$, so the
+only possible absolute values below eight are $1,4,5$.
+
+
+\section{Even integral forms of small determinant}
+We give a proof of Milgram's formula in the normalization needed
+here. Compare \cite[Theorem 5.1]{zhu}, with the exponential convention
+conjugated throughout. Let $B$ be a nonsingular symmetric integer
+matrix of order $n$ with even diagonal. Set $D=|\det B|$ and let
+$\sigma$ be its number of positive eigenvalues minus its number of
+negative eigenvalues. The group $C=\mathbb Z^n/B\mathbb Z^n$ has order
+$D$, by the volume of a fundamental parallelepiped. The pairing
+$x^\top B^{-1}y$ modulo one on $C$ is nondegenerate, since pairing
+integrally with all integer vectors means $B^{-1}x$ is integral.
+The norm $q(x)=x^\top B^{-1}x$ is well-defined modulo two, because
+replacing $x$ by $x+Bz$ adds $2z^\top x+z^\top Bz$.
+
+We use
+\[
+  \sum_{x\in C}\exp(\pi i q(x))=\sqrt D\,\exp(\pi i\sigma/4).
+\]
+For a proof let $E=\epsilon I-iB^{-1}$, $\epsilon>0$, and consider
+$S=\sum_{x\in\mathbb Z^n}\exp(-\pi x^\top E x)$.
+Grouping by the cosets of $B\mathbb Z^n$ and taking Riemann sums gives
+\[
+ \lim_{\epsilon\downarrow0}\epsilon^{n/2} S
+   =D^{-1}\sum_{x\in C}\exp(\pi i q(x)).
+\]
+Indeed on each coset the phase is constant, and the real Gaussian has
+integral one after rescaling.
+
+For a second evaluation periodize the function
+$\exp(-\pi x^\top E x)$ by integer translations. Its Fourier
+coefficient at $k\in\mathbb Z^n$ is the integral on $\mathbb R^n$
+against $\exp(-2\pi i k^\top x)$. Orthogonal diagonalization of $B$
+shows this is
+\[
+ \prod_{\lambda}(\epsilon-i/\lambda)^{-1/2}
+       \exp(-\pi k^\top E^{-1}k),
+\]
+where $\lambda$ ranges over the eigenvalues of $B$ with multiplicity,
+and all square roots have positive real part. The one-dimensional
+Gaussian integral used here follows by completing the square for a
+real linear term and positive real quadratic coefficient, then by
+analytic continuation in the linear term and the quadratic coefficient
+in the right half-plane. For fixed $\epsilon>0$ both the periodization
+and the Fourier series converge absolutely and uniformly on a
+fundamental cube, by Gaussian decay. Evaluating the Fourier series at
+zero therefore gives $S$ as the sum of these coefficients.
+
+Now $E^{-1}=iB+\epsilon B^2+O(\epsilon^2)$ and
+$\exp(-\pi i k^\top Bk)=1$. Multiplying the sum of the exponential
+factors by $\epsilon^{n/2}$ gives Riemann sums converging to
+$\int_{\mathbb R^n}\exp(-\pi x^\top B^2 x)\,dx=1/D$.
+In detail the rescaled quadratic coefficient $(E^{-1}-iB)/\epsilon$
+tends to $B^2$ and its real part is bounded below by $cI$ for
+some $c>0$ and all sufficiently small $\epsilon$. Thus convergence
+is uniform on bounded boxes and the tails are bounded by Gaussian
+tails. The prefactor tends to $\sqrt D\,\exp(\pi i\sigma/4)$.
+Comparison proves the identity.
+
+If $D=1$, the identity gives $\sigma\equiv0\bmod 8$. For $D=2$ the
+generator has half-integral norm by nondegeneracy, so the sum is
+$1\pm i$ and $\sigma\equiv\pm1\bmod 8$. For $D=3$ the two nonzero
+classes are negatives of each other and have the same norm, which
+is $\pm 2/3$ modulo two by nondegeneracy and $q(3x)=9q(x)=0$
+modulo two. The sum is $\pm i\sqrt3$, giving
+$\sigma\equiv\pm2\bmod 8$. In particular the three residues $3,4,5$
+require $D\ge4$.
+
+When $D=4$ and $\sigma\equiv4\bmod8$, the sum equals $-2$.
+Its trivial term is one, forcing all three other terms to be $-1$.
+Thus every nonzero class has odd integral norm, and none can have
+order four since $q(2x)=4q(x)$. The group is therefore
+$(\mathbb Z/2)^2$, and each order-two subgroup is its own orthogonal
+complement by nondegeneracy. When $D=4$ and $n$ is odd, the reduction
+of $B$ modulo two is alternating and has even rank. Its nullity is
+odd and at most two since each null direction modulo two contributes
+at least one factor of two to the determinant. Thus $C/2C$ has order
+two and $C$ is cyclic.
+
+
+\section{Two maximum links with small determinants}
+
+We work at signed order 30. Thus $T$ has seven positive and
+23 negative eigenvalues, and $10\le d_{ij}\le18$. Recall that
+$E$ consists of the pairs with $t_{ij}=18$, equivalently $d_{ij}=10$.
+For such a pair its \emph{link determinant} means the absolute
+adjacency determinant of the graph on the 18 balanced neighbours
+in the normalization at one endpoint. Either endpoint gives the
+same graph.
+
+\begin{lemma}
+Suppose $pqr$ is balanced, $pq,pr\in E$, and $d_{qr}=2b$ with
+$b=5$ or $6$. If both link determinants are at most five, then
+both are four. The common core and the joint graph defined below
+also have absolute determinant four. The two projected Gram
+blocks are orthogonal, integral, odd and unimodular, and their
+incidence differences generate the same order-two subgroup of
+the discriminant group of the core.
+\end{lemma}
+
+\begin{proof}
+Normalize $T$ at $p$, calling the resulting graph of order 29
+$G$. The vertices $q,r$ are nonadjacent and each has degree ten.
+Write $A$ for their common neighbours, $B$ for the neighbours of
+$q$ alone, $C$ for the neighbours of $r$ alone, and $H$ for the
+remaining vertices besides $q,r$. Then
+\[
+ |A|=10-b,\qquad |B|=|C|=b,\qquad |H|=17-b=16-k,\qquad k=b-1.
+\]
+Use $H$ also for its adjacency matrix. The two maximum links
+are $G[H\cup\{q\}\cup B]$ for $pr$ and
+$G[H\cup\{r\}\cup C]$ for $pq$. Denote their absolute
+determinants by $a,c$, respectively. Let $J$ be the induced
+graph obtained by deleting $A$ from $G$, and put
+$h=|\det H|$, $j=|\det A_J|$.
+
+Adjoining $q,r$ to $H$ as isolates gives $\nu(H)\le4$ by
+interlacing. It has exactly four negatives and no nullity.
+Indeed, if it had $u\le3$ negatives, its order would be at most
+$f(u)+4-u\le10$, using rank zero when $u=0$. Similarly the two
+links each have five negatives and are nonsingular.
+
+\paragraph{The positive blocks.}
+Write $B=\{B_0,\ldots,B_k\}$ and $C=\{C_0,\ldots,C_k\}$.
+Replace all coordinates after the first in each group by their
+differences from the first. The four coordinates $q,r,B_0,C_0$
+have matrix of the form
+$\left(\begin{smallmatrix}0&I_2\\I_2&L\end{smallmatrix}\right)$.
+This block has two positive and two negative eigenvalues and
+determinant one. Its inverse has zero lower-right block.
+The remaining coordinates pair to zero with $q,r$, so eliminating
+the four coordinates leaves their original pairings unchanged.
+The remaining matrix and its Schur complement at $H$ have the forms
+\[
+ \begin{pmatrix}
+ H&X&Y\\ X^\top&F&M\\Y^\top&M^\top&L'
+ \end{pmatrix},
+ \qquad
+ P=\begin{pmatrix}P_B&Z\\ Z^\top&P_C\end{pmatrix},
+\]
+\[
+ P_B=F-X^\top H^{-1}X,\qquad P_C=L'-Y^\top H^{-1}Y,
+ \qquad Z=M-X^\top H^{-1}Y .
+\]
+Here $X,Y$ consist of the differences of the incidence columns
+into $H$. For example, writing $e(u,v)$ for adjacency,
+\[
+ M_{il}=e(B_i,C_l)-e(B_0,C_l)-e(B_i,C_0)+e(B_0,C_0).
+\]
+The pivots have already used six negative directions, so
+interlacing and congruence give $P\succ0$. The one-group
+calculations use the same argument with just the corresponding
+two-coordinate pivot. Thus
+\[
+ \det P_B=a/h,\qquad \det P_C=c/h,\qquad \det P=j/h .
+\]
+The signature differences of $H$ and $A_J$ are $8-k$ and
+$8+k$, respectively. The small-determinant facts give $h,j\ge4$.
+
+\paragraph{The rank of the off-diagonal block.}
+Set $s=\operatorname{rank}Z$. The nonzero eigenvalues
+$\lambda_1,\ldots,\lambda_s$ of $P_B^{-1}ZP_C^{-1}Z^\top$ are
+the nonzero squared singular values of
+$P_B^{-1/2}ZP_C^{-1/2}$, so they lie in $(0,1)$ by $P\succ0$.
+In particular
+\begin{equation}\label{eq:low-product}
+ hj=ac\prod_{i=1}^s(1-\lambda_i),\qquad 16\le hj\le ac\le25 .
+\end{equation}
+Since $a,c\le5$ are integers, each belongs to $\{4,5\}$.
+
+Assume first that $s>0$. By separate unimodular basis changes
+in the two groups, arrange that the only nonzero block of $Z$
+is a nonsingular leading $s$-square block $Z_0$. This follows by
+applying integer row and column operations to $hZ$. The
+eigenvalues above are unchanged. Let $K_B,K_C$ be the trailing
+$(k-s)$-square principal blocks of $P_B,P_C$. Taking the
+complementary principal minors of their inverses gives
+\begin{equation}\label{eq:low-minors}
+ ac\prod_{i=1}^s\lambda_i
+   =(h\det Z_0)^2\det K_B\det K_C .
+\end{equation}
+Indeed the nonzero eigenvalues come from the product of the
+leading $s$-square blocks of the two inverses, interspersed with
+$Z_0$ and $Z_0^\top$. Also $h\det Z_0$ is an integer, as seen by
+bordering $H$ with the corresponding rows and columns.
+
+The left side of \eqref{eq:low-minors} is itself a positive
+integer. To see this, every square minor of $P_B^{-1}Z$ has
+denominator dividing $a$. This matrix is the lower part $V$ of
+the solution of
+\[
+ \begin{pmatrix}H&X\\X^\top&F\end{pmatrix}
+ \binom{U}{V}=\binom{Y}{M}.
+\]
+For any chosen minor, replace the corresponding columns of the
+coefficient matrix by the selected columns on the right.
+The determinant of the resulting integer matrix equals the
+original determinant times that minor up to sign. The same
+argument gives denominator dividing $c$ for the minors of
+$P_C^{-1}Z^\top$. Now sum the principal minors of order $s$ of
+the product, using Cauchy--Binet.
+
+Applying the arithmetic--geometric mean inequality to the
+$\lambda_i$ and to the $1-\lambda_i$ separately gives
+\[
+ \left(ac\prod_i\lambda_i\right)^{1/s}
+       +(hj)^{1/s}\le(ac)^{1/s}.
+\]
+Consequently $s\le2$, since
+$(1+16^{1/s})^s\ge(1+16^{1/3})^3>25$ for $s\ge3$ by
+writing $(1+16^{1/s})^s=16(1+16^{-1/s})^s$ and observing that the base and exponent on the right both increase. If $s=2$, equality is
+necessary, so $a=c=5$, $h=j=4$, and $ac\prod_i\lambda_i=1$.
+
+We will use the following integrality observation also for $s=0$,
+in which case $K_B=P_B$ and $K_C=P_C$. The entries of $K_B$
+have denominators dividing $h$, and also dividing $c$ because
+eliminating the $C$ block does not change $K_B$. If
+$\gcd(h,c)=1$, this makes $K_B$ integral with even diagonal.
+For the parity assertion, if $L$ is an even integral matrix of
+even order, the diagonal cofactors are even since they have odd
+order and are alternating modulo two. Thus
+$\det(L)\,x^\top L^{-1}x$ is even for integral $x$ when $L$ is
+nonsingular. Eliminating $H$ together with the $C$ differences
+uses a block of order 16, so $c$ times each diagonal entry of
+$K_B$ is even. If $c$ is even, then $h$ is odd by coprimality,
+so $H$ has even order and $h$ times each diagonal entry is even
+as well. This proves the observation. It holds for $K_C$ with
+$\gcd(h,a)=1$ in the same way.
+
+\paragraph{Excluding positive rank.}
+If $s=2$, both trailing blocks are even integral of rank 2 or 3
+and have determinant at least three by the small-determinant
+facts. This contradicts \eqref{eq:low-minors}.
+
+If $s=1$, the left side of \eqref{eq:low-minors} is $ac-hj\le9$.
+When $a=c=5$ and $h\ne5$, we have $4\le h\le6$ and both
+trailing blocks are even integral of rank 3 or 4. Their determinant
+product is at least 16, impossible. When $a=c=h=5$, strict
+inequality gives $j=4$ and $ac-hj=5$. But $h\det K_B$ and
+$h\det K_C$ are both even, being absolute determinants of even
+integral matrices obtained by bordering $H$ with $k-1$ difference
+coordinates, of total order 15. Equation \eqref{eq:low-minors}
+would make $h^2(ac-hj)$ even, a contradiction.
+
+The only other strict case, up to exchanging the groups, is
+$a=4$, $c=5$, $h=j=4$. Then $\det K_B\ge4$. Also $a\det K_C$
+is the absolute determinant of the form on the core, all $B$
+differences and the last $k-1$ differences in $C$. Its signature
+difference is $7+k$, congruent to 3 or 4 modulo eight.
+Hence $a\det K_C\ge4$. The gap $ac-hj=4$ forces $\det K_C=1$
+and $h\det Z_0=\pm1$. The first columns of $X$ and $Y$ therefore
+pair with denominator exactly four in the discriminant group
+of $H$. In particular the first column of $X$ generates this
+group of order four. All trailing columns of $Y$ pair trivially
+with that generator, so they represent the zero class. It follows
+that $K_C$ is even integral, contrary to $\det K_C=1$.
+
+\paragraph{The equality case.}
+We have proved $Z=0$, so \eqref{eq:low-product} gives $ac=hj$. If $\gcd(h,c)=1$, the whole
+block $P_B$ would be even integral with determinant $a/h\le5/4$
+and rank 4 or 5, which is impossible. Thus $\gcd(h,c)>1$ and
+similarly $\gcd(h,a)>1$. It follows that either $h=a=c=j=4$
+or $h=a=c=j=5$.
+
+The subgroups generated by the classes of the columns of $X$
+and $Y$ are orthogonal in the discriminant group of $H$, since
+$Z=0$. Neither is trivial, for otherwise its corresponding Gram
+block would be even integral of determinant one. This excludes
+order five and forces both subgroups to have order two in order
+four, by nondegeneracy of the pairing. If $k=5$, the core has
+odd order and the discriminant group is cyclic. Its order-two
+subgroup is unique and its generator has odd integral norm, since a
+generator of the full group has norm an odd multiple of $1/4$.
+If $k=4$, the core has signature difference four, so every nonzero
+class has odd integral norm and each order-two subgroup is its
+own orthogonal complement. Thus the two subgroups agree in both
+cases. The Gram blocks are integral because this subgroup pairs
+trivially with itself, odd because a difference in its nonzero
+class has odd projected norm, and unimodular by $a=c=h$.
+\end{proof}
+
+
+\section{The finite test for the two coupled links}
+
+\begin{lemma}
+Suppose that every maximum pair occurring in a balanced triple
+with counts $18,18,18$ or $18,18,16$ has link determinant at most
+five. Then neither type of triple occurs.
+\end{lemma}
+
+\begin{proof}
+We use the restrictions already obtained at signed order 30,
+including the exclusion of the inner minimum two for a maximum
+pair. We first exclude $b=5$ in the notation of the preceding
+lemma, and then use this exclusion for $b=6$.
+
+\paragraph{Restrictions on individual links.}
+In a link of a maximum pair $u,v$, a vertex $i$ of ordinary
+degree $l$ satisfies
+\[
+                 d_{ui}+d_{vi}=10+2l .
+\]
+Indeed each neighbour in the link contributes twice, and every
+one of the ten unbalanced neighbours of $u,v$ contributes once.
+Thus $5\le l\le13$. When $l=5$ both counts are ten, giving
+a balanced triple of three maximum pairs. The preceding lemma
+shows that the 12 nonneighbours of $i$ in this link must induce
+a graph of absolute determinant four. After excluding $b=5$,
+we can require $l\ge6$. For $l=6$ the two counts are
+$(10,12),(11,11)$ or $(12,10)$. Either unequal case gives
+a balanced triple with $b=6$, so if the 11 nonneighbours have
+absolute determinant different from four, both counts must be 11.
+
+In the signed lift of a link the negative counts through pairs
+lie between 3 and 16. The lower bound uses the earlier exclusion
+of inner minimum two, together with $f(4)=15$. For the upper
+bound, given a pair with $s$ negative triples, switch its mutual
+entry to $+1$. The sum of its two coordinates is positive and
+orthogonal to the $s$ other coordinates in those triples.
+Since this lift has six positive eigenvalues and no nullity, the
+restriction to the $s$ coordinates has nonnegative index at most
+five. For $s>0$ normalization gives a graph of order $s-1$ with
+at most four nonpositive eigenvalues, so $s\le16$.
+
+\paragraph{Constructing the two sides.}
+For a fixed labelled core $H$, an \emph{arm} consists of a list
+of $b$ incidence columns into $H$, together with all adjacencies
+among the corresponding $b$ vertices. Its link graph contains
+$H$, the arm, and one additional vertex joined to all the arm
+vertices and to none in $H$. Two copies of the same arm are
+permitted. We retain the labels on $H$ throughout the coupling.
+
+If a core vertex has degree $l$ inside $H$ and $v$ neighbours
+in the arm, its degree in this link is $l+v$. Its negative count
+with the additional vertex in the signed lift is $l+b-v$. Hence
+\[
+ \max(0,L-l)\le v\le\min(b,13-l,l+b-3),
+ \qquad L=5\ \text{or}\ 6
+\]
+at the respective stages. Already $L=5$ gives $2l\ge8-b$.
+The ordinary census with $\nu\le4$, filtered by this last
+condition and absolute determinant four, gives 1,403 cores
+at $b=5$ and 6,766 at $b=6$. For a column $x$ of weight $w$
+the corresponding vertex has degree $1+w+c'$ in the link,
+where $c'$ is its degree inside the arm. Its negative count
+with the additional vertex is $19-(b+1+w-c')$. Thus
+\[
+ \max(0,L-1-w,w+b-15)\le c'\le\min(b-1,12-w,w+b-2).
+\]
+These restrictions can be imposed before all columns are known
+by allowing the remaining places to contribute arbitrarily.
+
+Put $U=4H^{-1}$ and write
+\[
+ r(x,y)=-(x-y)^\top U(x-y).
+\]
+The preceding lemma gives two necessary conditions. First, the
+column classes are represented by $Ux\bmod4$, and all nonzero
+differences of these classes must be one fixed element of order
+two, common to both arms. Second, the squared length of the
+corresponding difference in the positive Gram block is
+$r(x,y)/4-2e$, where $e$ is the adjacency bit. It must be a
+positive integer. Thus no two columns in an arm coincide.
+The program lists compatible pairs by traversing all nonzero
+ternary differences up to overall sign and restoring all possible
+common ones, in both orders. It retains only positive $r$ divisible
+by four, with $U(x-y)$ even. The order-two class is fixed when
+a first nonzero difference occurs.
+
+For clarity, the positive definiteness test uses the first
+column $x_0$ as origin. Its initial Gram entries, scaled by four,
+are
+\[
+ \frac{r(x_i,x_0)+r(x_j,x_0)-r(x_i,x_j)}{2}
+       +4(e_{ij}-e_{i0}-e_{j0}).
+\]
+The fraction-free updates on diagonals and cross terms are as
+in the preceding link generation. With current scale $P$,
+diagonals $a',b'$ and cross term $z$, the next diagonal is
+$(a'b'-z^2)/P$, and $a'$ becomes the next scale. The initial
+scale is four. Every chosen diagonal must be positive and the
+last scale must be four, since the projected Gram block has
+determinant one.
+
+Here are the ordering and pruning rules for the list of columns.
+Order masks by the number of eligible partners and break ties
+by mask value. In an arm containing an edge take the least
+nonisolated column first and its greatest neighbour second.
+Select the remaining columns in the fixed order of the first
+column's partner list, allowing lower-ranked isolated columns. All permitted edge
+patterns to the selected columns are retained separately.
+A required number of neighbours is tested against the remaining
+places and available options. Even if two options represent the
+same column this can only overestimate the available neighbours.
+For two chosen columns their current row distance, with the
+still unassigned bits left free, must allow a negative count in
+$[3,16]$. All distances and degrees are tested again on the
+complete link.
+
+An independent arm is possible only for $b=5$ by interlacing.
+In that case take the least-ranked column first and continue in
+the order of its partner list. The incidence rows
+into these five vertices of the other link vertices must be
+nonzero and distinct. A zero row gives a sixth orthogonal
+coordinate with zero quadratic form. Equal rows give a sixth
+vector, their difference, orthogonal to the arm with nonpositive
+quadratic form. Either contradicts the nonpositive index five.
+Consequently every prefix of length $t$ occurs at most
+$2^{5-t}$ times, including the all-one row of the additional
+vertex and one extra all-zero row.
+
+\paragraph{Coupling by a binary matrix.}
+Let $R$ be the unknown $b$-square binary matrix between two
+arms. Its prescribed rectangular differences, with a zero
+first row and column added, are denoted by $z_{il}$. The
+condition $Z=0$ gives
+\[
+ R_{il}-R_{0l}-R_{i0}+R_{00}
+    =z_{il}=(x_i-x_0)^\top H^{-1}(y_l-y_0).
+\]
+For any two rows the range of $z_{il}-z_{jl}$ over $l$ must be
+at most two. For each possible first row of $R$ the remaining
+row $i$ is $R_{0l}+z_{il}$ up to an additive constant.
+A range greater than one is impossible. A range of one forces
+a unique binary row, and for a constant row both constant
+binary choices are tried. Thus this is an exhaustive test.
+
+\paragraph{The case $b=5$.}
+All three pairs on $p,q,r$ are maximum. Use a symmetric
+normalization with all entries on these three vertices and
+from them to $H$ positive. The other 15 vertices are switched
+so that each has just one negative sign to the three vertices.
+There are three groups of five, indexed by the position of this
+negative sign. This switches precisely the common neighbours
+$A$ in the previous normalization. We now encode negative signs
+by ones. Each group is an arm for the pair of the other two
+indices. For any two groups one may use the third index as apex
+on the restriction omitting its group. Thus exactly the binary
+coupling test above applies simultaneously to the three pairs of
+groups in this single normalization.
+
+Suppose a vertex of one group has column weight $w$ into $H$,
+internal degree $c'$, and row sums $s,t$ towards the two other
+groups. The three negative counts with $p,q,r$, in the order
+starting at its own group index, are
+\[
+            24+c'-w-s-t,\qquad 6+w+c'\pm(s-t).
+\]
+Consequently, with $R_*= \min(w+c'-4,12-w-c')$,
+\[
+ |s-t|\le R_*,\qquad 6+c'-w\le s+t\le14+c'-w .
+\]
+For a known $s$ the range $[2s-R_*,2s+R_*]$ must meet the
+second interval. This is tested before the third group is chosen.
+For a vertex of $H$ of degree $l$ inside $H$ and row sums
+$x,y,z$ to the three groups, the corresponding negative counts
+are $l+5+x+y+z$ minus twice the respective row sum.
+
+The three groups may be ordered by their indices in the list of
+arms because the three distinguished vertices may be permuted
+arbitrarily. The program tries every nonincreasing triple of
+indices, allowing repetitions, whose three pairs have admissible
+binary matrices. It then tries every compatible choice of these
+matrices. To check all remaining pair counts it uses Hamming
+distance between the binary rows of the signed matrix, replacing
+a distance $u$ by $30-u$ for a negative mutual entry.
+The counts from \texttt{arms5.cpp} are
+\[
+\begin{array}{lr}
+ \text{Unordered pairs of arms with common difference subgroup}
+       &14\,250\,667\\
+ \text{Pairs passing the range-two test}&169\,853\\
+ \text{Binary matrices after the individual row tests}&189\,069\\
+ \text{Triples of pairwise compatible arms}&2\,280\,737\\
+ \text{Triples after the core row tests}&885\,748\\
+ \text{Assignments after all three group row tests}&78\,730\\
+ \text{Assignments satisfying every pair count}&0 .
+\end{array}
+\]
+This excludes $b=5$.
+
+\paragraph{The case $b=6$.}
+Return to the graph normalized at $p$. Now all link degrees are
+at least six by the exclusion just proved. Generate pairs of
+arms $B,C$ as above. The common neighbours $A$ of $q,r$ are
+four vertices still to be added. For a vertex $i$ of $H$ let
+$l$ be its degree in $H$ and let $s,t,u$ count its neighbours
+in $B,C,A$, respectively. The counts with $p,q,r$ are
+\[
+          l+s+t+u,\qquad l+10-u\pm(s-t).
+\]
+Thus
+\[
+ \max(0,10-l-s-t,l-8+|s-t|)
+ \le u\le\min(4,18-l-s-t,l-|s-t|).
+\]
+For a vertex of $B$ of weight $w$ into $H$, internal degree
+$c'$, and row sums $s,u$ into $C,A$, the counts with $p,q,r$
+are
+\[
+ 1+w+c'+s+u,\qquad 19-w+c'-s+u,\qquad 11+w+c'-s-u.
+\]
+For $C$ interchange $q$ and $r$. In all these tests one must
+allow some $u$ between zero and four, and whenever the earlier
+degree-six condition forces the count with $p$ to be 11 we
+impose that equality. On the 26 signed coordinates present
+before adjoining $A$, every pair count must lie in $[6,18]$,
+since each remaining vertex contributes at most one.
+The counts from \texttt{full6.cpp} are
+\[
+\begin{array}{lr}
+ \text{Arms}&46\,820\\
+ \text{Unordered pairs with common difference subgroup}
+    &27\,658\,968\\
+ \text{Pairs after the core row tests}&26\,885\,992\\
+ \text{Pairs passing the range-two test}&270\\
+ \text{Binary matrices after both arm row tests}&113\\
+ \text{Joint graphs after partial pair tests}&47 .
+\end{array}
+\]
+
+It suffices to try one vertex of $A$. Its column $y$ on $J$ is
+binary with ones at $q,r$. The adjacency matrix of $J$ already
+has six negative eigenvalues, so a necessary condition is
+$-y^\top A_J^{-1}y>0$. We describe the short exhaustive test
+in \texttt{extra.h}. Order the coordinates of $J$ starting with
+$H,q,r,B_0,C_0$, followed by the other five coordinates in
+each arm. Let $L_i$ be the leading adjacency block of order
+$i$, $D_i=|\det L_i|$ and $U_i=D_i L_i^{-1}$ for $15\le i\le25$.
+These blocks are nonsingular with six negatives by the positive
+Gram calculation. If $v$ is the last diagonal entry of $U_{i+1}$
+and $m$ its last column without that entry, then
+\[
+ v=D_i,\qquad
+ U_i=\frac{v\,U_{i+1}[1{:}i,1{:}i]-mm^\top}{D_{i+1}} .
+\]
+For $Q_i=-y_{1:i}^\top U_i y_{1:i}$ the next bit $\epsilon$ gives
+\[
+ Q_{i+1}=\frac{D_{i+1} Q_i-
+                       (m^\top y_{1:i}+v\epsilon)^2}{v}.
+\]
+Both identities follow from the block inverse formula.
+A nonpositive $Q_i$ cannot lead to a positive final value. The
+program tries the $2^{13}$ allowed initial columns and then both
+bits at each step while the value stays positive. Over all 47
+joint graphs it finds 21 positive final values. On adjoining the
+vertex, three coordinates remain, so every pair count on the 27
+signed coordinates must be in $[7,18]$. None of the 21 choices
+meets this necessary condition. This excludes $b=6$ and proves
+the lemma.
+\end{proof}
+
+\paragraph{Reproducing the finite tests.}
+From the ordinary census with $\nu\le4$, \texttt{prep.py} generates
+the two core lists by fraction-free integer elimination. It uses
+just the initial degree bound $2l\ge8-b$ and the absolute
+determinant four. Run the two C++17 programs \texttt{arms5.cpp}
+and \texttt{full6.cpp} in that order on the resulting lists.
+Integer inverses in the searches are verified by multiplication
+after scaling, and all pivot updates use exact divisions. For
+the small determinant checks on at most 12 vertices every
+fraction-free entry is a minor bounded by $12^6$ by Hadamard,
+so the two products and their difference fit signed 64-bit
+arithmetic. The remaining elimination entries are bounded by
+$10^9$ with a run-time check. The code checks smaller bounds on
+the scaled inverses before evaluating quadratic forms.
+No timing or floating-point quantity enters a pruning decision.
+
+
+
+\paragraph{End of the proof of Theorem~\ref{thm:main}.}
+If a graph of order 29 had $\nu\le6$, the moment and counting
+argument would give a balanced triple with counts $(18,18,18)$
+or $(18,18,16)$. All its order-18 links have determinant of
+absolute value at most five by the large-determinant test.
+The last lemma excludes both types of triple. This contradiction,
+the examples $W(6),W(7)$ and Appendix~\ref{sec:five} prove the theorem.
+\hfill$\square$
+
+\section{Computational record}
+For a complete replay, extract the supplementary archive and run
+\texttt{python verify.py all} from its \texttt{verification}
+directory. To check the supplied records without repeating the
+exclusions, run \texttt{python audit\_data.py}. Both commands are
+described in the archive.
+
+The supplementary archive contains the source code for the enumerations,
+class representatives at the stages where they are reused, and the
+transcripts of the searches. The file \texttt{README.md} specifies the
+commands. The programs use integer adjacency row masks. A row of $m$
+nonnegative integers in a graph list represents a labelled graph on
+$m$ vertices. A signed representative is encoded by the ordinary graph
+obtained at its designated apex. Repetition of a class is harmless for
+exclusion, whereas an omitted class would invalidate the proof. Every
+isomorphism rejection therefore uses a verified map. Numerical
+eigensolvers are unnecessary. The logarithm bounds in the fourth moment
+estimate use rational arithmetic.
+
+The main stages and their dependencies are as follows.
+\begin{enumerate}
+\item Generate the two hereditary lists and run the proof of
+Appendix~\ref{sec:five} from the empty graph.
+\item Generate the ordinary and signed representatives at orders 19
+through 21. Exclude maximum balanced counts 20 and 21, then maximum
+unbalanced counts 21 and 22, and then a maximum balanced count 19.
+\item Enumerate the indicated classes at order 18. Use their determinant
+bound in the deletion test at unbalanced count 19, together with the
+separate test at 20. Exclude the inner minima two and six.
+\item Check the scalar inequalities in the fourth moment estimate.
+Test the 19,014 large-determinant classes using the specified batches.
+Each batch must exhaust its input and report zero candidates.
+\item Regenerate the common cores of determinant four and perform the
+two coupled enumerations, with $b=5$ first. The second calculation uses
+the exclusion obtained by the first.
+\end{enumerate}
+The computation establishes an exclusion by exhaustive search with
+necessary conditions. The transcripts document the runs. Reproducing
+the proof requires the programs or independent implementations of the
+described enumerations. A transcript alone cannot certify coverage.
+
+\appendix
+\section{The order-22 calculation}\label{sec:five}
+Here we prove the first assertion of Theorem~\ref{thm:main} independently
+of the order-29 argument. The program is \texttt{previous/verify.cpp}.
+
+
+Suppose henceforth that $\npi(G)\le5$. We use the fact that any graph with $\npi\le4$ has at most 15 vertices \cite[Theorem 4.7]{cfjk}. The verifier also proves this fact. All induced subgraphs inherit the upper bound on $\npi$ by interlacing.
+
+\textbf{Nonadjacent pair.} For $uv\notin E(G)$ with $u\ne v$, retain $u,v$ and every other vertex adjacent to both or to neither. The retained rows of $u,v$ are identical. Replacing one coordinate vector by $e_u-e_v$ splits off a zero by congruence. The graph left after deleting $u$ has $\npi\le4$, so it has at most 15 vertices.
+
+\textbf{Adjacent pair.} For $uv\in E(G)$ write $c=|N(u)\cap N(v)|$. Retain $u,v$ and the other vertices adjacent to exactly one of them. Pivot on the invertible adjacency matrix of $K_2$. In the Schur complement the two diagonal blocks on the exclusive neighbour sets are unchanged, and the cross block changes from $P$ to $P-J$. Negating the coordinates of one set changes this to $J-P$. The result is an adjacency matrix with $\npi\le4$, since the pivot accounts for one negative eigenvalue. Counting the remaining vertices gives
+\begin{equation}
+ d(u)+d(v)-2c\le17. \label{edge}
+\end{equation}
+
+\subsection*{The two finite lists}
+Assume $|V(G)|=22$. Write $K_1\vee X$ for the graph obtained by adding a universal vertex to $X$. We enumerate the following classes up to isomorphism.
+\[
+ \mathcal B_h=\{B:|B|=h,\ \npi(B)\le4\},\qquad
+ \mathcal C_m=\{X:|X|=m,\ \npi(K_1\vee X)\le5\}.
+\]
+Both classes are hereditary in the variable graph. For each parent of minimum degree $a$, add a vertex with each possible neighbourhood of size at most $a$, and each of size $a+1$ containing all vertices of degree $a$. This covers every child by deleting a minimum-degree vertex of the child. Start with the empty graph and its unique one-vertex extension. A graph is discarded as a duplicate only after checking an explicit isomorphism. For cones, isomorphisms act on $X$ alone.
+
+The inertia test uses symmetric elimination by congruence. If all active diagonals vanish and some off-diagonal entry is nonzero, adding one corresponding basis vector to the other gives a nonzero pivot. A remaining zero block contributes its full dimension to $\npi$. When a parent already attains its permitted $\npi$, a border must add a positive eigenvalue. This happens if its component in the residual zero block is nonzero (a two-dimensional indefinite pivot), or if this component vanishes and the scalar Schur complement is positive. Parents below the limit admit every border.
+
+\begin{center}
+\begin{tabular}{c r r r}
+\toprule
+Size $j$ & $|\mathcal B_j|$ & $|\mathcal C_j|$ & Eligible cones\\
+\midrule
+11 & 10810 & 71328 & 18059\\
+12 & 4473 & 32195 & 10739\\
+13 & 993 & 8703 & 694\\
+14 & 110 & 1424 & 189\\
+15 & 2 & 114 & 2\\
+16 & 0 & 2 & 0\\
+17 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The empty levels terminate the lists. In the two graphs of $\mathcal B_{15}$ the union of the sets of degrees is $\{5,6,8\}$.
+
+\subsection*{Minimum degree at most ten}
+Choose $v$ of minimum degree $d$. Put $C=N(v)$ and $B=G[V(G)\setminus(C\cup\{v\})]$, of order $h=21-d$. Since $v$ is isolated on $B\cup\{v\}$, we have $B\in\mathcal B_h$. Thus $11\le h\le15$ and $6\le d\le10$. For $u\in B$, write $k=d_B(u)$ and $s=|N(u)\cap C|$. The nonadjacent pair reduction retains $h-k+s$ vertices after deleting $u$, including $v$. Hence
+\begin{equation}
+ d-k\le s\le15-h+k. \label{row}
+\end{equation}
+It follows that $k\ge3$. If $k=3$ then $s=d-3$ and the retained graph has order 15 with $v$ of degree $d-3$. This is possible only for $d-3\in\{5,6,8\}$.
+
+For every remaining $B$, the verifier checks that $A=A_B$ is invertible with $\npi(A)=4$. Let $X$ have columns $x_i\in\{0,1\}^h$ giving the neighbours in $B$ of the vertices $i\in C$. Write $F=A_{G[C]}$ and $T=F-X^\top A^{-1}X$. After eliminating $A$, the remaining block is
+\[
+ \begin{pmatrix}0&\mathbf 1^\top\\ \mathbf 1&T\end{pmatrix}.
+\]
+Its nonpositive index is at most one. Consequently $T$ must be positive definite on $\mathbf 1^\perp$. Indeed, any nonzero $z\perp\mathbf1$ with $z^\top Tz\le0$ gives, together with the first coordinate, a two-dimensional nonpositive subspace.
+
+Put $D=|\det A|$, $M=DA^{-1}$, and define
+\[
+ r(x,y)=-(x-y)^\top M(x-y),\qquad R_{ij}=r(x_i,x_j)-2D F_{ij}.
+\]
+For $i\ne j$, the positive value $D(e_i-e_j)^\top T(e_i-e_j)$ equals $R_{ij}$. Thus columns are distinct, $r>0$ is necessary for a pair, and $r>2D$ is necessary for an edge. If $x$ has weight $w$ and its vertex has degree $c$ inside $C$, minimum degree and \eqref{edge} applied to its edge with $v$ give
+\begin{equation}
+ c\ge\max\{0,d-1-w,d-16+w\}. \label{need}
+\end{equation}
+
+The search starts with every binary column. It repeatedly deletes columns with fewer than $d-1$ possible partners or fewer possible edges than \eqref{need} requires. To generate pairs it lists ternary differences up to sign, then restores every possible common support. For each possible least column $x_0$ in binary order, list larger compatible columns, trying each allowed edge bit to vertex 0. In the basis $e_i-e_0$ the matrix of the restricted form, scaled by $D$, is
+\[
+ L_{ij}=\tfrac12(R_{0i}+R_{0j}-R_{ij}),\quad i,j\ne0,\qquad R_{ii}=0 .
+\]
+Append columns in the order of the list, keeping both edge bits whenever possible. When a column is chosen, each later option branches on its edge to the new column. Keep an option exactly when the corresponding next pivot is positive, subject to the pair tests and degree bounds. Enforce \eqref{row} and \eqref{need} whenever the number of remaining choices makes them impossible. Distinct options for one column stay together, so skipping its other options upon selection loses no graph.
+
+For exact elimination start with $p_0=D$. At step $t$ let $p_t$ be the current diagonal pivot. Each trailing entry becomes
+\[
+ L'_{ij}=(p_t L_{ij}-L_{it}L_{tj})/p_{t-1}.
+\]
+The positive scaling preserves the sign test. A still-undecided edge adds $D$ to its original off-diagonal entry, hence adds $p_{t-1}$ just before step $t$ by telescoping. The verifier checks exact division. No branch selects all $d$ columns.
+\begin{center}
+\begin{tabular}{c r r r r r}
+\toprule
+$h$ & 11 & 12 & 13 & 14 & 15\\
+$d$ & 10 & 9 & 8 & 7 & 6\\
+Bases tested & 1065 & 3962 & 993 & 110 & 2\\
+Full extensions & 0 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Minimum degree at least eleven}
+Now take $v$ of \emph{maximum} degree $m$. Its neighbourhood induces $X\in\mathcal C_m$, so $11\le m\le16$. Each vertex $i$ of $X$ must satisfy $m+11-2d_X(i)\le17$ by \eqref{edge}. The last column of the first table in this appendix counts the remaining cases.
+
+For each of these cones the program verifies that $A=A_{K_1\vee X}$ is invertible with $\npi(A)=5$. Its Schur complement must therefore be positive definite. Set $D=|\det A|$, $M=DA^{-1}$. A vertex outside the cone has a binary column $u$ on $X$ extended by zero at $v$. Write $w(u)$ for its weight. We need $b=21-m$ distinct columns, since identical columns violate positivity on their difference. The diagonal and two-by-two principal minors require
+\[
+ a_u=-u^\top Mu>0,\qquad
+ (D\varepsilon-u^\top Mz)^2<a_u a_z
+\]
+for each pair of distinct chosen columns $u,z$ with mutual edge bit $\varepsilon$. Keep a pair if at least one bit works, recording which bits work.
+
+Search for a clique of size $b$ in this compatibility graph, in nonincreasing order of column weight. The sum of row $i$ across the chosen columns must lie in $[10-d_X(i),m-1-d_X(i)]$. The weight of each chosen column plus its degree among the outside vertices must lie in $[11,m]$. Bound that degree below by forced edges and above by possible edges plus the number of vertices still to choose. Also discard a branch if the maximum weight available times the number of remaining columns is below the sum of the outstanding row lower bounds. These are all necessary conditions. The search finds no surviving clique. This finishes the proof.\hfill$\square$
+
+\paragraph{Reproduction.}
+In \texttt{previous}, compile \texttt{verify.cpp} with \texttt{g++ -std=c++17 -O3 verify.cpp -o verify} and run \texttt{./verify}. No data files are needed. The program checks the two inverse identities $AM=DI$ in the respective searches, uses checked integer arithmetic and tests the lower-bound witness directly. The accompanying log gives the output of a complete run.
+
+
+
+\begin{thebibliography}{9}
+\bibitem{ack}
+S. Akbari, P. J. Cameron and G. B. Khosrovshahi,
+\href{https://webspace.maths.qmul.ac.uk/p.j.cameron/preprints/ranksign.pdf}
+{\emph{Ranks and signatures of adjacency matrices}}, manuscript (2004).
+
+\bibitem{cfjk}
+Z. B. Charles, M. Farber, C. R. Johnson and L. Kennedy-Shaffer,
+\href{https://doi.org/10.1016/j.disc.2013.03.010}
+{Nonpositive eigenvalues of the adjacency matrix and lower bounds for
+Laplacian eigenvalues}, \emph{Discrete Mathematics} \textbf{313} (2013),
+1441--1451. Numbering follows
+\href{https://arxiv.org/abs/1108.4810}{arXiv:1108.4810}.
+
+\bibitem{ekps}
+C. Elphick, H. Kumar, S. Pragada and T. Jung Spier,
+\href{https://arxiv.org/abs/2609.06319}
+{\emph{Resolution of a problem of Mohar on non-positive inertia}},
+arXiv:2609.06319 (2026).
+\bibitem{torgasev}
+A. Torga\v{s}ev, \href{https://emis.de/ft/23770}{On the numbers of
+positive and negative eigenvalues of a graph},
+\emph{Publ. Inst. Math. (Beograd), N.S.} \textbf{51(65)} (1992), 25--28.
+
+\bibitem{zhu}
+X.-J. Zhu, \href{https://arxiv.org/abs/2110.06783}
+{\emph{Finite quadratic modules and lattices}}, arXiv:2110.06783 (2021).
+\end{thebibliography}
+\end{document}

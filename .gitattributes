@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+# The original SHA256SUMS covers the raw bytes, including line endings.
+npo-7/verification/** -text -eol
+npo-7/verification/*.pdf binary

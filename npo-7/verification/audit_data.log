@@ -1,0 +1,12 @@
+W(6) (16, 5, 0, -20)
+W(7) (22, 6, 0, 48)
+s=2 total=3837 maxD=8
+s=3 total=3016 maxD=29
+s=4 total=14252 maxD=96
+s=5 total=1746 maxD=297
+s=6 total=3 maxD=80
+m=19 total=3000
+m=20 total=54
+m=21 total=5
+b=5 cores=1403
+b=6 cores=6766

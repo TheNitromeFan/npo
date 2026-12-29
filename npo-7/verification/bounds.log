@@ -1,0 +1,4 @@
+large/mid3.txt 2861 max_all_trits=270913 max_strong_pairs=2505834
+closeinner/S18_6.txt 3 max_strong_trits=1473 max_strong_pairs=76452
+closeinner/S18_2.txt 3837 max_strong_trits=61742 max_strong_pairs=5861514
+sixsearch/S19.txt 3000 max_strong_trits=15790 max_strong_pairs=1225444

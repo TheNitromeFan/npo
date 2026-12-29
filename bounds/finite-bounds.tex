@@ -1,0 +1,1043 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{19,45,65}
+\definecolor{ocean}{RGB}{14,91,100}
+\usepackage[colorlinks,linkcolor=ocean,citecolor=ocean,urlcolor=ocean]{hyperref}
+\hypersetup{pdftitle={Finite bounds for nonpositive adjacency inertia},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\npo}{\operatorname{NPO}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\KG}{\operatorname{KG}}
+\newcommand{\ones}{\mathbf 1}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\pagestyle{myheadings}
+\markright{\small\color{ink}\textsc{Finite bounds for nonpositive adjacency inertia}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{ocean}\textsf{\textbf{SPECTRAL GRAPH THEORY}\quad / \quad RESEARCH NOTE}}\par
+\medskip
+{\color{ink}\hrule height 1.2pt}
+\vspace{1.2em}
+\noindent{\LARGE\bfseries\color{ink} Finite bounds for nonpositive adjacency inertia\par}
+\vspace{1em}
+\noindent\textbf{Abstract.}
+We give explicit bounds on the least graph order forcing $k$ nonpositive
+adjacency eigenvalues. A graph product with an explicit inertia bound gives
+$\npo(k)\ge 2+\lfloor 2k^{7/3}/53\rfloor$ for every $k\ge2$.
+It beats the triangular construction at $k=2138$ and for every
+$k\ge2201$. In the other direction we prove finite exponential bounds
+by combining switching with estimates for spherical caps.
+The main bounds require no graph enumeration.
+
+\section{The bounds}
+For a finite simple graph $G$, let $\nu(G)$ be the number of
+nonpositive eigenvalues of its adjacency matrix $A_G$, counted
+with multiplicity. Put
+\[
+ g_k=\npo(k)=\min\{n:\nu(G)\ge k\text{ for every graph of order }n\}.
+\]
+Interlacing makes this property persistent at larger orders.
+Finiteness follows from Ramsey's theorem, using a clique on $k+1$
+vertices or an independent set on $k$ vertices. Equivalently,
+$g_k-1$ is the greatest order with $\nu(G)\le k-1$.
+
+Let $f(t)$ denote the greatest adjacency rank with precisely $t$
+negative eigenvalues. Then $f(t)=g_{t+1}-1$. Indeed a symmetric
+matrix of rank $r$ has a nonsingular principal submatrix of order
+$r$, by the coefficient of degree $n-r$ in its characteristic
+polynomial. Apply this fact and interlacing to get $f(t)\le g_{t+1}-1$.
+Conversely a graph of order $g_{t+1}-1$ with $u$ negative and $z$
+zero eigenvalues, $u+z\le t$, becomes a graph of rank at least
+$g_{t+1}-1$ with exactly $t$ negatives on adding $t-u$ disjoint
+edges. See also \cite[Lemma 2.3]{ekps}.
+
+
+Write $T_k=k(k+1)/2$. Charles, Farber, Johnson and
+Kennedy-Shaffer~\cite{cfjk} proved $(g_1,\dots,g_5)=(1,3,6,10,16)$ and $g_k\ge T_k+1$ for $k\ge5$. The construction
+of Elphick, Kumar, Pragada and Jung Spier~\cite[Theorem 1.5]{ekps}
+already implies superquadratic growth along an unbounded sequence.
+Here we give finite bounds at every index.
+
+\begin{theorem}\label{thm:main}
+For every integer $k\ge2$,
+\[
+  g_k\ge 2+\left\lfloor\frac{2k^{7/3}}{53}\right\rfloor .
+\]
+For $k\ge5$ one may take the maximum with $T_k+1$. In fact
+\[
+  g_{2138}\ge2\,287\,501,\qquad
+  g_k\ge T_k+2\quad(k\ge2201).
+\]
+For every integer $k\ge1$,
+\[
+ g_k+4 <\min\left\{128\left(\frac32\right)^k,\,
+ 150000\left(\frac{59}{40}\right)^k,\,
+ 10^8\left(\frac{7367}{5000}\right)^k\right\}.
+\]
+\end{theorem}
+Theorem~\ref{thm:capramsey} further gives $g_k+40<10^{522}(4/3)^k$.
+The indices 2138 and 2201 need not be optimal.
+Section~\ref{sec:recipe} proves the bound with constant $2/53$ using
+a finite list of integer inequalities and gives the constant $1/30$
+without that list. The upper bounds are independent of these checks.
+
+\section{A product with controlled inertia}\label{sec:product}
+For $n\ge5$ use the graph $W(n)$ of \cite[Theorem 5.1]{cfjk}.
+Take a clique of $n$ points and the $\binom n2$ pairs, joining
+two pairs if they are disjoint and a point to a pair if incident.
+With $U$ the unsigned point--pair incidence matrix, its adjacency
+matrix and the Schur complement of the point block are
+\[
+ \begin{pmatrix}J-I&U\\U^\top&J+I-U^\top U\end{pmatrix},
+ \qquad I+\left(1-\frac{4}{n-1}\right)J\succ0 .
+\]
+Indeed $(J_n-I_n)^{-1}=-I_n+J_n/(n-1)$. Thus $W(n)$ is
+nonsingular with $n-1$ negatives.
+
+The next construction uses two Kneser graphs, each extended
+by some independent point vertices. Its adjacency rule is inspired by
+the Boolean polynomial of \cite[Theorem 3.2]{ekps}. The two input
+graphs can be irregular. Two rank-one shifts of their adjacency
+matrices will control the signs of the product spectrum.
+
+For $m\ge8$ and $0\le a\le m$, form $H(m,a)$ from the Kneser graph
+$\KG(m,2)$ by adjoining $a$ independent vertices, one for each of $a$
+distinct points. Join each new vertex to precisely the pairs
+containing its point. Write
+\[
+ h_m=\binom m2,\qquad d_m=\binom{m-2}2,\qquad
+ u_m=\frac{m-2}{m-3},\qquad
+ v_m(r)=\frac{u_m}{m}+\frac1r+
+ \frac{(m-1-h_m/r)^2}{h_m(d_m-h_m/r)}.
+\]
+Call $(m,a,r)$ admissible when $r\ge2$ is an integer and
+\begin{equation}\label{eq:admissible-aug}
+    (m-4)r>h_m,\qquad a v_m(r)<u_m .
+\end{equation}
+The first inequality implies $d_m>h_m/r$. In particular $v_m(r)$
+is well defined.
+
+\begin{theorem}\label{thm:aug}
+Take $m,n\ge8$, $0\le a\le m$, $0\le a'\le n$, and put
+$M=\binom m2+a$, $N=\binom n2+a'$.
+If $(m,a,c)$ and $(n,a',b)$ are admissible, there is a graph of
+order $MNbc$ with at most
+\[
+ \begin{aligned}
+ q={}&(b-1)(c-1)+(m-1)(b-1)+(n-1)(c-1)\\
+      &{}+m(N-n)+n(M-m)
+ \end{aligned}
+\]
+nonpositive adjacency eigenvalues.
+Thus for each integer $k\ge q+1$,
+\begin{equation}\label{eq:productplus}
+         g_k\ge MNbc+g_{k-q}\ge MNbc+1+2(k-1-q).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first verify two spectral facts about $A=A_{H(m,a)}$ for
+an admissible $(m,a,r)$. Throughout, $I$ and $J$ denote the
+identity and all-ones matrices of the required sizes. We claim that
+\[
+\begin{aligned}
+ A-J/r&\ \text{has exactly }m-1\text{ nonpositive eigenvalues},\\
+ P=A-(1-1/r)J&\ \text{has exactly }m\text{ eigenvalues below }-1,
+ \end{aligned}
+\]
+and that all remaining eigenvalues of $P$ are at least one.
+
+Let $U$ be the unsigned point--pair incidence matrix of $K_m$.
+Then $UU^\top=(m-2)I+J$ and the original adjacency matrix is
+$K=I+J-U^\top U$. On the constant line, the remaining row space
+of $U$, and $\ker U$, the eigenvalues of $K$ are respectively
+$d_m,-(m-3),1$. Let $X$ be the $h_m$ by $a$ matrix of star
+columns, so $A$ has blocks $K,X,X^\top,0$. In $A-J/r$ the
+old block $K-J/r$ is invertible with $m-1$ negatives.
+Each column of $X-J/r$ has sum $m-1-h_m/r$. Upon removing
+the constant components the Gram matrix of these columns is
+$(m-2)(I-J/m)$, by the incidence identity. Hence the Schur
+complement of the old block is
+\[
+ -\frac{J}{r}+\frac{m-2}{m-3}(I-J/m)
+ -\frac{(m-1-h_m/r)^2}{h_m(d_m-h_m/r)}J
+       =u_m I-v_m(r)J .
+\]
+This is positive definite by \eqref{eq:admissible-aug}, proving
+the first assertion. For $a=0$ the Schur complement is empty.
+
+To prove the second assertion, append to $U$ the $a$ columns
+$\tfrac12\mathbf1-e_i$ for the selected points $i$ and call the
+result $C$. Let $w$ indicate the $a$ new vertices. Directly,
+\[
+ I+J-A=C^\top C-\frac{m-8}{4}ww^\top,\qquad
+ P=I-C^\top C+\frac{m-8}{4}ww^\top+\frac Jr.
+\]
+Thus $P$ is at least the identity on $\ker C$, a space of
+dimension $M-m$. On the old vertices $P$ has principal matrix
+$I-U^\top U+J/r$. On the $m$-dimensional row space of $U$
+its quadratic form on unit vectors is at most
+$1-(m-2)+h_m/r<-1$. The two bounds on the eigenvalues follow
+by the min--max principle.
+
+Now take the vertex set
+\[
+ V(H(m,a))\times V(H(n,a'))\times[b]\times[c].
+\]
+Here $[t]=\{1,\ldots,t\}$. For two tuples write $x,y$ for the two adjacency bits in the
+first two graphs, $i,j$ for the equality bits in those coordinates,
+and $z,w$ for equality of the final two coordinates. Define the
+adjacency bit by
+\[
+ (1-x)(1-y)-ij+zx+wy-zw+ijzw.
+\]
+When $ij=1$ the expression is zero. In the other cases it equals
+$1-zw$, $z(1-w)$, $w(1-z)$, or $z+w-zw$, according as
+$(x,y)$ is $(0,0),(1,0),(0,1)$, or $(1,1)$. This gives a simple
+undirected graph.
+
+Write $A,B$ for the two adjacency matrices. Split each of the last
+two coordinate spaces into its constant line and its orthogonal
+complement. Equality in a coordinate acts as the identity and an
+absent coordinate acts by the all-ones matrix. Thus the four
+orthogonal invariant spaces give the following blocks, with their
+multiplicities indicated. Here $J_M\otimes J_N=J_{MN}$.
+\[
+\begin{array}{cc|c|l}
+ z&w&\text{multiplicity}&\text{block}\\\hline
+ \perp&\perp&(b-1)(c-1)& I-J_{MN}\\
+ \perp&\text{constant}& b-1&I+c(A-J_M/c)\otimes J_N\\
+ \text{constant}&\perp& c-1&I+bJ_M\otimes(B-J_N/b)
+\end{array}
+\]
+In the first row there is one negative per block. In the next two
+rows the first spectral fact gives at most $m-1$ and $n-1$
+nonpositive eigenvalues per block, respectively.
+
+On the remaining space, constant in both label coordinates, the
+block is
+\begin{align*}
+ &I+bc\big((J_M-A)\otimes(J_N-B)-I\big)
+        +c A\otimes J_N + b J_M\otimes B-J_{MN}\\
+ &\qquad=I+bc(P\otimes Q-I)+(b+c-2)J_{MN},
+\end{align*}
+where $P=A-(1-1/c)J_M$ and $Q=B-(1-1/b)J_N$.
+The matrices need not be regular. By the second spectral fact,
+the tensor products of eigenvectors with eigenvalues of the same
+sign have product eigenvalue at least one. The block is therefore
+positive definite on their span, since the final term is positive
+semidefinite. The codimension of this span is
+$m(N-n)+n(M-m)$. Adding all four contributions proves the inertia bound.
+To get \eqref{eq:productplus}, take the disjoint union with a graph
+of order $g_{k-q}-1$ having at most $k-1-q$ nonpositive eigenvalues.
+One may always use $k-1-q$ disjoint edges for the second bound,
+including the empty graph when $k-1=q$.
+\end{proof}
+
+\paragraph{A numerical witness.}
+Take $(m,a,b)=(10,5,30)$ and $(n,a',c)=(11,6,25)$, so
+$M=50$ and $N=61$. The first inequalities in
+\eqref{eq:admissible-aug} read $150>45$ and $210>55$.
+For the second inequalities,
+\[
+ \frac{u_{10}}{v_{10}(25)}=\frac{5240}{909}>5,\qquad
+ \frac{u_{11}}{v_{11}(30)}=\frac{9225}{1403}>6 .
+\]
+The theorem gives $q=696+261+240+500+440=2137$.
+Consequently
+\[
+ \npo(2138)\ge 2\,287\,501
+      > \binom{2139}{2}+1=2\,286\,592.
+\]
+This witness alone makes no assertion that 2138 is the first
+index of strict inequality.
+
+
+\section{From the product to bounds for every index}\label{sec:recipe}
+
+For a specified $k$, one can avoid searching over both label counts.
+After fixing $m,n,a,a',b$, set
+\[
+ D=k-1-m(N-n)-n(M-m)+(m-1)(n-1),\qquad
+ c=\left\lfloor\frac{D}{b+n-2}\right\rfloor-m+2 .
+\]
+Indeed $q\le k-1$ is equivalent to
+$(b+n-2)(c+m-2)\le D$.
+Use the choice if it satisfies both admissibility tests.
+Increasing $c$ preserves admissibility, since in the variable
+$x=1/c$ the derivative of $v_m(c)$ is
+$(d_m-m+1)^2/(d_m-h_m x)^2\ge0$.
+The examples below use \eqref{eq:productplus} with the known
+small values of $g_{k-q}$ or the triangular lower bound.
+\begin{center}
+
+\begin{tabular}{r|rrrrrr|rr}
+\toprule
+ $k$&$m$&$a$&$n$&$a'$&$b$&$c$&$q+1$&lower bound on $g_k$\\ \midrule
+ 2\,201&10&5&12&7&29&23&2\,201&2\,434\,551\\
+ 2\,614&11&6&12&7&34&24&2\,614&3\,633\,649\\
+ 4\,000&13&7&13&8&36&37&3\,998&9\,736\,926\\
+ 10\,000&17&11&18&12&65&52&9\,995&81\,981\,922\\
+ 100\,000&37&28&38&28&201&179&99\,994&18\,252\,650\,435\\
+ $10^6$&81&64&81&64&605&629&999\,999&4\,154\,187\,526\,723\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Two uniform power bounds}
+Here is an option requiring only one integer parameter. Take $m=n\ge8$,
+$a=a'=0$, $b=c=z\ge m$. These choices are admissible. Put
+\[
+ L_m(z)=(z-1)^2+2(m-1)(z-1)+(m-3)m^2,\qquad
+ V_m(z)=\binom m2^2 z^2 .
+\]
+For each $m$ with $L_m(m)<k$, write
+\[
+ R=k-m^3+4m^2-2m,\qquad
+ z_m=\lfloor\sqrt R\rfloor-m+2 .
+\]
+Completing the square gives $z_m\ge m$ and $L_m(z_m)\le k-1$.
+In particular $g_k\ge V_m(z_m)+1+2(k-1-L_m(z_m))$.
+
+\begin{lemma}\label{lem:power}
+We have $g_k\ge2+\lfloor k^{7/3}/30\rfloor$ for every $k\ge2$,
+and $g_k\ge2+\lfloor 2k^{7/3}/53\rfloor$ for $k\ge54^3$.
+\end{lemma}
+\begin{proof}
+For $2\le k\le4$ use the first five thresholds.
+For $5\le k\le15^3$ we have $k^{7/3}/30\le k^2/2<T_k$.
+For the two remaining ranges use the indicated row of this table.
+\[
+\begin{array}{c|rr|rrr}
+ \text{range}&A&B&m_0&h_1&h_2\\\hline
+ k>15^3 &30&4&13&-7&5\\
+ k\ge54^3&53&8&45&-2&10
+\end{array}
+\]
+Choose an integer $m\ge m_0$ so that
+\[
+  (12m+h_1)/10\le k^{1/3}\le (12m+h_2)/10.
+\]
+The intervals meet end to end, starting at $14.9$ and $53.8$
+respectively. Our target is $V_m(z_m)>(B/(4A))k^{7/3}$.
+It suffices that
+\begin{equation}\label{eq:round}
+ R>(2m-1)^2,\qquad
+ \sqrt R-m+1 > \frac{\sqrt{B/A}\, k^{7/6}}{m(m-1)} .
+\end{equation}
+Indeed then $z_m>\sqrt R-m+1>m$ and the claimed bound follows by
+squaring. The definition of $z_m$ by the floor formula is valid as
+soon as $R>0$ and $z_m\ge m$.
+
+For fixed $m$ the first difference in \eqref{eq:round} increases in
+$k$ and the second difference is concave wherever $R>0$.
+It therefore suffices to check both endpoints. At an endpoint set
+$w=(12m+h)/10$, $h\in\{h_1,h_2\}$, and substitute $k=w^3$.
+Define
+\begin{align*}
+ D_0&=R-(2m-1)^2,\\
+ P&=Am^2(m-1)^2\big(R-(m-1)^2\big)-Bw^7,\\
+ Q&=P^2-4ABm^2(m-1)^4w^7 .
+\end{align*}
+Positivity of $D_0,P,Q$ implies \eqref{eq:round} by squaring twice.
+Here is a certificate for the polynomial signs. Let
+$\Delta F(m)=F(m+1)-F(m)$. At either endpoint, the entries below
+are strict lower bounds for
+$\min_{0\le j\le\deg F}\Delta^jF(m_0)$.
+\[
+\begin{array}{c|rrr}
+ m_0&D_0\ (\deg 3)&P\ (\deg 7)&Q\ (\deg 14)\\\hline
+ 13&4&37\,836&4\,913\,299\,181\,090\\
+ 45&4&49\,989&8\,576\,400\,259\,068
+\end{array}
+\]
+One can verify the entries by substituting
+$\Delta^jF(m_0)=\sum_{i=0}^j(-1)^{j-i}\binom ji F(m_0+i)$.
+The identity $F(m_0+t)=\sum_j\binom tj\Delta^jF(m_0)$ for
+nonnegative integers $t$ proves all three signs.
+\end{proof}
+
+\subsection{A finite interval certificate}
+For $2\le k\le2200$ the claimed bound with constant $2/53$ follows
+from the small values and $2k^{7/3}/53<T_k$.
+At and above $54^3$, the stronger power bound already beats $T_k$.
+To prove both lower bounds in Theorem~\ref{thm:main} in the
+remaining range, we use 682 rows of integer data in
+\texttt{finite-bounds.csv}. The first two and last two rows are
+\[
+\begin{array}{rrrrrr|rr}
+ m&a&n&a'&b&c&\ell&u\\\hline
+ 10&5&12&7&29&23&2201&2206\\
+ 11&5&11&6&23&29&2206&2209\\
+ \multicolumn{8}{c}{\cdots}\\
+ 43&32&44&33&238&227&152688&156023\\
+ 43&32&44&33&243&234&156023&159482
+\end{array}
+\]
+Each row passes \eqref{eq:admissible-aug} for both inputs. For
+$V=MNbc$ the three further tests are
+\[
+ \ell=q+1,\qquad 2V>u(u+1),\qquad (53V)^3>8u^7 .
+\]
+Consequently every integer $\ell\le k\le u$ satisfies $V>T_k$
+and $V>2k^{7/3}/53$, while $g_k\ge V+1$ by Theorem~\ref{thm:aug}.
+Starting with $t=2200$, each row has $\ell\le t+1\le u$,
+after which we replace $t$ by $u$. The final $t=159482$ exceeds
+$54^3=157464$. This proves the lower bounds, including
+$g_k\ge T_k+2$ for all $k\ge2201$. A checker using only integer
+and rational arithmetic is supplied with the data.
+
+\section{Controlling both signs of a triple}\label{sec:sign}
+For a graph on $N-1$ vertices let
+\[
+ T=\begin{pmatrix}1&\ones^\top\\ \ones&J-2A_G\end{pmatrix},
+\]
+with $J$ the all-ones matrix. This symmetric sign matrix is
+congruent to $[1]\oplus(-2A_G)$. Thus its nonnegative index
+(the number of eigenvalues at least zero) is $1+\nu(G)$.
+Conjugation by a diagonal matrix of signs, called switching,
+preserves the inertia and all products $T_{ij}T_{j\ell}T_{\ell i}$
+on triples of distinct indices. We may choose any index as
+\emph{apex}, switching to make its row positive and then deleting
+it to read off another ordinary graph from the remaining block
+$J-2A'$. This graph has the same inertia as $G$.
+
+\begin{lemma}\label{lem:pairs}
+Suppose $\nu(G)\le k-1$, where $k\ge2$, and let $b$ be any upper
+bound on $g_{k-1}$. For $i\ne j$ let $d_{ij}$ count the third
+indices making $T_{ij}T_{j\ell}T_{\ell i}=-1$. Then
+\[
+ N-1-b\le d_{ij}\le b,\qquad
+ X_{ij}:=T_{ij}(T^2)_{ij}=N-2d_{ij}.
+\]
+In particular, with $Q_c=\tr((T^2-cT)^2)$,
+\begin{equation}\label{eq:Q}
+ Q_c=N(N-c)^2+\sum_{i\ne j}(X_{ij}-c)^2,\qquad
+ Q_1\le N(N-1)\bigl(N-1+(2b+1-N)^2\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Make $i$ the apex. In the resulting graph, $j$ has $d_{ij}$
+neighbours and $N-2-d_{ij}$ other nonneighbours. On the latter
+set the induced graph has $\nu\le k-2$, since adjoining $j$
+as an isolate uses one nonpositive direction. Thus the set has
+size at most $b-1$.
+
+For the other inequality let $U$ be the set of $d_{ij}$ neighbours.
+For the bilinear form of $T$, the vector $e_i+e_j$ has squared
+length four and is orthogonal to every coordinate in $U$. The
+nonnegative index of $T[U]$ is therefore at most $k-1$.
+When $U$ is nonempty, choose an apex inside $T[U]$. The resulting
+graph on $d_{ij}-1$ vertices has $\nu\le k-2$. Hence
+$d_{ij}-1\le b-1$, proving the bound. An empty $U$ is immediate.
+
+The two endpoint terms in $T_{ij}(T^2)_{ij}$ both equal one,
+and precisely $d_{ij}$ remaining terms are negative. The trace
+in \eqref{eq:Q} is the sum of the squared entries of $T^2-cT$.
+Finally $|X_{ij}-1|\le2b+1-N$ by the two inequalities.
+\end{proof}
+
+\subsection{Bounds for small indices}\label{sec:log}
+
+\begin{proposition}\label{prop:upper}
+Without graph enumeration one has
+\[
+ g_6\le25,\qquad g_7\le40,\qquad 37\le g_8\le63.
+\]
+Assuming $g_7\le29$ from the companion manuscript,
+\[
+                         37\le g_8\le46 .
+\]
+\end{proposition}
+
+\begin{proof}
+The final row below is conditional on the separate computation of \cite{companion}. In each application assume
+a graph on $N-1$ vertices with $\nu\le k-1$ and $g_{k-1}\le b$.
+The parameters will satisfy $N\ge b+2$.
+The graph must be nonsingular with exactly $k-1$ negatives.
+In fact, if it had at most $k-2$ negatives, the number of positive
+eigenvalues would be at most $b-1-(k-2)$, by the identity for
+$f$ and adjoining disjoint edges. This contradicts the lower
+bound $N-k$ on the number of positives. Hence $T$ has $k$
+positive and $N-k$ negative eigenvalues. Also
+\[
+ |\det T|=2^{N-1}|\det A_G|\ge 2^h,\qquad
+ h=N-1+\mathbf1_{\{N\text{ even}\}},
+\]
+since an odd-order adjacency matrix is alternating modulo two and
+therefore has even determinant.
+
+\paragraph{Lower estimates.}
+Write $P(x)=x^2(x-c)^2-Ax^2-Bx$ and
+$H(x)=P(x)-L\log|x|$ for $x\ne0$, using natural logarithms.
+Here are three choices of coefficients, together with the positive
+critical point $p$ and the other two parameters in the factorization
+\[
+                 xH'(x)=4(x-p)(x+1)(x+a)(x+e).
+\]
+\[
+\begin{array}{c|rrrr|rrr|rrr}
+ &c&A&B&L&p&a&e&P(p)&P(-1)&P(-e)\\\hline
+ \mathrm{I} &0&114&800&576&9&4&4&-9873&687&1632\\
+ \mathrm{II}&1&309&2766&2160&15&9/2&8&-66915&2461&7536\\
+ \mathrm{III}&1&563&6834&5720&20&13/2&11&-217480&6275&24475
+\end{array}
+\]
+On the positive half-line the minimum is at $p$. On the negative
+half-line the minimum is at $-1$ in each row. Indeed the additional
+critical point $-4$ is stationary without a change of monotonicity
+in row I. In rows II and III the only other candidate is $-e$,
+where $P(-e)-L\log e>P(-1)$ by $\log 8<9/4$ and
+$\log 11<3$, respectively. The inequalities $2/3<\log2<3/4$
+follow by integrating the midpoint and trapezoidal bounds for
+the strictly convex function $1/x$ on $[1,2]$.
+
+With $u=4,4,5$ respectively, $p<2^u$. Summing $H$ over the
+spectrum gives, since $h-ku>0$ in the cases used,
+\begin{equation}\label{eq:log}
+ Q_c>AN^2+BN+kP(p)+(N-k)P(-1)+\tfrac23 L(h-ku).
+\end{equation}
+The lower and upper estimates are displayed together.
+\[
+\begin{array}{c|rrr|r|rr}
+ &k&N&b&h&\text{lower estimate}&\text{upper estimate}\\\hline
+ \mathrm{I}  &6&26&16&26&53134&50440\\
+ \mathrm{II} &7&41&25&40&265384&229600\\
+ \mathrm{III}&8&64&40&64&1446504&1419264\\\hline
+ \mathrm{II} &8&47&29&46&393402&390540
+\end{array}
+\]
+
+\paragraph{Upper estimates.}
+For $N=41,64$ use \eqref{eq:Q} directly.
+For the other rows set $\rho_i=\prod_\ell T_{i\ell}$.
+By multiplying the triple products through a pair,
+\[
+             (-1)^{d_{ij}}=T_{ij}^{N-2}\rho_i\rho_j.
+\]
+At $N=26$ the interval is $9\le d_{ij}\le16$. Thus
+$|X_{ij}|\le6$ except at $d_{ij}=9$, where $X_{ij}=8$.
+That case requires opposite row products, possible on at most
+$2\cdot13^2=338$ ordered pairs. This proves
+$Q_0\le26^3+338\cdot64+312\cdot36=50440$.
+
+At $N=47$ switch using the row products themselves as signs.
+All new row products equal one, since $N$ is odd and
+$\prod_i\rho_i=1$. We have $17\le d_{ij}\le29$, and positive
+off-diagonal signs force $d_{ij}$ even, so
+$|X_{ij}-1|\le10$ there, compared with 12 in general.
+
+To count those positive entries let $w_i$ be the number of
+negative entries in row $i$. The Hamming distance between any
+two rows is at least 17. Indeed it is $d_{ij}$ for a positive
+mutual entry and $47-d_{ij}$ otherwise. Summing distances
+column by column gives
+\[
+ \sum_i w_i(47-w_i)\ge17\binom{47}{2},\qquad
+ \sum_i(47-2w_i)^2\le47\cdot645 .
+\]
+Cauchy--Schwarz implies that the number of positive ordered
+off-diagonal entries is at least
+$47(45-\sqrt{645})/2>460$. Therefore
+\[
+ Q_1\le47\cdot46^2+47\cdot46\cdot144-460(144-100)=390540.
+\]
+Each row contradicts \eqref{eq:log}. The first three can be
+used successively starting with $g_5=16$. The last one uses the
+external input $g_7\le29$ and excludes graph order 46.
+\end{proof}
+
+
+\subsection{A recurrence with rational certificates}
+The following test is useful when $k$ is too small for the
+exponential estimates. Let $b\ge g_{k-1}$ be integral. Put
+\[
+ F(x)=x(x+r)^2(x-2r-2)
+     =x^2(x-1)^2-(r+1)(3r+1)x^2-2r^2(r+1)x .
+\]
+For any $r>0$ and $p\ge1$ with $C=3p^2-4p-3r^2-4r>0$ set
+\[
+ B=-F(p)+F'(p)^2/(4C).
+\]
+Then $g_k\le N-1$ whenever $N\ge2$, $B\ge0$ and
+\begin{equation}\label{eq:qbound}
+ (r+1)(3r+1)N^2+2r^2(r+1)N-kB
+   >N(N-1)\big(N-1+(2b+1-N)^2\big).
+\end{equation}
+Indeed $F\ge0$ on the negative half-line and on $x\ge0$
+\[
+ F(x)=F(p)+F'(p)(x-p)+(x-p)^2(x^2+(2p-2)x+C)\ge-B .
+\]
+If $g_k\ge N$, take an induced graph of order $N-1$ with $\nu\le k-1$.
+Summing over the eigenvalues of $T$ gives the left side of
+\eqref{eq:qbound} as a lower bound for $Q_1$, contradicting
+\eqref{eq:Q}. Thus any one success in the test suffices. Even
+without a successful test, Lemma~\ref{lem:pairs} gives $g_k\le2b+1$.
+
+The following columns use the previous upper bound successively.
+In each column set $N$ equal to the displayed upper bound plus one.
+\[
+ \begin{array}{c|rrrr|rrrr}
+ k&9&10&11&12&9&10&11&12\\\hline
+ b&63&102&166&272&46&75&123&202\\
+ r&20&31&47&72&14&21&36&54\\
+ p&28&44&65&99&21&30&50&75\\
+ g_k\le&102&166&272&449&75&123&202&334
+ \end{array}
+\]
+Only the last four columns assume $g_7\le29$. The unconditional
+bounds of Theorem~\ref{thm:main} are independent of these columns.
+
+\section{An integrated spherical cap bound}\label{sec:integrated}
+
+Write $g_k=\operatorname{NPO}(k)$. We use Lemma~\ref{lem:pairs},
+which gives, for $N=g_k$ and $k\ge2$, a symmetric sign matrix $T$
+of order $N$ with diagonal one, at most $k$ positive eigenvalues,
+and $|(T^2)_{ij}|\le 2g_{k-1}+2-N$ for $i\ne j$.
+
+\begin{theorem}\label{thm:integrated}
+For every integer $k\ge1$ we have $g_k+4<M b^k$ for each of the
+following six choices.
+\[
+\begin{array}{c|rrrrrr}
+ b&1.4734&1.474&1.475&1.48&1.49&1.50\\\hline
+ M&10^8&10^6&150000&9000&1500&128
+\end{array}
+\]
+\end{theorem}
+
+Throughout the proof $\rho=2/b-1$, and $u_+=\max(u,0)$.
+Finite decimals denote exact rationals.
+
+\subsection*{Integrating the excess above a threshold}
+
+\begin{lemma}\label{lem:integrated}
+Suppose vectors $b_i$ in a real Euclidean space satisfy
+\[
+ \|b_i\|^2=1-\rho+r_i,\qquad
+ |\langle b_i,b_j\rangle|\le\sqrt{r_i r_j}\quad(i\ne j),
+ \qquad r_i>0 .
+\]
+Let $D$ be positive semidefinite, with eigenvalues $D_j$.
+Define
+\[
+ S=\sum_jD_j,\qquad H=\sum_j\frac{D_j}{1+D_j},\qquad
+ L=\sum_j\log(1+D_j),\qquad
+ \ell_i=b_i^\top D(I+D)^{-1}b_i.
+\]
+Then
+\begin{equation}\label{eq:integrated}
+ (1-\rho)S\ge e^{-L/2} P(H)\sum_i(\ell_i-r_i)_+,\qquad
+ P(H)=\frac{1}{\sqrt{1+H}}
+ \begin{cases}
+ e^{H/2}& H\le2,\\
+ eH/2& H\ge2 .
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $z$, let $I_z$ consist of the indices for which
+$\langle b_i,z\rangle^2>r_i\|z\|^2$.
+The largest eigenvalue of the Gram matrix on $I_z$ is at most
+$1-\rho+\sum_{i\in I_z}r_i$. Indeed, its quadratic form on a
+unit vector $c$ is at most $1-\rho+(\sum_{i\in I_z}|c_i|\sqrt{r_i})^2$.
+Consequently
+\[
+ \sum_i(\langle b_i,z\rangle^2-r_i\|z\|^2)_+\le(1-\rho)\|z\|^2 .
+\]
+We integrate this inequality at $z=D^{1/2}G$ for a standard real
+Gaussian vector $G$. The right hand side has expectation $(1-\rho)S$.
+
+Fix $i$ with $\ell_i>r_i$. Put $v=D^{1/2}b_i$.
+The largest eigenvalue $\lambda$ of $vv^\top-r_iD$ satisfies
+$\lambda\ge\ell_i$, because testing the quadratic form of
+$vv^\top-\ell_i(I+D)$ on $(I+D)^{-1}v$ gives zero.
+The remaining eigenvalues are nonpositive, and their absolute
+values, in decreasing order, are bounded by the corresponding
+eigenvalues of $r_iD$ by eigenvalue monotonicity.
+Writing $q=r_i/\lambda<1$ and adjoining one independent normal
+variable if necessary, orthogonal invariance gives
+\[
+ \mathbb E(\langle b_i,z\rangle^2-r_i\|z\|^2)_+
+ \ \ge\ \lambda\,\mathbb E\Big(G_0^2-q\sum_j D_jG_j^2\Big)_+ ,
+\]
+where the $G_j$, including $G_0$, are independent standard normal
+variables.
+
+For $t\ge0$ and $Y$ having a chi-squared distribution with three
+degrees of freedom, substitution in the normal density gives
+\[
+ \mathbb E(G_0^2-t)_+
+ =e^{-t/2}\mathbb E(1+t/Y)^{-1/2}
+ \ge e^{-t/2}(1+t)^{-1/2}.
+\]
+The inequality follows from $\mathbb E(1/Y)=1$ and Jensen's
+inequality. Put $t=q\sum_j D_jG_j^2$. Multiplication of the joint
+normal density by $e^{-t/2}$ contributes the factor
+$\prod_j(1+qD_j)^{-1/2}$ and changes the variances to
+$(1+qD_j)^{-1}$. With these variances the mean of $t$ is at
+most $H$. Jensen's inequality therefore gives
+\[
+ \mathbb E(G_0^2-t)_+
+ \ge \frac{\prod_j(1+qD_j)^{-1/2}}{\sqrt{1+H}}
+ \ge \frac{e^{-L/2}e^{(1-q)H/2}}{\sqrt{1+H}} .
+\]
+The last step uses the tangent bound for the logarithm at $q=1$.
+Since $\lambda(1-q)=\lambda-r_i\ge\ell_i-r_i$, minimizing
+$e^{uH/2}/(u\sqrt{1+H})$ over $0<u\le1$ gives the asserted factor
+$P(H)$. Summing proves \eqref{eq:integrated}.
+\end{proof}
+
+\subsection*{Scalar estimates}
+
+For $x\in\mathbb R$ and $\sigma>0$, let
+\[
+ h=(x^2+\sigma x)_+,\qquad d=(-x^2-\sigma x)_+,\qquad
+ D_x=(h-1)_+ .
+\]
+\begin{lemma}\label{lem:integratedscalar}
+For all rows of the following table,
+{\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|ccccc|rr}
+ b&\sigma&C&A&\eta&\beta&x_-&x_+\\\hline
+ 1.4734&.47423&.775144&.357455&.00011&0&-1.3985&1.1532\\
+ 1.474&.47427&.77595&.35730&.00123&0&-1.3993&1.1543\\
+ 1.475&.4745&.77730&.35715&.00275&0&-1.4004&1.1559\\
+ 1.48&.4755&.784&.3565&.0105&0&-1.4063&1.1642\\
+ 1.49&.4774&.7975&.355&.0258&0&-1.418&1.1808\\
+ 1.50&.485&.8108&.3695&.110&.2&-1.407&1.251\\
+ 1.50&.485&.8108&.3558&.033&0&-1.428&1.189
+\end{array}
+\]}
+we have, for every real $x$,
+\begin{equation}\label{eq:integratedscalar}
+ (1-\eta)D_x-\log(1+D_x)+\beta\frac{D_x}{1+D_x}
+ \ge Ax^2+\sigma x+d-C\mathbf 1_{\{x>0\}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $x^2+\sigma x\le0$ the right hand side is $(A-1)x^2$.
+For $0<x^2+\sigma x\le1$, either $0<x<0.8$ or
+$-1.28<x<-\sigma$. In both cases the right hand side is negative.
+For $h=x^2+\sigma x\ge1$, write $F(x)$ for the left hand side
+minus the right hand side. On each of the two intervals we have
+\[
+ F''(x)=2(1-\eta-A)+\frac{2h+\sigma^2}{h^2}
+                       -\beta\frac{6h+2\sigma^2}{h^3}>1 .
+\]
+At the two test points in each row, direct substitution gives
+$F(x_\pm)>0.000005$ and $|F'(x_\pm)|<0.002$.
+For instance, the logarithms can be checked by the rational bound
+\[
+ \log h\le 2\sum_{j=0}^{5}\frac{w^{2j+1}}{2j+1}
+           +\frac{2w^{13}}{13(1-w^2)},\qquad w=\frac{h-1}{h+1}.
+\]
+Thus on the corresponding interval
+$F(x)\ge F(x_\pm)-F'(x_\pm)^2/2>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integrated}]
+Fix a column of the theorem and use its corresponding parameters
+from Lemma~\ref{lem:integratedscalar}.
+The assertion holds for $k=1$. If $N=g_k<b(g_{k-1}+1)$,
+then $N+4<b(g_{k-1}+4)$ since $3b>4$, and induction applies.
+Otherwise $|(T^2)_{ij}|\le\rho N$ for $i\ne j$.
+Let $\tau_j$ be the eigenvalues of $T$, set $x_j=\sqrt a\,\tau_j/N$
+and evaluate $h_j,d_j,D_j$ as in Lemma~\ref{lem:integratedscalar}
+at $x_j$. Choose $a>0$ such that
+\begin{equation}\label{eq:integratedchoice}
+ S=\sum_j D_j=\rho a+\sigma\sqrt a+\sum_j d_j+2 .
+\end{equation}
+This is possible by continuity. At $a=0$ the left hand side is
+smaller. Since $\sum_jx_j^2=a$ and $\sum_jx_j=\sqrt a$,
+the left hand side minus the right hand side equals
+$(1-\rho)a-\sum_j\min(h_j,1)-2$, which tends to infinity.
+
+In the eigenbasis of $T$ take $D$ and $\Delta$ diagonal with
+entries $D_j$ and $Nd_j/a$, respectively. The matrix
+\[
+ K=T^2/N+(\sigma/\sqrt a)T+\Delta
+\]
+has eigenvalues $Nh_j/a\ge0$. Take $b_i$ to be the columns of
+$K^{1/2}$, and $r_i=\rho+\sigma/\sqrt a+\Delta_{ii}$.
+The hypotheses of Lemma~\ref{lem:integrated} follow from
+$K_{ii}=1-\rho+r_i$ and, for $i\ne j$,
+\[
+ |K_{ij}|\le\rho+\sigma/\sqrt a+\sqrt{\Delta_{ii}\Delta_{jj}}
+ \le\sqrt{r_i r_j}.
+\]
+Since $h_jD_j/(1+D_j)=D_j$ we have
+\[
+ \sum_i\ell_i=\operatorname{tr}(KD(I+D)^{-1})=\frac Na S,
+ \qquad \sum_i r_i=\frac Na(S-2).
+\]
+Hence \eqref{eq:integrated} implies
+\[
+                   N\le \frac{(1-\rho)aS}{2P(H)}e^{L/2}.
+\]
+Summing \eqref{eq:integratedscalar} and using the bound of $k$ on
+the positive index, together with \eqref{eq:integratedchoice}, yields
+\[
+ L\le Ck+2-(A-\rho)a-\eta S+\beta H.
+\]
+The maximum of $t e^{-ct/2}$ over $t>0$ is $2/(ce)$ for $c>0$.
+Applying this twice gives
+\begin{equation}\label{eq:integratedprefactor}
+ N\le\frac{2(1-\rho)}{e(A-\rho)\eta}\,
+        \frac{e^{\beta H/2}}{P(H)}\, e^{Ck/2}.
+\end{equation}
+
+All the parameters satisfy $A>\rho$ and $C<2\log b$.
+The latter comparisons follow already from
+$\log b\ge2\sum_{j=0}^{4}w^{2j+1}/(2j+1)$, $w=(b-1)/(b+1)$.
+For the first five rows $\beta=0$, and $P(H)\ge1$ by its formula.
+Using $e>2.718$, the prefactors of $e^{Ck/2}$ in
+\eqref{eq:integratedprefactor} are less than
+$86000000$, $860000$, $142000$, $8830$, and $1476$, respectively.
+
+For $b=1.50$ and $H\le16$ use the penultimate row. Since $S\ge2$,
+$H\ge S/(1+S)\ge2/3$. On $[2/3,2]$,
+$\log P(H)-H/10=0.4H-\frac12\log(1+H)$ is positive and increasing.
+On $[2,16]$ the same difference is concave and positive at both
+endpoints. Thus $P(H)\ge e^{H/10}$ and the prefactor in
+\eqref{eq:integratedprefactor} is less than $124$.
+For $H\ge16$ use the last row and
+$P(H)\ge P(16)=8e/\sqrt{17}$ to get a prefactor less than $126$.
+These comparisons use only $e>2.718$, $e^{0.6}<1.83$ and the
+first four terms of the exponential series for $e^{8/15}>5/3$.
+In every case $N<(M-2)b^k$, which implies $N+4<M b^k$ for
+$k\ge2$ and completes the induction.
+\end{proof}
+\section{Improving the exponential base by agreement on cliques}
+\label{sec:capramsey}
+
+We retain the notation of Section~\ref{sec:integrated}, except that
+$\rho$ will now be chosen independently of $b$. We use the stronger
+inertia statement from the construction of $T$. Its \emph{nonnegative}
+index is at most $k$. In particular, a nonempty principal submatrix
+of nonnegative index at most $j$ has order at most $g_j$. Indeed,
+switch to make its first row positive and take the Schur complement
+of the first diagonal entry. The resulting matrix is $-2A$ for a
+graph with at most $j-1$ nonpositive eigenvalues.
+
+\begin{theorem}\label{thm:capramsey}
+For every integer $k\ge1$ we have
+\[
+ g_k+40<\min\big\{10^{522}(4/3)^k,\ 10^{105}(1.35)^k,\
+                   10^{20}(1.4)^k,\ 10^{10}(1.45)^k\big\}.
+\]
+\end{theorem}
+
+Call an index set homogeneous if all entries of $T$ between distinct
+indices of that set are the same. Write $(x)_\ell=\prod_{j=0}^{\ell-1}(x-j)$
+for the falling factorial. For $m\ge 2(\ell-1)$ and $\ell\ge3$ let
+\[
+ P_{m,\ell}(u)=\frac{(m(1+\sqrt u)/2)_\ell+
+                         (m(1-\sqrt u)/2)_\ell}{(m)_\ell}.
+\]
+This is a polynomial with nonnegative coefficients, since the odd
+powers of $\sqrt u$ cancel and every $m/2-j$ in the products is
+nonnegative. In particular it is convex and strictly increasing on
+$[0,1]$.
+
+\begin{lemma}\label{lem:homogeneous}
+Let $k\ge\ell$ and $N=g_k$. If $U$ is a homogeneous $m$-set in
+any switching of $T$ and $v_i$ are the switched rows divided by
+$\sqrt N$, then
+\[
+ P_{m,\ell}\left(\left\|\frac1m\sum_{i\in U}v_i\right\|^2\right)
+ \le \frac{g_{k-\ell+1}+\ell}{N}.
+\]
+\end{lemma}
+\begin{proof}
+Work throughout in the given switching. For an $\ell$-subset
+$J\subset U$, let $W$ consist of indices $z$ outside $J$ for which
+the signs $T_{iz}$, $i\in J$, all agree. The zero-sum subspace
+supported on $J$ has dimension $\ell-1$. The form of $T$ is
+nonnegative there, since $T[J]$ is either the all-ones matrix
+or twice the identity minus that matrix. Moreover this subspace
+is orthogonal for the form of $T$ to every coordinate supported
+on $W$. Taking a direct sum with a maximal nonnegative subspace
+of $T[W]$ gives $|W|\le g_{k-\ell+1}$ by the preceding index bound.
+Including possible agreements on $J$ adds at most $\ell$ indices.
+
+Now fix $z$ and put $s_z=m^{-1}\sum_{i\in U}T_{iz}$. Under a
+uniform choice of $J$, the probability of agreement in column $z$
+is precisely $P_{m,\ell}(s_z^2)$ by sampling without replacement.
+Averaging over $z$ and applying Jensen's inequality proves the
+claim since $N^{-1}\sum_zs_z^2=\|m^{-1}\sum_{i\in U}v_i\|^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:capramsey}]
+Use the following parameters, with $\beta=0$ in every row.
+\[
+\begin{array}{c|r|rr|cccc}
+ b&E&m&\ell&\rho&\sigma&C&A\\\hline
+ 4/3&522&855&38&.272554&.333641&.575364&.272566\\
+ 1.35&105&165&17&.28330&.35029&.600209&.28338\\
+ 1.4&20&27&7&.3117&.3989&.67294&.3131\\
+ 1.45&10&13&5&.3288&.442&.74312&.3364
+\end{array}
+\qquad
+\begin{array}{c|rr}
+ \eta&x_-&x_+\\\hline
+ .000041&-1.2724&1.1023\\
+ .00025&-1.2872&1.1083\\
+ .0043&-1.3329&1.1294\\
+ .019&-1.3812&1.1597
+\end{array}
+\]
+We detail the numerical checks below. The needed facts are
+\begin{equation}\label{eq:ramseyparams}
+ \begin{gathered}
+ A>\rho,\qquad C<2\log b,\qquad P_{m,\ell}(\rho)>b^{1-\ell},\\
+ R\frac{2(1-\rho)}{e(A-\rho)\eta}<0.95\cdot10^E,
+ \qquad R=\binom{2m-2}{m-1},
+ \end{gathered}
+\end{equation}
+together with the scalar inequality \eqref{eq:integratedscalar}.
+
+Fix a row and proceed by induction on $k$. For $k<\ell$, Lemma~\ref{lem:pairs} gives $g_k+2\le3\cdot2^{k-1}$ by iteration,
+which suffices. Suppose $k\ge\ell$. If
+$N+40<b^{\ell-1}(g_{k-\ell+1}+40)$ then induction applies.
+Otherwise, since $40(1-b^{1-\ell})\ge\ell$ in every row,
+\[
+ \frac{g_{k-\ell+1}+\ell}{N}\le b^{1-\ell}<P_{m,\ell}(\rho).
+\]
+Thus by Lemma~\ref{lem:homogeneous}, in every switching the mean of
+the normalized rows of a homogeneous $m$-set has squared norm
+at most $\rho$.
+
+Use exactly the construction in the proof of
+Theorem~\ref{thm:integrated}, choosing $a$ by
+\eqref{eq:integratedchoice}, and forming $D,\Delta,K,b_i,r_i$.
+We still have $\|b_i\|^2=1-\rho+r_i$.
+In place of the pointwise off-diagonal estimates, we claim
+that for every unit vector $z$,
+\begin{equation}\label{eq:capramsey}
+             \sum_i(\langle b_i,z\rangle^2-r_i)_+\le R(1-\rho).
+\end{equation}
+Indeed, if $R$ indices had positive summands, choose signs
+$\epsilon_i$ such that
+$\langle\epsilon_i b_i,z\rangle>\sqrt{r_i}$ on those indices
+and switch $T$ by these signs, extending them arbitrarily elsewhere.
+The switched matrix contains a homogeneous $m$-set $U$ among the
+chosen indices by the elementary Ramsey bound. For completeness,
+the two-colour bound $R(p,q)\le\binom{p+q-2}{p-1}$ follows by
+partitioning the other vertices by the colour of their edge to
+one vertex, giving $R(p,q)\le R(p-1,q)+R(p,q-1)$ with boundary
+values $R(1,q)=R(p,1)=1$.
+
+Set $\delta=m^{-1}\sum_{i\in U}\sqrt{\Delta_{ii}}$.
+Expanding the squared norm using
+$K=T^2/N+(\sigma/\sqrt a)T+\Delta$ gives
+\[
+ \left\|\frac1m\sum_{i\in U}\epsilon_i b_i\right\|^2
+ \le \rho+\frac{\sigma}{\sqrt a}+\delta^2 .
+\]
+Here the first term follows from the bound on the mean of the
+switched normalized rows, the second from $|T_{ij}|=1$, and the
+third from $|\Delta_{ij}|\le\sqrt{\Delta_{ii}\Delta_{jj}}$.
+But the inner product with $z$ is strictly greater than
+\[
+ \frac1m\sum_{i\in U}\sqrt{\rho+\sigma/\sqrt a+\Delta_{ii}}
+ \ge \sqrt{\rho+\sigma/\sqrt a+\delta^2},
+\]
+by convexity of $t\mapsto\sqrt{\rho+\sigma/\sqrt a+t^2}$.
+This contradiction bounds the number of positive summands by
+$R-1$. Each is at most $1-\rho$, proving \eqref{eq:capramsey}.
+
+By homogeneity the same bound with right hand side
+$R(1-\rho)\|z\|^2$ holds for arbitrary $z$ when $r_i$ is
+replaced by $r_i\|z\|^2$ in the summands. This is the only
+input that changes in Lemma~\ref{lem:integrated}. Its integration
+and the derivation of \eqref{eq:integratedprefactor} therefore give
+\[
+ N\le R\frac{2(1-\rho)}{e(A-\rho)\eta P(H)}\,e^{Ck/2}
+    <0.95\cdot10^E b^k ,
+\]
+which suffices.
+
+We finish with details for reproducing the parameter checks.
+In \eqref{eq:ramseyparams} one may replace $e$ by $2.718$,
+and bound $\log b$ below by the first five terms of the series
+used in Section~\ref{sec:integrated}. To check the polynomial
+comparison in rational arithmetic, start at $(p,q)=(1,0)$ and
+for $j=0,\ldots,\ell-1$ replace $(p,q)$ simultaneously by
+\[
+ \left(\frac{(m-2j)p+m\rho q}{2(m-j)},
+       \frac{mp+(m-2j)q}{2(m-j)}\right).
+\]
+The final $2p$ is $P_{m,\ell}(\rho)$ and in all four rows
+$2p\,b^{\ell-1}>1.00001$.
+
+For \eqref{eq:integratedscalar}, the interval
+$x^2+\sigma x\le0$ is unchanged. For $0<x^2+\sigma x\le1$
+and $x>0$, use $x<0.85$ and $A(0.85)^2+0.85\sigma<C$.
+For negative $x$ use $\sigma^2(1-A)>A^2$, which gives
+$|x|<\sigma/A$. On the two remaining intervals the same function
+$F$ as in Lemma~\ref{lem:integratedscalar} has $F''>1$.
+Using the logarithm estimate there gives
+$F(x_\pm)>0.0000005$ and $|F'(x_\pm)|<0.0005$ in all rows,
+so $F>0$ as required.
+\end{proof}
+
+\section{What remains open}
+The witness at $k=2138$ disproves the triangular formula in
+general. Determining its first failure for $k\ge5$ is a separate
+problem. The conjecture $g_8=37$ remains compatible with
+all the bounds here. Even with the improved exponential estimates,
+the polynomial upper-bound question of \cite[Problem 4.1]{ekps}
+remains open.
+
+\paragraph{Reproducing the bounds.}
+Keep the source \texttt{finite-bounds.tex} and
+\texttt{finite-bounds.csv} next to \texttt{verify\_finite.py}.
+Running \texttt{python verify\_finite.py} checks the interval list,
+the endpoint certificates, the small-index calculations and the
+numerical parameters of both cap arguments with exact arithmetic.
+The program checks the numerical inequalities used in the proofs.
+The linear algebra and probability arguments are given above.
+
+The script \texttt{npo.py} evaluates bounds at supplied indices.
+For example, \texttt{python npo.py 8 2138 10000} gives three
+intervals and reports the product parameters when the product wins.
+It searches a finite selection of parameters, so better choices
+may exist. The option \texttt{--use-g7} additionally assumes the
+order-29 exclusion of \cite{companion}. The default run uses
+only the unconditional estimates.
+
+\begin{thebibliography}{9}
+\bibitem{cfjk}
+Z. B. Charles, M. Farber, C. R. Johnson and L. Kennedy-Shaffer,
+\href{https://doi.org/10.1016/j.disc.2013.03.010}{Nonpositive
+eigenvalues of the adjacency matrix and lower bounds for Laplacian
+eigenvalues}, \emph{Discrete Mathematics} \textbf{313} (2013), 1441--1451.
+Numbering follows \href{https://arxiv.org/abs/1108.4810}{arXiv:1108.4810}.
+
+\bibitem{ekps}
+C. Elphick, H. Kumar, S. Pragada and T. Jung Spier,
+\href{https://arxiv.org/abs/2609.06319}
+{\emph{Resolution of a problem of Mohar on non-positive inertia}},
+arXiv:2609.06319 (2026).
+
+\bibitem{companion}
+\emph{Maximum adjacency rank with five or six negative eigenvalues},
+companion research manuscript with computational supplement (2026).
+The conditional bound in Proposition~\ref{prop:upper} uses its
+computer-assisted order-29 exclusion.
+\end{thebibliography}
+\end{document}

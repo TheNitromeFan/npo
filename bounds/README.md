@@ -1,6 +1,6 @@
 # Finite bounds and the eighth threshold
 
-Write $g_k=\operatorname{NPO}(k)$ and $T_k=\binom{k+1}{2}$. The [finite bounds paper](finite-bounds.pdf) ([source](finite-bounds.tex)) gives explicit inequalities for every index. The [structural note](../notes/nonpositive-thresholds.pdf) ([source](../notes/nonpositive-thresholds.tex)) treats the small thresholds and the induced Kneser graph condition.
+Write $g_k=\mathop{\mathrm{NPO}}(k)$ and $T_k=\binom{k+1}{2}$. The [finite bounds paper](finite-bounds.pdf) ([source](finite-bounds.tex)) gives explicit inequalities for every index. The [structural note](../notes/nonpositive-thresholds.pdf) ([source](../notes/nonpositive-thresholds.tex)) treats the small thresholds and the induced Kneser graph condition.
 
 ## The eighth threshold
 
